@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { gp, METHOD_LABEL } from '../../components/labels'
-import { levelLabel, ordinal, SCHOOL_STYLE } from '../../components/schools'
+import { levelLabel, SCHOOL_STYLE } from '../../components/schools'
 import { SpellRow } from '../../components/SpellCard'
 import { Button, Card, Chip, inputClass, Loading, Page } from '../../components/ui'
 import { addNewCantrips } from '../../data/characters'
@@ -9,7 +9,7 @@ import type { CharacterRecord, KnownSpellRecord } from '../../data/db'
 import { useBooks, useKnownSpells } from '../../data/hooks'
 import { SCHOOLS, type School, type Spell } from '../../data/spell-schema'
 import { useSpells } from '../../data/spells'
-import { entryCost, freePickStatus, isProhibited, ledgerSummary } from '../../rules'
+import { entryCost, isProhibited, ledgerSummary } from '../../rules'
 import { BooksSheet, bookCapacity, bookPages } from './BooksSheet'
 import { EditEntrySheet } from './EditEntrySheet'
 import { loadSelectedBook, pickBook, saveSelectedBook } from './selectedBook'
@@ -42,7 +42,6 @@ export function BookPage({ character }: { character: CharacterRecord }) {
   const [query, setQuery] = useState('')
   const [openId, setOpenId] = useState<string>()
   const [editing, setEditing] = useState<KnownSpellRecord>()
-  const [showPicks, setShowPicks] = useState(false)
 
   // Cantrips from books added since this character was made arrive once.
   useEffect(() => {
@@ -78,10 +77,6 @@ export function BookPage({ character }: { character: CharacterRecord }) {
     groupBy === 'level'
       ? [...new Set(entries.map((e) => e.spell.level))]
       : SCHOOLS.filter((s) => entries.some((e) => e.spell.school === s))
-  const picks = freePickStatus(character, known)
-  const freeLeft = picks.reduce((n, p) => n + p.remaining, 0)
-  const freeGranted = picks.reduce((n, p) => n + p.granted, 0)
-  const startingLeft = picks.find((p) => p.wizardLevel === 1)?.remaining ?? 0
   const summary = ledgerSummary(known)
   const missing = known.filter((k) => !byId.has(k.spellId))
   const uniqueSpells = new Set(known.map((k) => k.spellId)).size
@@ -121,45 +116,6 @@ export function BookPage({ character }: { character: CharacterRecord }) {
           {pages > capacity ? ' (over the limit)' : ''}
         </p>
       </div>
-      {/* Free picks belong to the character, not a book: shown only while some are left. */}
-      {freeLeft > 0 && (
-        <Card className="mb-4 border-rubric/30">
-          <div className="flex items-center justify-between gap-3">
-            <button type="button" className="min-h-11 flex-1 text-left text-sm" onClick={() => setShowPicks(!showPicks)} aria-expanded={showPicks}>
-              <span className="font-semibold text-rubric">{freeLeft} free spell{freeLeft === 1 ? '' : 's'}</span> to choose
-              <span className="text-ink/60">
-                {' '}
-                · {freeGranted - freeLeft}/{freeGranted} used {showPicks ? '▴' : '▾'}
-              </span>
-            </button>
-            <Link to={startingLeft > 0 ? '/setup/spells' : '/library'}>
-              <Button variant="secondary">Choose</Button>
-            </Link>
-          </div>
-          {showPicks && (
-            <table className="mt-2 w-full text-sm">
-              <thead>
-                <tr className="text-left text-xs text-ink/60">
-                  <th className="font-normal">Granted at</th>
-                  <th className="font-normal">Up to</th>
-                  <th className="text-right font-normal">Used</th>
-                </tr>
-              </thead>
-              <tbody>
-                {picks.map((p) => (
-                  <tr key={p.wizardLevel} className={p.remaining ? 'text-rubric' : ''}>
-                    <td>{p.wizardLevel === 1 ? 'Start (level 1)' : `Level ${p.wizardLevel}`}</td>
-                    <td>{ordinal(p.maxSpellLevel)}-level</td>
-                    <td className="text-right">
-                      {p.used}/{p.granted}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-        </Card>
-      )}
 
       {inBook.length > 0 && (
         <>
