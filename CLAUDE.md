@@ -1,0 +1,73 @@
+# Wizard's Spellbook
+
+A phone-first PWA for D&D 3.5e spellcasters: keep spellbooks, prepare spells, track the
+day's casting, and see what the book cost. Live at
+https://majesticfacesweater.com/wizard-spellbook/ (GitHub Pages, deployed on every push to
+`main`). The player and their group use it at the table; feedback comes in as GitHub issues
+from the app's More → Feedback.
+
+Read `docs/PLAN.md` for the rules reference, data model, screens and build history, and
+`docs/spell-format.md` for the spell file format. This file is the short version plus the
+decisions that matter most.
+
+## Commands
+
+- `npm run dev`: dev server. `npm run build`: typecheck and build.
+- `npm test`: Vitest unit tests. `npm run lint`: oxlint.
+- `npm run e2e`: build, then Playwright on the `phone` project (Pixel 7). Pass `-- --trace off`.
+  `npm run e2e:ios` is the WebKit run (it has its own workflow; the offline test is skipped there).
+- Before pushing: `npx tsc -b`, `npm test` and `npm run e2e` all pass. Check UI changes on a
+  phone-sized screenshot.
+
+## Layout
+
+- `src/rules/`: the pure rules engine (slots, bonus spells, specialists, free picks, costs,
+  pages, alignment, preparation, ledger). No React or storage. Well tested; keep it that way.
+- `src/data/`: Dexie (IndexedDB) storage, schema versions and upgrades in `db.ts`, character
+  and spellbook actions in `characters.ts`, backup/restore, spell loading and the spell schema.
+- `src/features/<screen>/`: screens (library, spellbook, prepare, today, ledger, characters, more).
+- `public/data/spells/`: bundled spell files, loaded in `manifest.json` order (later files win
+  on the same id).
+- `scripts/`: data pipeline (build the SRD file, convert spell lists, apply corrections, validate).
+
+## Spell data and licensing (do not break)
+
+- `srd.json` is the SRD (Open Game Content): full text is fine.
+- `kanderra.json` is the group's own homebrew setting, published with the author's agreement.
+- Every other bundled file (`index-*.json`) is from WotC books and holds **stats and a one-line
+  summary only**, with `"Summary only. Full text: <Book>, p. N."`. Never add book text to the
+  public repo or site; a test checks this. Full text lives in a separate **private** data repo
+  (dnd-data) and is loaded on a phone through More → My spells → Import file, replacing the
+  summaries by id.
+- When a spell exists in several printings, the later 3.5 one wins: Spell Compendium over the
+  book it reprints, and anything 3.5 over Savage Species (3.0/3.25).
+- Spell ids are stable: books refer to spells by id.
+
+## Rules decisions
+
+- Rules as written; no table-rule settings. Learning costs 100 gp × spell level (cantrips 100 gp).
+- Characters: wizard only so far (`casterClass`); custom casting score and DC modifier for
+  classes like Tainted Scholar; prestige caster levels add to caster level and free picks.
+- Starting cantrips: every 0-level wizard spell from every book (PH p. 57 "all 0-level wizard
+  spells"), minus prohibited schools. Characters remember cantrips already given
+  (`cantripsOffered`), so cantrips from new books arrive once and removed ones stay removed.
+- Spellbooks: several per character; the first is "Starting spellbook". 100 pages (1 per spell
+  level, 1 for a cantrip); a Boccob's blessed book has 1000 and costs nothing to write in.
+  Copying your own spell to another book costs half. A spell that doesn't fit is blocked.
+  Free picks are per character, not per book.
+- Scrolls: copying from a scroll records the scroll's price too (default DMG market price).
+- Corrupt (BoVD) and sanctified (BoED) spells: `special` field; on every prepared caster's list
+  (wizard, cleric, druid; paladin/ranger up to 4th), shown as "Corrupt 3".
+- Alignment (optional): evil characters can't learn or prepare sanctified spells; opposed
+  alignment descriptors give a note, not a block. The cleric rule waits for cleric mode.
+- Library: alphabetical by default, level chips to narrow; rows drawn 60 at a time with
+  infinite scroll (drawing all ~2,500 rows makes filter taps take seconds on a phone).
+
+## Conventions
+
+- Phone first: 44 px tap targets, no sideways scrolling, parchment and dark themes.
+- Plain, short UI text. Don't add settings for things the rules decide.
+- Database changes get a new Dexie version with an upgrade, and backup restore must repair
+  older backups the same way. Add tests for both.
+- Don't reformat whole files (the project doesn't run Prettier).
+- Commit to `main` and push; the deploy workflow publishes the site.
