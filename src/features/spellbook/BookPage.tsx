@@ -100,14 +100,13 @@ export function BookPage({ character }: { character: CharacterRecord }) {
       <Reminders hasSpells={known.length > 0} />
       <div className="mb-3">
         <div className="mb-1 flex flex-wrap items-center gap-1.5" aria-label="Spellbooks">
-          {books.length > 1 &&
-            books.map((b) => (
-              <Chip key={b.id} selected={b.id === book.id} onClick={() => setBookId(b.id)}>
-                {b.name}
-              </Chip>
-            ))}
+          {books.map((b) => (
+            <Chip key={b.id} selected={b.id === book.id} onClick={() => setBookId(b.id)}>
+              {b.name}
+            </Chip>
+          ))}
           <Button variant="ghost" className="text-sm" onClick={() => setManaging(true)}>
-            {books.length > 1 ? 'Manage books' : 'Add a spellbook'}
+            Manage books
           </Button>
         </div>
         <p className={`text-xs ${pages > capacity ? 'text-rubric' : 'text-ink/60'}`}>

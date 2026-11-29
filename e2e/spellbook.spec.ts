@@ -196,7 +196,7 @@ test("spellbooks: add a Boccob's book, write and copy spells into it", async ({ 
   await page.getByRole('link', { name: 'Book' }).click()
   await expect(page.getByText(/Starting spellbook · \d+ spells · \d+\/100 pages/)).toBeVisible()
 
-  await page.getByRole('button', { name: 'Add a spellbook' }).click()
+  await page.getByRole('button', { name: 'Manage books' }).click()
   await page.getByPlaceholder('e.g. Travelling book').fill('Blessed tome')
   await page.getByLabel(/^Boccob's blessed book \(1000 pages/).check()
   await page.getByRole('button', { name: 'Add book' }).click()
