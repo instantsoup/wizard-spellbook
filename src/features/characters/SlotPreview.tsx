@@ -1,4 +1,4 @@
-import { computeSlots, type WizardCharacter } from '../../rules'
+import { castingScoreName, computeSlots, type WizardCharacter } from '../../rules'
 
 /** Spells per day: one cell per spell level (total, with base+bonus+specialist), wrapping to fit. */
 export function SlotPreview({ character }: { character: WizardCharacter }) {
@@ -19,13 +19,17 @@ export function SlotPreview({ character }: { character: WizardCharacter }) {
               {l.base}
               {l.bonus ? `+${l.bonus}` : ''}
               {l.specialist ? `+${l.specialist}` : ''}
+              {l.domain ? `+${l.domain}` : ''}
             </div>
           </li>
         ))}
       </ul>
-      <p className="mt-1.5 text-[11px] text-ink/55">Per day: base + bonus{character.specialty ? ' + specialist' : ''}.</p>
+      <p className="mt-1.5 text-[11px] text-ink/55">
+        Per day: base + bonus{character.specialty && character.casterClass !== 'cleric' ? ' + specialist' : ''}
+        {character.casterClass === 'cleric' ? ' + domain' : ''}.
+      </p>
       {slots.some((l) => l.locked) && (
-        <p className="mt-1 text-xs text-rubric">Crossed-out levels need more Int (10 + spell level) to prepare.</p>
+        <p className="mt-1 text-xs text-rubric">Crossed-out levels need more {castingScoreName(character)} (10 + spell level) to prepare.</p>
       )}
     </div>
   )

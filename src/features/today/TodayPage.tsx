@@ -6,13 +6,16 @@ import { SpellDetails } from '../../components/SpellCard'
 import { Button, Card, Loading, Page } from '../../components/ui'
 import { saveDaySlots } from '../../data/days'
 import type { CharacterRecord } from '../../data/db'
+import { useCastingSpells } from '../../data/castingSpells'
 import { useSpells } from '../../data/spells'
-import { castGroups, castOne, dayUsage, restoreOne, spellDc, type CastGroup } from '../../rules'
+import { castGroups, castOne, dayUsage, restoreOne, spellDc, spontaneousSpell, swapOne, type CastGroup } from '../../rules'
 import { dayTitle, RestSheet, useDay, useWakeLock } from '../prepare/shared'
 
 export function TodayPage({ character }: { character: CharacterRecord }) {
   const day = useDay(character)
-  const { byId, loading } = useSpells()
+  const { byId, loading } = useCastingSpells(character)
+  // cure/inflict spells for spontaneous casting (on the cleric list, so in the full list too)
+  const { byId: allById } = useSpells('all')
   const [details, setDetails] = useState<CastGroup>()
   const [resting, setResting] = useState(false)
   const [undo, setUndo] = useState<{ index: number; name: string }>()
@@ -39,6 +42,21 @@ export function TodayPage({ character }: { character: CharacterRecord }) {
     await saveDaySlots(day.id, r.slots)
     setUndo({ index: r.index, name: nameOf(g) })
   }
+  // The cure/inflict spell a group can be swapped for (clerics; not if only domain slots are left).
+  const swapFor = (g: CastGroup) => {
+    const free = g.slotIndexes.find((i) => !day.slots[i].expended && day.slots[i].kind !== 'domain')
+    if (free === undefined) return undefined
+    const id = spontaneousSpell(character, day.slots[free])
+    return id ? (allById.get(id) ?? byId.get(id)) : undefined
+  }
+  const swap = async (g: CastGroup) => {
+    const into = swapFor(g)
+    const r = swapOne(day.slots, g)
+    if (r.index < 0 || !into) return
+    await saveDaySlots(day.id, r.slots)
+    setDetails(undefined)
+    setUndo({ index: r.index, name: `${into.name} (instead of ${nameOf(g)})` })
+  }
   const restore = async (g: CastGroup) => {
     const r = restoreOne(day.slots, g)
     if (r.index >= 0) await saveDaySlots(day.id, r.slots)
@@ -50,6 +68,12 @@ export function TodayPage({ character }: { character: CharacterRecord }) {
       subtitle={`${dayTitle(day)} · ${remaining} of ${prepared} spells left`}
       actions={<Button onClick={() => setResting(true)}>Rest</Button>}
     >
+      {character.casterClass === 'cleric' && prepared > 0 && (
+        <p className="mb-3 text-sm text-ink/60">
+          Tap ⓘ on a spell to swap it for a {spontaneousSpell(character, { slotLevel: 1, kind: 'base' })?.startsWith('inflict') ? 'inflict' : 'cure'} spell of
+          its level.
+        </p>
+      )}
       {prepared === 0 ? (
         <Card className="text-center">
           <p className="mb-3">No spells prepared yet.</p>
@@ -147,6 +171,14 @@ export function TodayPage({ character }: { character: CharacterRecord }) {
                 Restore one
               </Button>
             </div>
+            {(() => {
+              const into = swapFor(g)
+              return into ? (
+                <Button variant="secondary" className="mb-4 w-full" onClick={() => swap(g)}>
+                  Swap for {into.name}
+                </Button>
+              ) : null
+            })()}
             {spell && <SpellDetails spell={spell} />}
           </Sheet>
         )

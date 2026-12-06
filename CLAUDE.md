@@ -46,8 +46,13 @@ decisions that matter most.
 ## Rules decisions
 
 - Rules as written; no table-rule settings. Learning costs 100 gp × spell level (cantrips 100 gp).
-- Characters: wizard only so far (`casterClass`); custom casting score and DC modifier for
-  classes like Tainted Scholar; prestige caster levels add to caster level and free picks.
+- Characters: wizard or cleric (`casterClass`; the class level is stored in `wizardLevel`);
+  custom casting score and DC modifier for classes like Tainted Scholar; prestige caster levels
+  add to caster level (and, for wizards, free picks).
+- Clerics: cleric table, Wisdom (`wis`), two `domains` with one domain slot per level 1–9 (a
+  spell from either domain), prepare from the whole cleric list (no spellbook, Book and Ledger
+  tabs hidden), can't cast spells opposed to their own or `deityAlignment`, and swap prepared
+  spells (not domain slots) for cure (good) or inflict (evil; neutral picks `spontaneous`).
 - Starting cantrips: every 0-level wizard spell from every book (PH p. 57 "all 0-level wizard
   spells"), minus prohibited schools. Characters remember cantrips already given
   (`cantripsOffered`), so cantrips from new books arrive once and removed ones stay removed.
@@ -58,8 +63,8 @@ decisions that matter most.
 - Scrolls: copying from a scroll records the scroll's price too (default DMG market price).
 - Corrupt (BoVD) and sanctified (BoED) spells: `special` field; on every prepared caster's list
   (wizard, cleric, druid; paladin/ranger up to 4th), shown as "Corrupt 3".
-- Alignment (optional): evil characters can't learn or prepare sanctified spells; opposed
-  alignment descriptors give a note, not a block. The cleric rule waits for cleric mode.
+- Alignment (optional): evil characters can't learn or prepare sanctified spells; for wizards,
+  opposed alignment descriptors give a note, not a block (clerics are blocked).
 - Library: alphabetical by default, level chips to narrow; rows drawn 60 at a time with
   infinite scroll (drawing all ~2,500 rows makes filter taps take seconds on a phone).
 

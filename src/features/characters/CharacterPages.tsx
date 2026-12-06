@@ -10,14 +10,15 @@ export function NewCharacterPage() {
   const navigate = useNavigate()
   const characters = useCharacters()
   return (
-    <Page title="New wizard" subtitle={characters?.length ? undefined : 'Welcome! Start by describing your wizard.'}>
+    <Page title="New character" subtitle={characters?.length ? undefined : 'Welcome! Start by describing your spellcaster.'}>
       <CharacterForm
         isNew
-        submitLabel="Create wizard"
+        submitLabel="Create character"
         onSubmit={async (input) => {
           await createCharacter(input)
           void requestPersistentStorage()
-          navigate('/setup/spells', { replace: true })
+          // Wizards choose their starting spells; clerics already know their whole list.
+          navigate(input.casterClass === 'cleric' ? '/prepare' : '/setup/spells', { replace: true })
         }}
       />
     </Page>
@@ -32,7 +33,7 @@ export function EditCharacterPage() {
   if (c === null) return null
   const { id: _id, createdAt: _c, updatedAt: _u, ...input } = c
   return (
-    <Page title="Edit wizard" subtitle={c.name}>
+    <Page title="Edit character" subtitle={c.name}>
       <CharacterForm
         key={c.id}
         initial={input}

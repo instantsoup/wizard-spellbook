@@ -235,3 +235,49 @@ test("spellbooks: add a Boccob's book, write and copy spells into it", async ({ 
   await expect(page.getByText('By book')).toBeVisible()
   noErrors()
 })
+
+test('cleric: domains, prepare from the whole list, swap for a cure spell', async ({ page }) => {
+  const noErrors = failOnErrors(page)
+  await page.goto('./')
+  await page.waitForURL(/#\/library/)
+  await page.getByRole('link', { name: 'Create' }).click()
+  await page.waitForURL(/#\/setup/)
+  await page.getByRole('combobox', { name: /^Class/ }).selectOption('cleric')
+  await page.getByPlaceholder('e.g. Mialee').fill('Jozan')
+  await page.getByRole('button', { name: 'Increase Cleric level' }).click({ clickCount: 2 }) // level 3
+  await page.getByLabel('Wisdom score value').fill('16')
+  await expect(page.getByText('Intelligence when you started')).toHaveCount(0)
+  await expect(page.getByRole('combobox', { name: /^Specialty/ })).toHaveCount(0)
+  await page.getByRole('combobox', { name: /^First domain/ }).selectOption('Fire')
+  await page.getByRole('combobox', { name: /^Second domain/ }).selectOption('Sun')
+  await page.getByRole('combobox', { name: /^Alignment/ }).selectOption('LG')
+  await page.getByRole('button', { name: 'Create character' }).click()
+
+  // clerics go straight to Prepare; no spellbook tab
+  await page.waitForURL(/#\/prepare/)
+  await expect(page.getByRole('link', { name: 'Book' })).toHaveCount(0)
+  await expect(page.getByText('+ 1 domain').first()).toBeVisible()
+
+  // a domain slot only offers Fire/Sun spells
+  await page.getByRole('button', { name: /Empty, tap to prepare.*Domain/ }).first().click()
+  await expect(page.getByText('Only spells from your domains (Fire, Sun) can go in this slot.')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Prepare Burning Hands', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Prepare Bless', exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Prepare Burning Hands', exact: true }).click()
+
+  // a normal 1st-level slot offers the cleric list (Bless), not evil spells for a lawful good cleric
+  const firstLevel = page.locator('section').filter({ has: page.getByRole('heading', { name: '1st level' }) })
+  await firstLevel.getByRole('button', { name: /Empty, tap to prepare/ }).first().click()
+  await expect(page.getByRole('button', { name: 'Prepare Bless', exact: true })).toBeVisible()
+  await page.getByRole('dialog').getByPlaceholder('Search spells').fill('Protection from Good')
+  await expect(page.getByRole('button', { name: 'Prepare Protection from Good', exact: true })).toHaveCount(0)
+  await page.getByRole('dialog').getByPlaceholder('Search spells').fill('Bless')
+  await page.getByRole('button', { name: 'Prepare Bless', exact: true }).click()
+
+  // Today: swap Bless for Cure Light Wounds
+  await page.getByRole('link', { name: 'Today' }).click()
+  await page.getByRole('button', { name: 'Details for Bless' }).click()
+  await page.getByRole('button', { name: 'Swap for Cure Light Wounds' }).click()
+  await expect(page.getByRole('status')).toContainText('Cure Light Wounds (instead of Bless)')
+  noErrors()
+})

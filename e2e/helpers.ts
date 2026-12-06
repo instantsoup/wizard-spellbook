@@ -27,7 +27,7 @@ export async function createEvoker(page: Page, starting = ['Magic Missile', 'Shi
   await page.getByLabel('Specialty').selectOption('Evocation')
   await page.getByRole('button', { name: 'Enchantment' }).click()
   await page.getByRole('button', { name: 'Illusion' }).click()
-  await page.getByRole('button', { name: 'Create wizard' }).click()
+  await page.getByRole('button', { name: 'Create character' }).click()
   await page.waitForURL(/setup\/spells/)
   for (const n of starting) await page.getByRole('button', { name: `Choose ${n}`, exact: true }).click()
   await page.getByRole('button', { name: new RegExp(`Add ${starting.length} spell`) }).click()

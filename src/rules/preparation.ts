@@ -202,6 +202,15 @@ export function castOne(slots: PreparedSlot[], group: Pick<CastGroup, 'slotIndex
   return { slots: index < 0 ? slots : setExpended(slots, index, true), index }
 }
 
+/**
+ * Cleric spontaneous casting: spends one copy of a prepared spell (never a domain slot) to cast
+ * the cure or inflict spell instead. index is -1 if no copy can be swapped.
+ */
+export function swapOne(slots: PreparedSlot[], group: Pick<CastGroup, 'slotIndexes'>): { slots: PreparedSlot[]; index: number } {
+  const index = group.slotIndexes.find((i) => slots[i] && !slots[i].expended && slots[i].kind !== 'domain') ?? -1
+  return { slots: index < 0 ? slots : setExpended(slots, index, true), index }
+}
+
 /** Un-casts one copy (last expended slot). */
 export function restoreOne(slots: PreparedSlot[], group: Pick<CastGroup, 'slotIndexes'>): { slots: PreparedSlot[]; index: number } {
   const index = [...group.slotIndexes].reverse().find((i) => slots[i]?.expended) ?? -1

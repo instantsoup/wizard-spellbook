@@ -9,6 +9,7 @@ import { candidatesForSlot, type PreparedSlot, type WizardCharacter } from '../.
 export function slotTitle(slot: Pick<PreparedSlot, 'slotLevel' | 'kind'>, specialty?: string) {
   const lvl = slot.slotLevel === 0 ? '0-level' : `${ordinal(slot.slotLevel)}-level`
   if (slot.kind === 'specialist') return `${lvl} ${specialty} slot`
+  if (slot.kind === 'domain') return `${lvl} domain slot`
   if (slot.kind === 'bonus') return `${lvl} bonus slot`
   return `${lvl} slot`
 }
@@ -38,8 +39,17 @@ export function SlotPickerSheet({
       {slot.kind === 'specialist' && (
         <p className="-mt-2 mb-3 text-sm text-ink/70">Only {character.specialty} spells can go in this slot.</p>
       )}
+      {slot.kind === 'domain' && (
+        <p className="-mt-2 mb-3 text-sm text-ink/70">Only spells from your domains ({(character.domains ?? []).join(', ')}) can go in this slot.</p>
+      )}
       {candidates.length > 8 && (
-        <input className={`${inputClass} mb-2`} type="search" placeholder="Search your book" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <input
+          className={`${inputClass} mb-2`}
+          type="search"
+          placeholder={character.casterClass === 'cleric' ? 'Search spells' : 'Search your book'}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
       )}
       {levels.map((l) => (
         <section key={l} className="mb-3">
@@ -71,7 +81,7 @@ export function SlotPickerSheet({
       ))}
       {candidates.length === 0 && (
         <p className="py-6 text-center text-ink/60">
-          No spells in your book fit this slot.
+          {character.casterClass === 'cleric' ? 'No spells fit this slot.' : 'No spells in your book fit this slot.'}
           {slot.kind === 'specialist' ? ` Add ${character.specialty} spells from the Library.` : ''}
         </p>
       )}

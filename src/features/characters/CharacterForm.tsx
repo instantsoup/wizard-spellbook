@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { SCHOOL_STYLE } from '../../components/schools'
 import { Button, Card, Chip, Field, inputClass, Messages, SectionTitle, Stepper } from '../../components/ui'
 import type { CharacterInput } from '../../data/characters'
+import { useSpells } from '../../data/spells'
 import {
   ALIGNMENT_NAMES,
   ALIGNMENTS,
@@ -9,7 +10,13 @@ import {
   abilityModifier,
   casterLevel,
   bonusSpellModifier,
+  CASTER_CLASSES,
+  CLASS_LABEL,
   dcModifier,
+  effectiveCastingAbility,
+  isCleric,
+  type CasterClass,
+  type IntScore,
   requiredProhibitedCount,
   SPECIALIZABLE_SCHOOLS,
   validateCharacter,
@@ -27,6 +34,9 @@ export const NEW_CHARACTER: CharacterInput = {
 }
 
 const signed = (n: number) => (n >= 0 ? `+${n}` : `${n}`)
+const DEFAULT_WIS: IntScore = { base: 16, enhancement: 0, inherent: 0 }
+/** The PHB's domains, listed first; other books' domains (and Kan'Derra's Facets) follow. */
+const CORE_DOMAINS = ['Air', 'Animal', 'Chaos', 'Death', 'Destruction', 'Earth', 'Evil', 'Fire', 'Good', 'Healing', 'Knowledge', 'Law', 'Luck', 'Magic', 'Plant', 'Protection', 'Strength', 'Sun', 'Travel', 'Trickery', 'War', 'Water']
 
 export function CharacterForm({
   initial = NEW_CHARACTER,
@@ -46,6 +56,26 @@ export function CharacterForm({
   const [busy, setBusy] = useState(false)
 
   const set = (patch: Partial<CharacterInput>) => setC((prev) => ({ ...prev, ...patch }))
+  const cleric = isCleric(c)
+  const className = CLASS_LABEL[c.casterClass ?? 'wizard']
+  const { spells: allSpells } = useSpells('all')
+  const otherDomains = useMemo(
+    () => [...new Set(allSpells.flatMap((sp) => Object.keys(sp.domains ?? {})))].filter((d) => !CORE_DOMAINS.includes(d)).sort(),
+    [allSpells],
+  )
+  const setClass = (casterClass: CasterClass) =>
+    set(
+      casterClass === 'cleric'
+        ? { casterClass, specialty: undefined, prohibited: [], wis: c.wis ?? DEFAULT_WIS, domains: c.domains ?? [] }
+        : { casterClass },
+    )
+  const setWis = (patch: Partial<IntScore>) => set({ wis: { ...(c.wis ?? DEFAULT_WIS), ...patch } })
+  const setDomain = (i: number, d: string) => {
+    const domains = [...(c.domains ?? [])]
+    domains[i] = d
+    set({ domains: domains.filter(Boolean) })
+  }
+  const neutralGoodEvil = !c.alignment || !(c.alignment.endsWith('G') || c.alignment.endsWith('E'))
   const setInt = (patch: Partial<CharacterInput['int']>) => {
     const int = { ...c.int, ...patch }
     const changes: Partial<CharacterInput> = { int }
@@ -62,8 +92,10 @@ export function CharacterForm({
     c.wizardLevel === 1 ? { ...c, intAtLevel1: c.int.base, intModAtLevel1: abilityModifier(c.int.base) } : c
   const need = requiredProhibitedCount(c.specialty)
   const result = validateCharacter(effective)
-  const errors = [...(c.name.trim() ? [] : ['Give your wizard a name.']), ...result.errors]
+  const errors = [...(c.name.trim() ? [] : ['Give your character a name.']), ...result.errors]
   const totalInt = c.int.base + c.int.enhancement + c.int.inherent
+  const totalAbility = effectiveCastingAbility(c)
+  const abilityName = cleric ? 'Wisdom' : 'Intelligence'
 
   const toggleProhibited = (s: School) =>
     set({ prohibited: c.prohibited.includes(s) ? c.prohibited.filter((p) => p !== s) : [...c.prohibited, s] })
@@ -86,13 +118,22 @@ export function CharacterForm({
         <Field label="Name">
           <input className={inputClass} value={c.name} onChange={(e) => set({ name: e.target.value })} placeholder="e.g. Mialee" autoComplete="off" />
         </Field>
-        <Field label="Wizard level" group>
-          <Stepper label="Wizard level" value={c.wizardLevel} min={1} max={20} onChange={(v) => set({ wizardLevel: v })} />
+        <Field label="Class">
+          <select className={inputClass} value={c.casterClass ?? 'wizard'} onChange={(e) => setClass(e.target.value as CasterClass)}>
+            {CASTER_CLASSES.map((k) => (
+              <option key={k} value={k}>
+                {CLASS_LABEL[k]}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field label={`${className} level`} group>
+          <Stepper label={`${className} level`} value={c.wizardLevel} min={1} max={20} onChange={(v) => set({ wizardLevel: v })} />
         </Field>
         <Field
           label="Prestige class caster levels"
           group
-          hint={`Levels in a prestige class that add +1 level of wizard spellcasting. Your caster level is ${casterLevel(c)}: it sets spells per day, and each level after 1st gives two free spells.`}
+          hint={`Levels in a prestige class that add +1 level of ${className.toLowerCase()} spellcasting. Your caster level is ${casterLevel(c)}: it sets spells per day${cleric ? '' : ', and each level after 1st gives two free spells'}.`}
         >
           <Stepper
             label="Prestige class caster levels"
@@ -111,10 +152,10 @@ export function CharacterForm({
             className={inputClass}
             value={c.customCasting ? 'custom' : 'int'}
             onChange={(e) =>
-              set({ customCasting: e.target.value === 'custom' ? { score: totalInt, dc: abilityModifier(totalInt) } : undefined })
+              set({ customCasting: e.target.value === 'custom' ? { score: totalAbility, dc: abilityModifier(totalAbility) } : undefined })
             }
           >
-            <option value="int">Intelligence</option>
+            <option value="int">{abilityName}</option>
             <option value="custom">Custom score and DC modifier</option>
           </select>
         </Field>
@@ -123,7 +164,7 @@ export function CharacterForm({
             <Field
               label="Score for spells per day"
               group
-              hint={`Used as if it were your Intelligence: bonus spells (${signed(bonusSpellModifier(c))}) and the minimum score of 10 + spell level to cast. Tainted Scholar: 10 + depravity.`}
+              hint={`Used as if it were your ${abilityName}: bonus spells (${signed(bonusSpellModifier(c))}) and the minimum score of 10 + spell level to cast. Tainted Scholar: 10 + depravity.`}
             >
               <Stepper
                 label="Score for spells per day"
@@ -142,12 +183,73 @@ export function CharacterForm({
                 onChange={(v) => set({ customCasting: { ...c.customCasting!, dc: v } })}
               />
             </Field>
-            <p className="text-xs text-ink/60">Intelligence below then only sets your starting spells.</p>
+            {!cleric && <p className="text-xs text-ink/60">Intelligence below then only sets your starting spells.</p>}
           </>
         )}
         <p className="text-sm text-ink/70">Spell DC = 10 + spell level {signed(dcModifier(c))}</p>
       </Card>
 
+{cleric ? (
+<>
+      <Card className="space-y-4">
+        <div className="flex items-baseline justify-between">
+          <h2 className="font-display text-lg text-leather">Wisdom</h2>
+          <span className="font-display text-xl text-leather">
+            {totalAbility} <span className="text-base text-ink/60">({signed(abilityModifier(totalAbility))})</span>
+          </span>
+        </div>
+        <Field group label="Wisdom score" hint="Your current score, including your racial modifier and level-up increases. Item and tome bonuses go below.">
+          <Stepper label="Wisdom score" value={(c.wis ?? DEFAULT_WIS).base} min={3} max={50} onChange={(v) => setWis({ base: v })} />
+        </Field>
+        <div className="grid grid-cols-2 gap-3">
+          <Field label="Item bonus" hint="Periapt of Wisdom">
+            <select className={inputClass} value={(c.wis ?? DEFAULT_WIS).enhancement} onChange={(e) => setWis({ enhancement: Number(e.target.value) })}>
+              {[0, 2, 4, 6].map((n) => (
+                <option key={n} value={n}>
+                  {n ? `+${n}` : 'None'}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label="Tome / wish bonus" hint="Inherent bonus">
+            <select className={inputClass} value={(c.wis ?? DEFAULT_WIS).inherent} onChange={(e) => setWis({ inherent: Number(e.target.value) })}>
+              {[0, 1, 2, 3, 4, 5].map((n) => (
+                <option key={n} value={n}>
+                  {n ? `+${n}` : 'None'}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
+      </Card>
+
+      <Card className="space-y-3">
+        <h2 className="font-display text-lg text-leather">Domains</h2>
+        {[0, 1].map((i) => (
+          <Field key={i} label={i === 0 ? 'First domain' : 'Second domain'}>
+            <select className={inputClass} value={c.domains?.[i] ?? ''} onChange={(e) => setDomain(i, e.target.value)}>
+              <option value="">Choose…</option>
+              <optgroup label="Player's Handbook">
+                {CORE_DOMAINS.map((d) => (
+                  <option key={d} value={d} disabled={c.domains?.[1 - i] === d}>
+                    {d}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Other books and Kan'Derra">
+                {otherDomains.map((d) => (
+                  <option key={d} value={d} disabled={c.domains?.[1 - i] === d}>
+                    {d}
+                  </option>
+                ))}
+              </optgroup>
+            </select>
+          </Field>
+        ))}
+        <p className="text-xs text-ink/60">You get one domain slot per spell level, for a spell from either domain.</p>
+      </Card>
+</>
+) : (
       <Card className="space-y-4">
         <div className="flex items-baseline justify-between">
           <h2 className="font-display text-lg text-leather">Intelligence</h2>
@@ -202,6 +304,7 @@ export function CharacterForm({
           </Field>
         )}
       </Card>
+)}
 
       <Card className="space-y-3">
         <Field label="Alignment">
@@ -218,12 +321,40 @@ export function CharacterForm({
             ))}
           </select>
         </Field>
+        {cleric && (
+          <>
+            <Field label="Deity's alignment">
+              <select
+                className={inputClass}
+                value={c.deityAlignment ?? ''}
+                onChange={(e) => set({ deityAlignment: (e.target.value || undefined) as Alignment | undefined })}
+              >
+                <option value="">Not set</option>
+                {ALIGNMENTS.map((a) => (
+                  <option key={a} value={a}>
+                    {ALIGNMENT_NAMES[a]}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            {neutralGoodEvil && (
+              <Field label="Spontaneous casting">
+                <select className={inputClass} value={c.spontaneous ?? 'cure'} onChange={(e) => set({ spontaneous: e.target.value as 'cure' | 'inflict' })}>
+                  <option value="cure">Cure spells</option>
+                  <option value="inflict">Inflict spells</option>
+                </select>
+              </Field>
+            )}
+          </>
+        )}
         <p className="text-xs text-ink/60">
-          Evil characters can't cast sanctified spells. Casting a spell of an opposed alignment (good, evil, law, chaos) is noted
-          as an act of that alignment.
+          {cleric
+            ? "Clerics can't cast spells of an alignment opposed to their own or their deity's. Good clerics swap prepared spells for cure spells, evil ones for inflict spells; neutral clerics choose."
+            : 'Evil characters can\'t cast sanctified spells. Casting a spell of an opposed alignment (good, evil, law, chaos) is noted as an act of that alignment.'}
         </p>
       </Card>
 
+      {!cleric && (
       <Card className="space-y-3">
         <h2 className="font-display text-lg text-leather">School</h2>
         <Field label="Specialty">
@@ -271,6 +402,7 @@ export function CharacterForm({
           </div>
         )}
       </Card>
+      )}
 
       <Card>
         <SectionTitle>Spells per day</SectionTitle>

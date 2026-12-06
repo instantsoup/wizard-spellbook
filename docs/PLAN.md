@@ -380,8 +380,17 @@ prepare sanctified spells (Book of Exalted Deeds), and those are hidden from the
 A spell with an alignment descriptor opposed to the character's (or a corrupt spell, for a
 good character) gets a note that casting it is an act of that alignment; wizards aren't
 stopped from casting it. Corrupt and sanctified spells are on every prepared caster's list
-(field `special`). The cleric rule (no spells opposed to your or your deity's alignment)
-comes with cleric mode.
+(field `special`). Clerics can't cast spells opposed to their own or their deity's alignment.
+
+## Clerics
+
+`casterClass: 'cleric'` uses the SRD cleric spells-per-day table (orisons up to 6), Wisdom
+(`wis`) for bonus spells, minimum score and DCs, and gets one domain slot per spell level 1–9
+for a spell from either of its two `domains` (at that domain's level or lower). Clerics prepare
+from the whole cleric list plus their domain spells (`useCastingSpells`), so they have no
+spellbook: the Book and Ledger tabs are hidden and new clerics go straight to Prepare. On Today,
+a prepared spell (not a domain slot) can be swapped for the cure spell of its level (good, or
+neutral choosing cure) or the inflict spell (evil, or neutral choosing inflict).
 
 ## 8. Table rules
 

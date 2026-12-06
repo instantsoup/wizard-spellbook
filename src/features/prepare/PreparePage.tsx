@@ -1,28 +1,24 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { levelLabel, SCHOOL_STYLE } from '../../components/schools'
 import { Button, Card, Loading, Messages, Page } from '../../components/ui'
 import { saveDaySlots } from '../../data/days'
 import type { CharacterRecord } from '../../data/db'
-import { useKnownSpells } from '../../data/hooks'
+import { useCastingSpells } from '../../data/castingSpells'
 import type { Spell } from '../../data/spell-schema'
-import { useSpells } from '../../data/spells'
-import { canFillSlot, castingScoreName, computeSlots, dayUsage, minIntForSpellLevel, reconcileDay, validateDay, type PreparedSlot } from '../../rules'
+import { canFillSlot, castingScoreName, computeSlots, dayUsage, isCleric, minIntForSpellLevel, reconcileDay, validateDay, type PreparedSlot } from '../../rules'
 import { dayTitle, RestSheet, useDay } from './shared'
 import { SlotPickerSheet } from './SlotPickerSheet'
 import { TemplatesSheet } from './TemplatesSheet'
 
 export function PreparePage({ character }: { character: CharacterRecord }) {
   const day = useDay(character)
-  const known = useKnownSpells(character.id)
-  const { byId, loading } = useSpells()
+  const { pool: knownSpells, byId, knownIds, loading } = useCastingSpells(character)
   const [picking, setPicking] = useState<number>()
   const [sheet, setSheet] = useState<'rest' | 'templates'>()
+  const cleric = isCleric(character)
 
-  const knownIds = useMemo(() => new Set((known ?? []).map((k) => k.spellId)), [known])
-  const knownSpells = useMemo(() => [...knownIds].map((id) => byId.get(id)).filter((s): s is Spell => !!s), [knownIds, byId])
-
-  if (!day || !known || loading) return <Loading />
+  if (!day || loading) return <Loading />
 
   const levels = computeSlots(character)
   const check = validateDay(character, day.slots, byId, knownIds)
@@ -58,7 +54,7 @@ export function PreparePage({ character }: { character: CharacterRecord }) {
           </Button>
         </Card>
       )}
-      {knownSpells.length === 0 && (
+      {!cleric && knownSpells.length === 0 && (
         <Card className="mb-4 text-center">
           <p className="mb-3">Your book is empty.</p>
           <Link to="/library">
@@ -77,6 +73,7 @@ export function PreparePage({ character }: { character: CharacterRecord }) {
               <span className="text-xs text-ink/60">
                 DC {l.dc} · {u?.prepared ?? 0}/{l.total} · {l.base} base{l.bonus ? ` + ${l.bonus} bonus` : ''}
                 {l.specialist ? ` + ${l.specialist} ${SCHOOL_STYLE[character.specialty!].abbr}` : ''}
+                {l.domain ? ` + ${l.domain} domain` : ''}
               </span>
             </div>
             {l.locked ? (
@@ -144,6 +141,8 @@ function SlotRow({
       <span className="rounded px-1.5 py-0.5 text-[11px] font-semibold uppercase text-parchment" style={{ backgroundColor: SCHOOL_STYLE[specialty].color }}>
         {SCHOOL_STYLE[specialty].abbr}
       </span>
+    ) : slot.kind === 'domain' ? (
+      <span className="rounded border border-leather/40 bg-leather/10 px-1.5 py-0.5 text-[11px] font-semibold uppercase text-leather">Domain</span>
     ) : slot.kind === 'bonus' ? (
       <span className="rounded border border-leather/40 px-1.5 py-0.5 text-[11px] font-semibold uppercase text-leather">Bonus</span>
     ) : null

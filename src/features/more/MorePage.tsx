@@ -5,6 +5,7 @@ import { downloadBackup, parseBackup, restoreBackup } from '../../data/backup'
 import { deleteCharacter, setActiveCharacter } from '../../data/characters'
 import type { CharacterRecord } from '../../data/db'
 import { useCharacters, useSetting } from '../../data/hooks'
+import { CLASS_LABEL } from '../../rules'
 import { getTheme, setTheme, type ThemeChoice } from '../../theme'
 import { FEEDBACK_KINDS, feedbackUrl, type FeedbackKind } from './feedback'
 
@@ -23,7 +24,9 @@ export function MorePage({ character }: { character?: CharacterRecord }) {
     const url = feedbackUrl(fbKind, fbTitle, fbDetails, {
       Version: __BUILD_ID__,
       Page: location.hash || '#/',
-      Wizard: character ? `level ${character.wizardLevel}${character.specialty ? `, ${character.specialty}` : ''}` : 'none',
+      Character: character
+        ? `${CLASS_LABEL[character.casterClass ?? 'wizard']} ${character.wizardLevel}${character.specialty ? `, ${character.specialty}` : ''}${character.domains?.length ? `, ${character.domains.join('/')}` : ''}`
+        : 'none',
       Device: navigator.userAgent,
     })
     window.open(url, '_blank', 'noopener')
@@ -33,7 +36,7 @@ export function MorePage({ character }: { character?: CharacterRecord }) {
     try {
       const backup = parseBackup(await file.text())
       const n = backup.data.characters?.length ?? 0
-      if (!confirm(`Replace ALL data on this device with this backup (${n} wizard${n === 1 ? '' : 's'}, from ${backup.exportedAt.slice(0, 10)})?`)) return
+      if (!confirm(`Replace ALL data on this device with this backup (${n} character${n === 1 ? '' : 's'}, from ${backup.exportedAt.slice(0, 10)})?`)) return
       await restoreBackup(backup)
       setMsg({ warnings: ['Backup restored.'] })
     } catch (e) {
@@ -51,8 +54,9 @@ export function MorePage({ character }: { character?: CharacterRecord }) {
             <button type="button" className="min-h-11 flex-1 text-left" onClick={() => setActiveCharacter(c.id)}>
               <span className={c.id === character?.id ? 'font-semibold text-rubric' : ''}>{c.name}</span>
               <span className="ml-2 text-sm text-ink/60">
-                Wizard {c.wizardLevel}
+                {CLASS_LABEL[c.casterClass ?? 'wizard']} {c.wizardLevel}
                 {c.specialty ? ` · ${c.specialty}` : ''}
+                {c.domains?.length ? ` · ${c.domains.join(', ')}` : ''}
               </span>
             </button>
             {c.id === character?.id && (
@@ -103,7 +107,7 @@ export function MorePage({ character }: { character?: CharacterRecord }) {
         </Field>
       </Card>
 
-      {character && (
+      {character && character.casterClass !== 'cleric' && (
         <>
           <SectionTitle>Gold</SectionTitle>
           <Card className="flex items-center justify-between gap-3">
@@ -166,7 +170,7 @@ export function MorePage({ character }: { character?: CharacterRecord }) {
         <Field label="Title">
           <input className={inputClass} value={fbTitle} onChange={(e) => setFbTitle(e.target.value)} placeholder="Short summary" />
         </Field>
-        <Field label="Details" hint="App version, wizard level and device are added automatically.">
+        <Field label="Details" hint="App version, your character's class and level, and device are added automatically.">
           <textarea className={`${inputClass} min-h-24`} value={fbDetails} onChange={(e) => setFbDetails(e.target.value)} />
         </Field>
         <Button className="w-full" disabled={!fbTitle.trim()} onClick={sendFeedback}>
