@@ -6,6 +6,17 @@ export function effectiveInt(c: WizardCharacter): number {
   return c.int.base + c.int.enhancement + c.int.inherent
 }
 
+export const isCleric = (c: Pick<WizardCharacter, 'casterClass'>) => c.casterClass === 'cleric'
+
+/** The casting ability score with bonuses: Wisdom for clerics, Int for wizards. */
+export function effectiveCastingAbility(c: WizardCharacter): number {
+  if (isCleric(c)) {
+    const w = c.wis ?? { base: 10, enhancement: 0, inherent: 0 }
+    return w.base + w.enhancement + w.inherent
+  }
+  return effectiveInt(c)
+}
+
 /** Caster level for spells per day: wizard levels plus prestige class levels that add spellcasting (max 20). */
 export function casterLevel(c: WizardCharacter): number {
   return Math.min(MAX_WIZARD_LEVEL, c.wizardLevel + (c.extraCasterLevels ?? 0))
@@ -13,7 +24,7 @@ export function casterLevel(c: WizardCharacter): number {
 
 /** Score for bonus spells per day and the minimum to cast: the custom one if set, otherwise Int. */
 export function castingScore(c: WizardCharacter): number {
-  return c.customCasting?.score ?? effectiveInt(c)
+  return c.customCasting?.score ?? effectiveCastingAbility(c)
 }
 
 /** Modifier for bonus spells per day (from the casting score). */
@@ -23,11 +34,11 @@ export function bonusSpellModifier(c: WizardCharacter): number {
 
 /** Modifier added to spell DCs: the custom one if set, otherwise Int's. */
 export function dcModifier(c: WizardCharacter): number {
-  return c.customCasting?.dc ?? abilityModifier(effectiveInt(c))
+  return c.customCasting?.dc ?? abilityModifier(effectiveCastingAbility(c))
 }
 
-/** What the casting score is called in messages: "Int" or "casting score". */
-export const castingScoreName = (c: WizardCharacter): string => (c.customCasting ? 'casting score' : 'Int')
+/** What the casting score is called in messages: "Int", "Wis" or "casting score". */
+export const castingScoreName = (c: WizardCharacter): string => (c.customCasting ? 'casting score' : isCleric(c) ? 'Wis' : 'Int')
 
 /** Is the casting score at least 10 + spell level? */
 export function meetsCastingMinimum(c: WizardCharacter, spellLevel: number): boolean {
@@ -51,6 +62,7 @@ export function requiredProhibitedCount(specialty: School | undefined): number {
 
 /** Validates level, Int and the specialist/prohibited school choice. */
 export function validateCharacter(c: WizardCharacter): RuleCheck {
+  if (isCleric(c)) return validateCleric(c)
   const errors: string[] = []
   const warnings: string[] = []
 
@@ -93,5 +105,27 @@ export function validateCharacter(c: WizardCharacter): RuleCheck {
   if (prohibited.includes('Divination')) errors.push('Divination cannot be a prohibited school.')
   if (prohibited.includes('Universal')) errors.push('Universal cannot be a prohibited school.')
 
+  return check(errors, warnings)
+}
+
+/** Cleric: level, Wisdom and exactly two different domains; no specialty school. */
+function validateCleric(c: WizardCharacter): RuleCheck {
+  const errors: string[] = []
+  const warnings: string[] = []
+  if (!Number.isInteger(c.wizardLevel) || c.wizardLevel < MIN_WIZARD_LEVEL || c.wizardLevel > MAX_WIZARD_LEVEL) {
+    errors.push('Cleric level must be between 1 and 20.')
+  }
+  const extra = c.extraCasterLevels ?? 0
+  if (!Number.isInteger(extra) || extra < 0) errors.push('Prestige class caster levels must be 0 or more.')
+  else if (c.wizardLevel + extra > MAX_WIZARD_LEVEL) warnings.push('Caster level is capped at 20 for spells per day.')
+  const wis = c.wis ?? { base: 10, enhancement: 0, inherent: 0 }
+  for (const [k, v] of Object.entries(wis)) {
+    if (!Number.isInteger(v)) errors.push(`Wis ${k} must be a whole number.`)
+  }
+  if (wis.base < 1) errors.push('Wisdom score must be at least 1.')
+  if (!meetsCastingMinimum(c, 1)) warnings.push(`With ${castingScoreName(c)} below 11 a cleric cannot cast 1st-level spells.`)
+  const domains = c.domains ?? []
+  if (domains.length !== 2 || new Set(domains).size !== 2) errors.push('Choose two different domains.')
+  if (c.specialty || c.prohibited.length) errors.push('Clerics have no specialty or prohibited schools.')
   return check(errors, warnings)
 }

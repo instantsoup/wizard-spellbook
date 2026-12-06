@@ -23,8 +23,10 @@ export interface IntScore {
   inherent: number
 }
 
-/** Spellcasting classes the app knows. Only wizard so far; others will come later. */
-export type CasterClass = 'wizard'
+/** Spellcasting classes the app knows. */
+export type CasterClass = 'wizard' | 'cleric'
+export const CASTER_CLASSES: readonly CasterClass[] = ['wizard', 'cleric']
+export const CLASS_LABEL: Record<CasterClass, string> = { wizard: 'Wizard', cleric: 'Cleric' }
 
 /** The parts of a character the rules engine needs. */
 export interface WizardCharacter {
@@ -32,6 +34,7 @@ export interface WizardCharacter {
   casterClass?: CasterClass
   /** Unset = no alignment checks. */
   alignment?: Alignment
+  /** Class level (named for wizards, the first class; used for every class). */
   wizardLevel: number
   /** Levels in prestige classes that add +1 wizard spellcasting level (default 0). */
   extraCasterLevels?: number
@@ -50,6 +53,17 @@ export interface WizardCharacter {
   /** undefined = generalist */
   specialty?: School
   prohibited: School[]
+  /** Cleric: Wisdom, the casting ability (wizards use `int`). */
+  wis?: IntScore
+  /** Cleric: the two domains chosen, by name as spell files spell them (e.g. "Fire"). */
+  domains?: string[]
+  /** Cleric: the deity's alignment; spells opposed to it can't be cast. Unset = no deity check. */
+  deityAlignment?: Alignment
+  /**
+   * Cleric: spontaneous casting. Good clerics convert to cure spells, evil ones to inflict;
+   * a neutral cleric chooses (default cure).
+   */
+  spontaneous?: 'cure' | 'inflict'
 }
 
 export type AcquisitionMethod =
@@ -82,7 +96,8 @@ export interface KnownSpell {
   note?: string
 }
 
-export type SlotKind = 'base' | 'bonus' | 'specialist'
+/** `domain`: a cleric's extra slot per spell level, for a spell from one of the two domains. */
+export type SlotKind = 'base' | 'bonus' | 'specialist' | 'domain'
 
 export interface PreparedSlot {
   slotLevel: number

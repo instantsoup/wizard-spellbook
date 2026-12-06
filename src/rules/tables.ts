@@ -29,6 +29,34 @@ export const WIZARD_SPELLS_PER_DAY: readonly (readonly (number | null)[])[] = [
   /* 20 */ [4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
 ]
 
+/**
+ * SRD Table: The Cleric, spells per day (without the domain spell, which adds one slot at
+ * each spell level 1–9). Same layout as the wizard table.
+ */
+export const CLERIC_SPELLS_PER_DAY: readonly (readonly (number | null)[])[] = [
+  [],
+  /*  1 */ [3, 1, _, _, _, _, _, _, _, _],
+  /*  2 */ [4, 2, _, _, _, _, _, _, _, _],
+  /*  3 */ [4, 2, 1, _, _, _, _, _, _, _],
+  /*  4 */ [5, 3, 2, _, _, _, _, _, _, _],
+  /*  5 */ [5, 3, 2, 1, _, _, _, _, _, _],
+  /*  6 */ [5, 3, 3, 2, _, _, _, _, _, _],
+  /*  7 */ [6, 4, 3, 2, 1, _, _, _, _, _],
+  /*  8 */ [6, 4, 3, 3, 2, _, _, _, _, _],
+  /*  9 */ [6, 4, 4, 3, 2, 1, _, _, _, _],
+  /* 10 */ [6, 4, 4, 3, 3, 2, _, _, _, _],
+  /* 11 */ [6, 5, 4, 4, 3, 2, 1, _, _, _],
+  /* 12 */ [6, 5, 4, 4, 3, 3, 2, _, _, _],
+  /* 13 */ [6, 5, 5, 4, 4, 3, 2, 1, _, _],
+  /* 14 */ [6, 5, 5, 4, 4, 3, 3, 2, _, _],
+  /* 15 */ [6, 5, 5, 5, 4, 4, 3, 2, 1, _],
+  /* 16 */ [6, 5, 5, 5, 4, 4, 3, 3, 2, _],
+  /* 17 */ [6, 5, 5, 5, 5, 4, 4, 3, 2, 1],
+  /* 18 */ [6, 5, 5, 5, 5, 4, 4, 3, 3, 2],
+  /* 19 */ [6, 5, 5, 5, 5, 5, 4, 4, 3, 3],
+  /* 20 */ [6, 5, 5, 5, 5, 5, 4, 4, 4, 4],
+]
+
 export const MIN_WIZARD_LEVEL = 1
 export const MAX_WIZARD_LEVEL = 20
 
@@ -38,10 +66,11 @@ function assertWizardLevel(level: number) {
   }
 }
 
-/** Base slots for a spell level, or null if the wizard has no access to it yet. */
-export function baseSpellsPerDay(wizardLevel: number, spellLevel: number): number | null {
-  assertWizardLevel(wizardLevel)
-  return WIZARD_SPELLS_PER_DAY[wizardLevel][spellLevel] ?? null
+/** Base slots for a spell level, or null if the caster has no access to it yet. */
+export function baseSpellsPerDay(level: number, spellLevel: number, cls: 'wizard' | 'cleric' = 'wizard'): number | null {
+  assertWizardLevel(level)
+  const table = cls === 'cleric' ? CLERIC_SPELLS_PER_DAY : WIZARD_SPELLS_PER_DAY
+  return table[level][spellLevel] ?? null
 }
 
 /** Highest spell level the wizard has slots for (1 at 1st level, 9 at 17th). */

@@ -2,7 +2,7 @@
 
 import type { Spell } from '../data/spell-schema'
 import { alignmentBar } from './alignment'
-import { isProhibited } from './character'
+import { isCleric, isProhibited } from './character'
 import { computeSlots, listSlots } from './slots'
 import { check, type PreparedSlot, type RuleCheck, type WizardCharacter } from './types'
 
@@ -19,20 +19,62 @@ export function canFillSlot(
   knownSpellIds: ReadonlySet<string>,
 ): RuleCheck {
   const errors: string[] = []
-  if (!knownSpellIds.has(spell.id)) errors.push(`${spell.name} is not in your book.`)
-  if (isProhibited(c, spell.school)) errors.push(`${spell.school} is a prohibited school.`)
   const barred = alignmentBar(c, spell)
-  if (barred) errors.push(barred)
-  if (spell.level > slot.slotLevel) {
-    errors.push(`${spell.name} is level ${spell.level} and won't fit a level ${slot.slotLevel} slot.`)
+  if (isCleric(c)) {
+    // Clerics prepare from the whole cleric list; domain slots take a spell from one of the
+    // two domains, at that domain's level (or lower).
+    if (barred) errors.push(barred)
+    if (slot.kind === 'domain') {
+      const level = domainLevel(c, spell)
+      if (level === undefined) errors.push(`Domain slots only hold spells from your domains (${(c.domains ?? []).join(', ')}).`)
+      else if (level > slot.slotLevel) errors.push(`${spell.name} is a level ${level} domain spell and won't fit a level ${slot.slotLevel} slot.`)
+    } else {
+      const level = spell.levels.Clr
+      if (level === undefined) errors.push(`${spell.name} isn't on the cleric list (only in a domain slot).`)
+      else if (level > slot.slotLevel) errors.push(`${spell.name} is level ${level} and won't fit a level ${slot.slotLevel} slot.`)
+    }
+  } else {
+    if (!knownSpellIds.has(spell.id)) errors.push(`${spell.name} is not in your book.`)
+    if (isProhibited(c, spell.school)) errors.push(`${spell.school} is a prohibited school.`)
+    if (barred) errors.push(barred)
+    if (spell.level > slot.slotLevel) {
+      errors.push(`${spell.name} is level ${spell.level} and won't fit a level ${slot.slotLevel} slot.`)
+    }
   }
   if (slot.kind === 'specialist' && spell.school !== c.specialty) {
     errors.push(`Specialist slots only hold ${c.specialty ?? 'specialty'} spells.`)
   }
   const level = computeSlots(c).find((l) => l.spellLevel === slot.slotLevel)
   if (!level) errors.push(`You have no level ${slot.slotLevel} slots.`)
-  else if (level.locked) errors.push(`Your Int is too low for level ${slot.slotLevel} spells.`)
+  else if (level.locked) errors.push(`Your ${isCleric(c) ? 'Wis' : 'Int'} is too low for level ${slot.slotLevel} spells.`)
   return check(errors)
+}
+
+/** A spell's level in the cleric's own domains (lowest if in both), or undefined. */
+export function domainLevel(c: WizardCharacter, spell: Pick<Spell, 'domains'>): number | undefined {
+  const levels = (c.domains ?? []).map((d) => spell.domains?.[d]).filter((n): n is number => n !== undefined)
+  return levels.length ? Math.min(...levels) : undefined
+}
+
+const CURE = ['cure-minor-wounds', 'cure-light-wounds', 'cure-moderate-wounds', 'cure-serious-wounds', 'cure-critical-wounds', 'cure-light-wounds-mass', 'cure-moderate-wounds-mass', 'cure-serious-wounds-mass', 'cure-critical-wounds-mass']
+const INFLICT = CURE.map((id) => id.replace('cure', 'inflict'))
+
+/**
+ * Cleric spontaneous casting: the cure (good, or neutral choosing cure) or inflict spell a
+ * prepared spell of this level can be swapped for: same level or the highest lower one.
+ * Domain slots can't be swapped. Returns the spell id.
+ */
+export function spontaneousSpell(c: WizardCharacter, slot: Pick<PreparedSlot, 'slotLevel' | 'kind'>): string | undefined {
+  if (!isCleric(c) || slot.kind === 'domain') return undefined
+  const list = spontaneousKind(c) === 'inflict' ? INFLICT : CURE
+  return list[Math.min(slot.slotLevel, list.length - 1)]
+}
+
+/** Good clerics cure, evil clerics inflict, neutral ones choose (default cure). */
+export function spontaneousKind(c: WizardCharacter): 'cure' | 'inflict' {
+  if (c.alignment?.endsWith('G')) return 'cure'
+  if (c.alignment?.endsWith('E')) return 'inflict'
+  return c.spontaneous ?? 'cure'
 }
 
 /** Known spells that may legally fill a slot, sorted by level (highest first) then name. */

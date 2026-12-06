@@ -38,14 +38,26 @@ function axes(a: Alignment): Axis[] {
 export const isEvil = (c: Pick<WizardCharacter, 'alignment'>) => !!c.alignment && axes(c.alignment).includes('Evil')
 
 /** Why this character can't cast the spell at all, or undefined if it can. */
-export function alignmentBar(c: Pick<WizardCharacter, 'alignment'>, spell: Pick<Spell, 'special'>): string | undefined {
+export function alignmentBar(
+  c: Pick<WizardCharacter, 'alignment' | 'casterClass' | 'deityAlignment'>,
+  spell: Pick<Spell, 'special'> & Partial<Pick<Spell, 'descriptors'>>,
+): string | undefined {
   if (spell.special === 'Sanctified' && isEvil(c)) return "Evil characters can't cast sanctified spells."
+  // PHB: a cleric can't cast spells of an alignment opposed to his own or his deity's.
+  if (c.casterClass === 'cleric') {
+    for (const [who, a] of [['your', c.alignment], ["your deity's", c.deityAlignment]] as const) {
+      if (!a) continue
+      const opposed = (spell.descriptors ?? []).find((d) => d in OPPOSITE && axes(a).includes(OPPOSITE[d as Axis]))
+      if (opposed) return `Clerics can't cast ${opposed.toLowerCase()} spells: it's opposed to ${who} alignment.`
+    }
+  }
   return undefined
 }
 
 /** Notes for spells whose alignment the character is opposed to (casting one is an act of that alignment). */
-export function alignmentNotes(c: Pick<WizardCharacter, 'alignment'>, spell: Pick<Spell, 'descriptors' | 'special'>): string[] {
-  if (!c.alignment) return []
+export function alignmentNotes(c: Pick<WizardCharacter, 'alignment' | 'casterClass'>, spell: Pick<Spell, 'descriptors' | 'special'>): string[] {
+  // Clerics are blocked from opposed spells outright (alignmentBar), so no notes.
+  if (!c.alignment || c.casterClass === 'cleric') return []
   const own = axes(c.alignment)
   const spellAxes = new Set<Axis>(spell.descriptors.filter((d): d is Axis => d in OPPOSITE))
   if (spell.special === 'Corrupt') spellAxes.add('Evil')
