@@ -337,9 +337,10 @@ Bottom navigation has five tabs: **Book · Library · Prepare · Today · More**
    - Prohibited schools and their spells don't appear at all. Known spells are marked.
    - The **"Add to book"** sheet has:
      - How it was learned: free pick (shows the free picks left for each level),
-       scroll, another book, research or other.
-     - The fixed cost (for example "3rd level · 300 gp"), plus an optional note
-       and a note.
+       a scroll (the default when no free pick fits), or another wizard's book; plus
+       "copy from your other book" when the spell is already in one of yours.
+     - The fixed cost (for example "3rd level · 300 gp"). Notes are added later from
+       the Book page.
      - Spells above your castable level have no Add button. There's a warning if
        your Int is too low to prepare the spell.
    - **"+ Custom spell"** button.
@@ -439,8 +440,9 @@ copied from. No other expenses.
   prohibited, without component, source, subschool, descriptor. Filters are
   remembered between visits.
 - Add to book sheet: free pick (defaults to the lowest level-up pick that fits),
-  scroll, another book, research or other. A fixed scribing cost, an editable scroll
-  price for scrolls, and an optional note, checked by `canLearn`.
+  scroll (default otherwise) or another wizard's book (research and "other" were
+  dropped; older entries keep their labels). A fixed scribing cost and an editable
+  scroll price for scrolls, checked by `canLearn`. No note field (edit the entry).
 - Book: "Remove from book".
 - My spells: custom spell form (create and edit), import a JSON file (validated,
   all-or-nothing), export as JSON, delete.

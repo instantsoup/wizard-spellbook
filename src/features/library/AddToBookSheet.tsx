@@ -10,13 +10,11 @@ import { loadSelectedBook, pickBook } from '../spellbook/selectedBook'
 import type { Spell } from '../../data/spell-schema'
 import { canLearn, freePickStatus, learnCost, scrollPrice, type AcquisitionMethod, type LearnRequest } from '../../rules'
 
-type Choice = 'free' | Extract<AcquisitionMethod, 'scroll' | 'other-book' | 'research' | 'other' | 'copy'>
+type Choice = 'free' | Extract<AcquisitionMethod, 'scroll' | 'other-book' | 'copy'>
 
 const PAID: { value: Choice; label: string }[] = [
   { value: 'scroll', label: 'From a scroll' },
   { value: 'other-book', label: "From another wizard's book" },
-  { value: 'research', label: 'Independent research' },
-  { value: 'other', label: 'Other' },
 ]
 
 export function AddToBookSheet({
@@ -48,9 +46,8 @@ export function AddToBookSheet({
   const [bookId, setBookId] = useState<string>()
   const book = pickBook(freeBooks, bookId ?? loadSelectedBook(character.id))
   const inOtherBook = known.some((k) => k.spellId === spell.id)
-  const [choice, setChoice] = useState<Choice>(inOtherBook ? 'copy' : canUseFree ? 'free' : 'scroll')
+  const [choice, setChoice] = useState<Choice>(canUseFree ? 'free' : 'scroll')
   const [freeLevel, setFreeLevel] = useState(freeOptions[0]?.wizardLevel)
-  const [note, setNote] = useState('')
   // What the scroll cost, as typed. Starts at the standard price; 0 for a scroll found as loot.
   const [scrollGp, setScrollGp] = useState(String(scrollPrice(spell.level)))
   const [busy, setBusy] = useState(false)
@@ -74,7 +71,7 @@ export function AddToBookSheet({
   const add = async () => {
     setBusy(true)
     const r = await learnSpells(character, [
-      { spell, req, note: note.trim() || undefined, ...(choice === 'scroll' ? { scrollCostGp: scrollCost } : {}) },
+      { spell, req, ...(choice === 'scroll' ? { scrollCostGp: scrollCost } : {}) },
     ])
     setBusy(false)
     if (!r.ok) return setSaveErrors(r.errors)
@@ -159,10 +156,6 @@ export function AddToBookSheet({
           </p>
         </div>
       )}
-      <Field label="Note (optional)">
-        <input className={inputClass} value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. From the lich's tome, session 12" />
-      </Field>
-
       <div className="mt-4 space-y-3">
         <Messages errors={[...result.errors, ...scrollErrors, ...saveErrors]} warnings={result.warnings} />
         <Button className="w-full" disabled={!result.ok || scrollErrors.length > 0 || busy} onClick={add}>
