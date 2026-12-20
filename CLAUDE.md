@@ -29,6 +29,8 @@ decisions that matter most.
   A new class is a new entry there plus any rules new to it.
 - `src/data/`: Dexie (IndexedDB) storage, schema versions and upgrades in `db.ts`, character
   and spellbook actions in `characters.ts`, backup/restore, spell loading and the spell schema.
+  Spells load once into a shared store (`spells.ts`): `useSpells(list)` returns the same arrays
+  to every screen until the spells change, so memoize on them rather than copying.
 - `src/features/<screen>/`: screens (library, spellbook, prepare, today, ledger, characters, more).
   Screens don't import from each other; anything two screens share goes in `src/components/`
   (UI) or `src/data/` (hooks, storage). Rules (costs, pages, which slot to spend) belong in

@@ -12,7 +12,6 @@ import { casterLevel, classRules, freePickStatus, isProhibited, maxSpellLevel } 
 import { AddToBookSheet } from './AddToBookSheet'
 import {
   activeFilterCount,
-  buildSearchIndex,
   EMPTY_FILTERS,
   filterOptions,
   filterSpells,
@@ -47,7 +46,7 @@ export function LibraryPage({ character }: { character?: CharacterRecord }) {
   // already know their whole list.
   const learns = !!rules?.spellbook
   const list: SpellList = rules ? rules.list : browseList
-  const { spells, loading, error } = useSpells(list)
+  const { spells, alphabetical, loading, error } = useSpells(list)
   const [f, setF] = useState<LibraryFilters>(loadFilters)
   const [showMore, setShowMore] = useState(false)
   const [openId, setOpenId] = useState<string>()
@@ -74,12 +73,11 @@ export function LibraryPage({ character }: { character?: CharacterRecord }) {
     () => spells.filter((s) => !neverCastable(character, s)),
     [spells, character],
   )
-  const index = useMemo(() => buildSearchIndex(available), [available])
   const options = useMemo(() => filterOptions(available), [available])
   const knownIds = useMemo(() => new Set((known ?? []).map((k) => k.spellId)), [known])
   const results = useMemo(
-    () => filterSpells(spells, f, { character, knownIds, index, anyLevel: list === 'all' }),
-    [spells, f, character, knownIds, index, list],
+    () => filterSpells(alphabetical, f, { character, knownIds, anyLevel: list === 'all' }),
+    [alphabetical, f, character, knownIds, list],
   )
 
   const hasMore = results.length > limit

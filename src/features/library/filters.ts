@@ -1,5 +1,5 @@
 import MiniSearch from 'minisearch'
-import { allLevels, type School, type Spell } from '../../data/spell-schema'
+import { allLevels, byName, type School, type Spell } from '../../data/spell-schema'
 import { alignmentBar, casterLevel, isProhibited, maxSpellLevel, meetsCastingMinimum, type Character } from '../../rules'
 
 export type ExcludableComponent = 'V' | 'S' | 'M' | 'F' | 'XP'
@@ -40,7 +40,7 @@ export function activeFilterCount(f: LibraryFilters): number {
   )
 }
 
-export function buildSearchIndex(spells: Spell[]) {
+function buildSearchIndex(spells: Spell[]) {
   const index = new MiniSearch<Spell>({
     fields: ['name', 'summary', 'descriptorText', 'description'],
     storeFields: [],
@@ -51,6 +51,17 @@ export function buildSearchIndex(spells: Spell[]) {
   index.addAll(spells)
   return index
 }
+
+// One index per spell list, built the first time someone searches it: the lists come from the
+// shared spell store, so the index survives leaving and reopening the Library.
+const indexes = new WeakMap<Spell[], MiniSearch<Spell>>()
+export function searchIndexFor(spells: Spell[]): MiniSearch<Spell> {
+  let index = indexes.get(spells)
+  if (!index) indexes.set(spells, (index = buildSearchIndex(spells)))
+  return index
+}
+
+const isSortedByName = (spells: Spell[]) => spells.every((s, i) => i === 0 || byName(spells[i - 1], s) <= 0)
 
 /**
  * Applies filters (prohibited schools never appear). Results are alphabetical (use the level
@@ -65,7 +76,7 @@ export function neverCastable(character: Character | undefined, s: Spell): boole
 export function filterSpells(
   spells: Spell[],
   f: LibraryFilters,
-  ctx: { character?: Character; knownIds?: ReadonlySet<string>; index?: MiniSearch<Spell>; anyLevel?: boolean },
+  ctx: { character?: Character; knownIds?: ReadonlySet<string>; anyLevel?: boolean },
 ): Spell[] {
   const { character, knownIds = new Set<string>() } = ctx
   const castable = character ? maxSpellLevel(casterLevel(character)) : 9
@@ -74,10 +85,11 @@ export function filterSpells(
   const schools = f.schools.filter((s) => !prohibited(s))
   const levelMatch = (s: Spell) => (ctx.anyLevel ? allLevels(s).some((l) => f.levels.includes(l)) : f.levels.includes(s.level))
 
-  let ordered = [...spells].sort((a, b) => a.name.localeCompare(b.name))
+  // Lists from the spell store come alphabetical already; sorting again costs a phone ~2,500 comparisons a tap.
+  let ordered = isSortedByName(spells) ? spells : [...spells].sort(byName)
   const q = f.query.trim()
   if (q) {
-    const index = ctx.index ?? buildSearchIndex(spells)
+    const index = searchIndexFor(spells)
     const rank = new Map(index.search(q).map((r, i) => [r.id as string, i]))
     // Names starting with the query come first, then by search relevance.
     const lower = q.toLowerCase()

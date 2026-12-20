@@ -1,10 +1,10 @@
 // Loads the bundled spell files (manifest order) and merges spells stored on the
 // device (imported / custom). Later entries with the same id replace earlier ones.
 
-import { useLiveQuery } from 'dexie-react-hooks'
-import { useEffect, useMemo, useState } from 'react'
+import { liveQuery } from 'dexie'
+import { useSyncExternalStore } from 'react'
 import { db } from './db'
-import { spellsForClass, validateSpellFile, type Spell, type SpellList, type SpellRecord } from './spell-schema'
+import { byName, spellsForClass, validateSpellFile, type Spell, type SpellList, type SpellRecord } from './spell-schema'
 
 const base = () => `${import.meta.env.BASE_URL}data/spells/`
 
@@ -25,42 +25,115 @@ export async function fetchBundledSpells(fetcher: typeof fetch = fetch): Promise
   return lists.flat()
 }
 
-/** Merges spell files by id (later lists win) and keeps the spells on one class list. */
-export function mergeSpells(cls: SpellList, ...lists: SpellRecord[][]): Spell[] {
+/** Merges spell files by id: later lists replace earlier records with the same id. */
+function mergeRecords(lists: SpellRecord[][]): SpellRecord[] {
   const byId = new Map<string, SpellRecord>()
   for (const list of lists) for (const s of list) byId.set(s.id, s)
-  return spellsForClass([...byId.values()], cls).sort((a, b) => a.level - b.level || a.name.localeCompare(b.name))
+  return [...byId.values()]
 }
 
-let bundledPromise: Promise<SpellRecord[]> | undefined
-const loadBundled = () => (bundledPromise ??= fetchBundledSpells())
+/** Merges spell files by id (later lists win) and keeps the spells on one class list. */
+export function mergeSpells(cls: SpellList, ...lists: SpellRecord[][]): Spell[] {
+  return byLevel(spellsForClass(mergeRecords(lists), cls))
+}
+
+const byLevel = (spells: Spell[]) => spells.sort((a, b) => a.level - b.level || byName(a, b))
 
 export interface SpellData {
+  /** By level, then name. */
   spells: Spell[]
+  /** The same spells by name (the Library's order). */
+  alphabetical: Spell[]
   byId: Map<string, Spell>
   loading: boolean
   error?: string
 }
 
+interface Snapshot {
+  /** Bundled files and device spells merged by id; undefined until the files load. */
+  records?: SpellRecord[]
+  error?: string
+}
+
+/**
+ * The app's one copy of the spell data. The bundled files are fetched once and device spells
+ * (imported, custom) watched once; each class list is built once per change and shared by every
+ * screen, so moving between screens doesn't re-merge, re-sort or re-index ~2,500 spells.
+ */
+export function createSpellStore(fetcher: () => Promise<SpellRecord[]>, watchStored: (onChange: (s: SpellRecord[]) => void) => void) {
+  let bundled: SpellRecord[] | undefined
+  let stored: SpellRecord[] = []
+  let snapshot: Snapshot = {}
+  let started = false
+  let watching = false
+  let views = new Map<SpellList, SpellData>()
+  const listeners = new Set<() => void>()
+
+  const publish = (next: Snapshot) => {
+    snapshot = next
+    views = new Map()
+    for (const l of listeners) l()
+  }
+  const remerge = () => bundled && publish({ records: mergeRecords([bundled, stored]) })
+  const load = () => {
+    fetcher()
+      .then((b) => {
+        bundled = b
+        remerge()
+      })
+      // A failed load is tried again the next time a screen asks for spells.
+      .catch((e: Error) => {
+        started = false
+        publish({ error: e.message })
+      })
+  }
+
+  return {
+    subscribe(listener: () => void) {
+      listeners.add(listener)
+      if (!watching) {
+        watching = true
+        watchStored((s) => {
+          stored = s
+          remerge()
+        })
+      }
+      if (!started) {
+        started = true
+        if (bundled === undefined) load()
+      }
+      return () => listeners.delete(listener)
+    },
+    getSnapshot: () => snapshot,
+    /** The spells on one class list (or 'all'), built once per change. */
+    view(snap: Snapshot, cls: SpellList): SpellData {
+      if (snap !== snapshot) return build(snap, cls)
+      let v = views.get(cls)
+      if (!v) views.set(cls, (v = build(snap, cls)))
+      return v
+    },
+  }
+}
+
+function build(snap: Snapshot, cls: SpellList): SpellData {
+  const spells = snap.records ? byLevel(spellsForClass(snap.records, cls)) : []
+  return {
+    spells,
+    alphabetical: [...spells].sort(byName),
+    byId: new Map(spells.map((s) => [s.id, s])),
+    loading: !snap.records && !snap.error,
+    error: snap.error,
+  }
+}
+
+const store = createSpellStore(fetchBundledSpells, (onChange) => {
+  liveQuery(() => db.storedSpells.toArray()).subscribe({
+    next: (rows) => onChange(rows.map(({ origin: _o, ...s }) => s)),
+    error: (e) => console.warn('Could not read your imported spells:', e),
+  })
+})
 /** Spells on one class list (the wizard's Sor/Wiz list by default), or 'all'. */
 export function useSpells(cls: SpellList = 'Wiz'): SpellData {
-  const [bundled, setBundled] = useState<SpellRecord[]>()
-  const [error, setError] = useState<string>()
-  useEffect(() => {
-    let live = true
-    loadBundled()
-      .then((s) => live && setBundled(s))
-      .catch((e: Error) => {
-        bundledPromise = undefined
-        if (live) setError(e.message)
-      })
-    return () => {
-      live = false
-    }
-  }, [])
-  const stored = useLiveQuery(() => db.storedSpells.toArray(), [])
-  return useMemo(() => {
-    const spells = bundled ? mergeSpells(cls, bundled, (stored ?? []).map(({ origin: _o, ...s }) => s)) : []
-    return { spells, byId: new Map(spells.map((s) => [s.id, s])), loading: !bundled && !error, error }
-  }, [bundled, stored, error, cls])
+  const snap = useSyncExternalStore(store.subscribe, store.getSnapshot)
+  return store.view(snap, cls)
 }

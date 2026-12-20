@@ -100,6 +100,10 @@ export function classLevels(s: Pick<SpellRecord, 'levels' | 'level'>): ClassLeve
   return s.level === undefined ? {} : { Sor: s.level, Wiz: s.level }
 }
 
+const collator = new Intl.Collator(undefined, { sensitivity: 'base' })
+/** Compares spell names the way lists show them (alphabetical, ignoring case). */
+export const byName = (a: Pick<SpellRecord, 'name'>, b: Pick<SpellRecord, 'name'>) => collator.compare(a.name, b.name)
+
 /** A class list, or every spell ('all'). */
 export type SpellList = ClassCode | 'all'
 
