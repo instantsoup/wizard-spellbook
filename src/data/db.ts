@@ -1,5 +1,5 @@
-// On-device storage (IndexedDB via Dexie). All tables are declared now so later
-// phases don't need a schema migration.
+// On-device storage (IndexedDB via Dexie). Every schema change is a new version with an
+// upgrade; backup restore (backup.ts) must repair older backups the same way.
 
 import Dexie, { type EntityTable } from 'dexie'
 import { migrateCharacter } from './migrate'
@@ -56,14 +56,6 @@ export interface PrepTemplateRecord {
   picks: Pick<PreparedSlot, 'slotLevel' | 'kind' | 'spellId'>[]
 }
 
-export interface LedgerRecord {
-  id: string
-  characterId: string
-  amountGp: number
-  label: string
-  at: number
-}
-
 /** Spells imported from a JSON file or entered with the custom spell form. */
 export interface StoredSpellRecord extends SpellRecord {
   origin: 'imported' | 'custom'
@@ -79,7 +71,6 @@ export class SpellbookDB extends Dexie {
   knownSpells!: EntityTable<KnownSpellRecord, 'id'>
   days!: EntityTable<PreparedDayRecord, 'id'>
   templates!: EntityTable<PrepTemplateRecord, 'id'>
-  ledger!: EntityTable<LedgerRecord, 'id'>
   storedSpells!: EntityTable<StoredSpellRecord, 'id'>
   settings!: EntityTable<SettingRecord, 'key'>
   books!: EntityTable<BookRecord, 'id'>
@@ -146,6 +137,9 @@ export class SpellbookDB extends Dexie {
             })
         }
       })
+    // v6: the ledger table (manual expenses, emptied in v3) is gone; the Ledger page is built
+    // from the book entries.
+    this.version(6).stores({ ledger: null })
   }
 }
 

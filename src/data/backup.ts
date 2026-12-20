@@ -7,7 +7,8 @@ import { migrateCharacter } from './migrate'
 export const BACKUP_APP = 'wizard-spellbook'
 export const BACKUP_VERSION = 1
 
-const TABLES = ['characters', 'knownSpells', 'days', 'templates', 'ledger', 'storedSpells', 'settings', 'books'] as const
+// Older backups also have a "ledger" section (manual expenses, retired): it is ignored.
+const TABLES = ['characters', 'knownSpells', 'days', 'templates', 'storedSpells', 'settings', 'books'] as const
 type TableName = (typeof TABLES)[number]
 
 export interface Backup {
@@ -51,7 +52,6 @@ export async function restoreBackup(backup: Backup, d: SpellbookDB = db) {
       await d.table(t).clear()
       let rows = backup.data[t] ?? []
       // Older backups may hold data the app no longer tracks.
-      if (t === 'ledger') rows = []
       if (t === 'knownSpells') rows = (rows as Record<string, unknown>[]).map(({ extraCostGp: _x, ...k }) => k)
       if (t === 'characters') rows = (rows as Record<string, unknown>[]).map(migrateCharacter)
       if (rows.length) await d.table(t).bulkAdd(rows)

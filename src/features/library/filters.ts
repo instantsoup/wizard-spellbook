@@ -57,6 +57,11 @@ export function buildSearchIndex(spells: Spell[]) {
  * filters to narrow by level); with a search query they are ordered by relevance instead. Without a character (browsing), the book and castable filters do nothing;
  * with `anyLevel` (every class list shown), a level filter matches a spell's level on any list.
  */
+/** A spell the character can never cast (prohibited school, or barred by alignment): the Library hides it. */
+export function neverCastable(character: WizardCharacter | undefined, s: Spell): boolean {
+  return !!character && (isProhibited(character, s.school) || !!alignmentBar(character, s))
+}
+
 export function filterSpells(
   spells: Spell[],
   f: LibraryFilters,
@@ -88,8 +93,7 @@ export function filterSpells(
       (!schools.length || schools.includes(s.school)) &&
       (!character || !f.notInBook || !knownIds.has(s.id)) &&
       (!character || !f.castableNow || (s.level <= castable && meetsCastingMinimum(character, s.level))) &&
-      !prohibited(s.school) &&
-      !(character && alignmentBar(character, s)) &&
+      !neverCastable(character, s) &&
       !f.without.some((c) => s.components.includes(c)) &&
       (!f.sources.length || f.sources.includes(s.source)) &&
       (!f.subschool || s.subschool === f.subschool) &&

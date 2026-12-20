@@ -1,3 +1,4 @@
+import type { PreparedDayRecord } from '../data/db'
 import type { AcquisitionMethod } from '../rules'
 
 export const METHOD_LABEL: Record<AcquisitionMethod, string> = {
@@ -55,4 +56,10 @@ export function sourceAbbr(source: string): string {
   if (words.length === 1) return words[0].length <= 5 ? words[0] : words[0].slice(0, 3)
   const significant = words.filter((w, i) => i === 0 || !/^(of|the|and|a|an)$/i.test(w))
   return significant.map((w) => (/^\d+$/.test(w) ? w : w[0].toUpperCase())).join('').slice(0, 5)
+}
+
+/** "Day 14 · Mon, Dec 7", or "Prepared Mon, Dec 7" for an unnamed day. */
+export function dayTitle(day: PreparedDayRecord) {
+  const date = new Date(day.startedAt).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })
+  return day.label ? `${day.label} · ${date}` : `Prepared ${date}`
 }

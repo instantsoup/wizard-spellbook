@@ -5,8 +5,7 @@ import { Button, Field, inputClass, Messages } from '../../components/ui'
 import { forgetSpell, learnSpells, updateKnownSpell } from '../../data/characters'
 import type { BookRecord, CharacterRecord, KnownSpellRecord } from '../../data/db'
 import type { Spell } from '../../data/spell-schema'
-import { canLearn, entryCost, FREE_METHODS, learnCost, scrollPrice } from '../../rules'
-import { bookCapacity } from './BooksSheet'
+import { bookCapacity, canLearn, entryCost, FREE_METHODS, learnCost, scrollPrice } from '../../rules'
 
 /** Edit a spell already in the book (its note, and what the scroll cost), or remove it. */
 export function EditEntrySheet({

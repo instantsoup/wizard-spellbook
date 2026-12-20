@@ -16,8 +16,8 @@ decisions that matter most.
 - `npm test`: Vitest unit tests. `npm run lint`: oxlint.
 - `npm run e2e`: build, then Playwright on the `phone` project (Pixel 7). Pass `-- --trace off`.
   `npm run e2e:ios` is the WebKit run (it has its own workflow; the offline test is skipped there).
-- Before pushing: `npx tsc -b`, `npm test` and `npm run e2e` all pass. Check UI changes on a
-  phone-sized screenshot.
+- Before pushing: `npx tsc -b`, `npm run lint` (no warnings), `npm test` and `npm run e2e` all
+  pass. Check UI changes on a phone-sized screenshot.
 
 ## Layout
 
@@ -26,6 +26,11 @@ decisions that matter most.
 - `src/data/`: Dexie (IndexedDB) storage, schema versions and upgrades in `db.ts`, character
   and spellbook actions in `characters.ts`, backup/restore, spell loading and the spell schema.
 - `src/features/<screen>/`: screens (library, spellbook, prepare, today, ledger, characters, more).
+  Screens don't import from each other; anything two screens share goes in `src/components/`
+  (UI) or `src/data/` (hooks, storage). Rules (costs, pages, which slot to spend) belong in
+  `src/rules/`, not in a screen.
+- Per-device preferences (theme, filters, open book) go through `src/data/local.ts`, never
+  `localStorage` directly.
 - `public/data/spells/`: bundled spell files, loaded in `manifest.json` order (later files win
   on the same id).
 - `scripts/`: data pipeline (build the SRD file, convert spell lists, apply corrections, validate).

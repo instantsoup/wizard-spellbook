@@ -3,11 +3,8 @@ import { Sheet } from '../../components/Sheet'
 import { Button, Field, inputClass, Messages } from '../../components/ui'
 import { addBook, deleteBook, updateBook } from '../../data/characters'
 import type { BookRecord, KnownSpellRecord } from '../../data/db'
-import { BOCCOBS_PAGES, BOOK_PAGES, pagesFor } from '../../rules'
+import { bookCapacity, pagesUsed } from '../../rules'
 
-export const bookPages = (book: BookRecord, known: KnownSpellRecord[]) =>
-  known.filter((k) => k.bookId === book.id).reduce((n, k) => n + pagesFor(k.spellLevel), 0)
-export const bookCapacity = (book: BookRecord) => (book.boccobs ? BOCCOBS_PAGES : BOOK_PAGES)
 
 /**
  * Add a spellbook (first, so typing a name can't rename an existing book), then the
@@ -68,7 +65,7 @@ export function BooksSheet({
             key={b.id}
             book={b}
             spells={known.filter((k) => k.bookId === b.id).length}
-            pages={bookPages(b, known)}
+            pages={pagesUsed(known, b.id)}
             canDelete={books.length > 1}
             onRename={async (n) => {
               const r = await updateBook(b.id, { name: n })

@@ -207,8 +207,13 @@ export function castOne(slots: PreparedSlot[], group: Pick<CastGroup, 'slotIndex
  * the cure or inflict spell instead. index is -1 if no copy can be swapped.
  */
 export function swapOne(slots: PreparedSlot[], group: Pick<CastGroup, 'slotIndexes'>): { slots: PreparedSlot[]; index: number } {
-  const index = group.slotIndexes.find((i) => slots[i] && !slots[i].expended && slots[i].kind !== 'domain') ?? -1
+  const index = swappableSlot(slots, group)
   return { slots: index < 0 ? slots : setExpended(slots, index, true), index }
+}
+
+/** The slot swapOne would spend: the first unexpended non-domain slot, or -1. */
+export function swappableSlot(slots: PreparedSlot[], group: Pick<CastGroup, 'slotIndexes'>): number {
+  return group.slotIndexes.find((i) => slots[i] && !slots[i].expended && slots[i].kind !== 'domain') ?? -1
 }
 
 /** Un-casts one copy (last expended slot). */

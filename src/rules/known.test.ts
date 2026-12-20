@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { evoker5, generalist1, S } from './fixtures'
 import {
+  bookCapacity,
   canLearn,
   freePicksGranted,
   freePickStatus,
   learnCost,
   makeKnownSpell,
   startingCantrips,
-  totalFreePicksRemaining,
-  totalSpent,
   scrollPrice,
   entryCost,
 } from './known'
@@ -43,7 +42,7 @@ describe('free picks', () => {
     const status = freePickStatus(evoker5, known)
     expect(status.find((s) => s.wizardLevel === 1)).toMatchObject({ used: 1, remaining: 6, maxSpellLevel: 1 })
     expect(status.find((s) => s.wizardLevel === 3)).toMatchObject({ used: 1, remaining: 1, maxSpellLevel: 2 })
-    expect(totalFreePicksRemaining(evoker5, known)).toBe(15 - 2)
+    expect(status.reduce((n, s) => n + s.remaining, 0)).toBe(15 - 2)
   })
 })
 
@@ -107,9 +106,13 @@ describe('costs', () => {
       freePickLevel: 5,
     })
   })
-  it('totals gold spent, scrolls included', () => {
-    expect(totalSpent([k('a', 3, { costGp: 300 }), k('b', 1, { costGp: 100 })])).toBe(400)
-    expect(totalSpent([k('a', 3, { method: 'scroll', costGp: 300, scrollCostGp: 375 })])).toBe(675)
+  it('counts a scroll in what an entry cost', () => {
+    expect(entryCost(k('a', 3, { costGp: 300 }))).toBe(300)
+    expect(entryCost(k('a', 3, { method: 'scroll', costGp: 300, scrollCostGp: 375 }))).toBe(675)
+  })
+  it("gives a Boccob's blessed book 1000 pages", () => {
+    expect(bookCapacity({})).toBe(100)
+    expect(bookCapacity({ boccobs: true })).toBe(1000)
   })
   it('prices scrolls at the lowest caster level (DMG)', () => {
     expect([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(scrollPrice)).toEqual([12.5, 25, 150, 375, 700, 1125, 1650, 2275, 3000, 3825])

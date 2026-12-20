@@ -4,7 +4,7 @@ import { sourceAbbr } from './labels'
 import { renderSpellText } from './markdown'
 import { SCHOOL_STYLE } from './schools'
 
-export function schoolLine(s: Spell) {
+function schoolLine(s: Spell) {
   return [s.school, s.subschool && `(${s.subschool})`, s.descriptors.length ? `[${s.descriptors.join(', ')}]` : '']
     .filter(Boolean)
     .join(' ')

@@ -9,21 +9,16 @@ import type { CharacterRecord, KnownSpellRecord } from '../../data/db'
 import { useBooks, useKnownSpells } from '../../data/hooks'
 import { SCHOOLS, type School, type Spell } from '../../data/spell-schema'
 import { useSpells } from '../../data/spells'
-import { entryCost, isProhibited, ledgerSummary } from '../../rules'
-import { BooksSheet, bookCapacity, bookPages } from './BooksSheet'
+import { bookCapacity, entryCost, isProhibited, ledgerSummary, pagesUsed } from '../../rules'
+import { BooksSheet } from './BooksSheet'
 import { EditEntrySheet } from './EditEntrySheet'
-import { loadSelectedBook, pickBook, saveSelectedBook } from './selectedBook'
+import { readLocal, writeLocal } from '../../data/local'
+import { loadSelectedBook, pickBook, saveSelectedBook } from '../../data/selectedBook'
 import { Reminders } from './Reminders'
 
 type GroupBy = 'level' | 'school'
 const GROUP_KEY = 'bookGroupBy'
-const loadGroup = (): GroupBy => {
-  try {
-    return localStorage.getItem(GROUP_KEY) === 'school' ? 'school' : 'level'
-  } catch {
-    return 'level'
-  }
-}
+const loadGroup = (): GroupBy => (readLocal(GROUP_KEY) === 'school' ? 'school' : 'level')
 
 export function BookPage({ character }: { character: CharacterRecord }) {
   const known = useKnownSpells(character.id)
@@ -51,11 +46,7 @@ export function BookPage({ character }: { character: CharacterRecord }) {
   const setGroupBy = (g: GroupBy) => {
     setGroupByState(g)
     setFilter(undefined)
-    try {
-      localStorage.setItem(GROUP_KEY, g)
-    } catch {
-      /* not remembered */
-    }
+    writeLocal(GROUP_KEY, g)
   }
 
   const entries = useMemo(() => {
@@ -81,7 +72,7 @@ export function BookPage({ character }: { character: CharacterRecord }) {
   const missing = known.filter((k) => !byId.has(k.spellId))
   const uniqueSpells = new Set(known.map((k) => k.spellId)).size
   const inBook = known.filter((k) => k.bookId === book.id)
-  const pages = bookPages(book, known)
+  const pages = pagesUsed(known, book.id)
   const capacity = bookCapacity(book)
 
   return (

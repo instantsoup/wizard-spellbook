@@ -181,7 +181,27 @@ describe('database upgrade', () => {
     v2.close()
     const v3 = new SpellbookDB(name)
     expect(await v3.knownSpells.get('k1')).not.toHaveProperty('extraCostGp')
-    expect(await v3.ledger.count()).toBe(0)
+    expect(v3.tables.map((t) => t.name)).not.toContain('ledger') // dropped in v6
+
+  })
+
+  it('v6 drops the ledger table and keeps everything else', async () => {
+    const Dexie = (await import('dexie')).default
+    const name = `upgrade-${n++}`
+    const v5 = new Dexie(name)
+    const stores = { characters: 'id, name', knownSpells: 'id, characterId, spellId, [characterId+spellId]', days: 'id, characterId, [characterId+current]', templates: 'id, characterId', ledger: 'id, characterId', storedSpells: 'id, origin', settings: 'key' }
+    v5.version(1).stores(stores)
+    v5.version(5).stores({ books: 'id, characterId', knownSpells: 'id, characterId, spellId, bookId, [characterId+spellId]' })
+    await v5.table('characters').add({ ...evoker5, id: 'c1', name: 'Kept' })
+    await v5.table('books').add({ id: 'b1', characterId: 'c1', name: 'Starting spellbook', createdAt: 1 })
+    await v5.table('ledger').add({ id: 'l1', characterId: 'c1', label: 'Ink', amountGp: 15, at: 1 })
+    v5.close()
+    const v6 = new SpellbookDB(name)
+    expect((await v6.characters.get('c1'))?.name).toBe('Kept')
+    expect(await v6.books.count()).toBe(1)
+    expect(v6.tables.map((t) => t.name)).not.toContain('ledger')
+    await deleteCharacter('c1', v6)
+    expect(await v6.characters.count()).toBe(0)
   })
 
   it('restoring an old backup drops retired data', async () => {
@@ -200,7 +220,7 @@ describe('database upgrade', () => {
     await restoreBackup(backup, d)
     expect(await d.characters.get('c1')).not.toHaveProperty('houseRules')
     expect(await d.knownSpells.get('k1')).not.toHaveProperty('extraCostGp')
-    expect(await d.ledger.count()).toBe(0)
+    expect(d.tables.map((t) => t.name)).not.toContain('ledger')
   })
 })
 

@@ -8,8 +8,11 @@ import { saveDaySlots } from '../../data/days'
 import type { CharacterRecord } from '../../data/db'
 import { useCastingSpells } from '../../data/castingSpells'
 import { useSpells } from '../../data/spells'
-import { castGroups, castOne, dayUsage, restoreOne, spellDc, spontaneousSpell, swapOne, type CastGroup } from '../../rules'
-import { dayTitle, RestSheet, useDay, useWakeLock } from '../prepare/shared'
+import { castGroups, castOne, dayUsage, isCleric, restoreOne, spellDc, spontaneousKind, spontaneousSpell, swapOne, swappableSlot, type CastGroup } from '../../rules'
+import { dayTitle } from '../../components/labels'
+import { RestSheet } from '../../components/RestSheet'
+import { useWakeLock } from '../../components/useWakeLock'
+import { useDay } from '../../data/hooks'
 
 export function TodayPage({ character }: { character: CharacterRecord }) {
   const day = useDay(character)
@@ -44,8 +47,8 @@ export function TodayPage({ character }: { character: CharacterRecord }) {
   }
   // The cure/inflict spell a group can be swapped for (clerics; not if only domain slots are left).
   const swapFor = (g: CastGroup) => {
-    const free = g.slotIndexes.find((i) => !day.slots[i].expended && day.slots[i].kind !== 'domain')
-    if (free === undefined) return undefined
+    const free = swappableSlot(day.slots, g)
+    if (free < 0) return undefined
     const id = spontaneousSpell(character, day.slots[free])
     return id ? (allById.get(id) ?? byId.get(id)) : undefined
   }
@@ -68,11 +71,8 @@ export function TodayPage({ character }: { character: CharacterRecord }) {
       subtitle={`${dayTitle(day)} · ${remaining} of ${prepared} spells left`}
       actions={<Button onClick={() => setResting(true)}>Rest</Button>}
     >
-      {character.casterClass === 'cleric' && prepared > 0 && (
-        <p className="mb-3 text-sm text-ink/60">
-          Tap ⓘ on a spell to swap it for a {spontaneousSpell(character, { slotLevel: 1, kind: 'base' })?.startsWith('inflict') ? 'inflict' : 'cure'} spell of
-          its level.
-        </p>
+      {isCleric(character) && prepared > 0 && (
+        <p className="mb-3 text-sm text-ink/60">Tap ⓘ on a spell to swap it for a {spontaneousKind(character)} spell of its level.</p>
       )}
       {prepared === 0 ? (
         <Card className="text-center">

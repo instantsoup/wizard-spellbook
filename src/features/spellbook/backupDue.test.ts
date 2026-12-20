@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { backupDue } from './Reminders'
+import { backupDue } from './backupDue'
 
 const DAY = 86_400_000
 describe('backupDue', () => {

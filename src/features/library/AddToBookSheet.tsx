@@ -5,10 +5,9 @@ import { Button, Field, inputClass, Messages } from '../../components/ui'
 import { learnSpells } from '../../data/characters'
 import type { CharacterRecord, KnownSpellRecord } from '../../data/db'
 import { useBooks } from '../../data/hooks'
-import { bookCapacity } from '../spellbook/BooksSheet'
-import { loadSelectedBook, pickBook } from '../spellbook/selectedBook'
+import { loadSelectedBook, pickBook } from '../../data/selectedBook'
 import type { Spell } from '../../data/spell-schema'
-import { canLearn, freePickStatus, learnCost, scrollPrice, type AcquisitionMethod, type LearnRequest } from '../../rules'
+import { bookCapacity, canLearn, freePickStatus, learnCost, scrollPrice, type AcquisitionMethod, type LearnRequest } from '../../rules'
 
 type Choice = 'free' | Extract<AcquisitionMethod, 'scroll' | 'other-book' | 'copy'>
 

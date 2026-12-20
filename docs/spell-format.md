@@ -167,6 +167,15 @@ node scripts/apply-corrections.ts
 npm run validate:spells
 ```
 
+Three bundled files have **no build script** and are edited by hand, so the commands above
+leave them alone:
+
+- `index-special.json`: corrupt (Book of Vile Darkness) and sanctified (Book of Exalted
+  Deeds) spells, with the `special` field.
+- `index-added.json`: core-class-list spells the other index files missed.
+- `kanderra.json`: the group's Kan'Derra homebrew (full text; a backup copy lives in the
+  private dnd-data repo).
+
 ## Corrections from the source books
 
 `data-corrections/<Book>.json` holds changes found by checking the bundled spells against the

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Spell } from '../data/spell-schema'
-import { alignmentBar, canFillSlot, computeSlots, domainLevel, listSlots, spellDc, spontaneousSpell, validateCharacter, type WizardCharacter } from '.'
+import { alignmentBar, canFillSlot, computeSlots, domainLevel, listSlots, spellDc, spontaneousKind, spontaneousSpell, swapOne, swappableSlot, validateCharacter, type WizardCharacter } from '.'
 
 const cleric5: WizardCharacter = {
   casterClass: 'cleric',
@@ -70,6 +70,23 @@ describe('cleric', () => {
     expect(spontaneousSpell({ ...cleric5, alignment: 'NE' }, { slotLevel: 1, kind: 'base' })).toBe('inflict-light-wounds')
     expect(spontaneousSpell({ ...cleric5, alignment: 'N', spontaneous: 'inflict' }, { slotLevel: 1, kind: 'base' })).toBe('inflict-light-wounds')
     expect(spontaneousSpell({ ...cleric5, casterClass: 'wizard' }, { slotLevel: 1, kind: 'base' })).toBeUndefined()
+  })
+
+  it('spends the first unexpended slot that is not a domain slot', () => {
+    const slots = [
+      { slotLevel: 1, kind: 'domain' as const, spellId: 'bless', expended: false },
+      { slotLevel: 1, kind: 'base' as const, spellId: 'bless', expended: true },
+      { slotLevel: 1, kind: 'base' as const, spellId: 'bless', expended: false },
+    ]
+    const group = { slotIndexes: [0, 1, 2] }
+    expect(swappableSlot(slots, group)).toBe(2)
+    const r = swapOne(slots, group)
+    expect(r.index).toBe(2)
+    expect(r.slots[2].expended).toBe(true)
+    expect(swappableSlot(r.slots, group)).toBe(-1) // only the domain slot is left
+    expect(swapOne(r.slots, group).index).toBe(-1)
+    expect(spontaneousKind({ ...cleric5, alignment: 'N' })).toBe('cure')
+    expect(spontaneousKind({ ...cleric5, alignment: 'CE' })).toBe('inflict')
   })
 
   it('needs two different domains and no specialty', () => {

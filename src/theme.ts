@@ -1,16 +1,14 @@
 // Appearance: follow the system, or force parchment (light) / candlelight (dark).
 // Stored per device; index.html applies it before first paint to avoid a flash.
 
+import { readLocal, writeLocal } from './data/local'
+
 export type ThemeChoice = 'system' | 'light' | 'dark'
 const KEY = 'theme'
 
 export function getTheme(): ThemeChoice {
-  try {
-    const t = localStorage.getItem(KEY)
-    return t === 'light' || t === 'dark' ? t : 'system'
-  } catch {
-    return 'system'
-  }
+  const t = readLocal(KEY)
+  return t === 'light' || t === 'dark' ? t : 'system'
 }
 
 export function applyTheme(choice: ThemeChoice = getTheme()) {
@@ -23,12 +21,7 @@ export function applyTheme(choice: ThemeChoice = getTheme()) {
 }
 
 export function setTheme(choice: ThemeChoice) {
-  try {
-    if (choice === 'system') localStorage.removeItem(KEY)
-    else localStorage.setItem(KEY, choice)
-  } catch {
-    /* not remembered */
-  }
+  writeLocal(KEY, choice === 'system' ? undefined : choice)
   applyTheme(choice)
 }
 

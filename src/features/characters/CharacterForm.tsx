@@ -24,7 +24,7 @@ import {
 } from '../../rules'
 import { SlotPreview } from './SlotPreview'
 
-export const NEW_CHARACTER: CharacterInput = {
+const NEW_CHARACTER: CharacterInput = {
   name: '',
   casterClass: 'wizard',
   wizardLevel: 1,

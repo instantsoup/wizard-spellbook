@@ -1,6 +1,8 @@
 import { useLiveQuery } from 'dexie-react-hooks'
+import { useEffect } from 'react'
 import { ACTIVE_CHARACTER_KEY } from './characters'
-import { db, type BookRecord, type CharacterRecord, type KnownSpellRecord } from './db'
+import { ensureCurrentDay } from './days'
+import { db, type BookRecord, type CharacterRecord, type KnownSpellRecord, type PreparedDayRecord } from './db'
 
 /** undefined while loading, null when there is no character yet. */
 export function useActiveCharacter(): CharacterRecord | null | undefined {
@@ -53,4 +55,13 @@ export function useBooks(characterId: string | undefined): BookRecord[] | undefi
         : [],
     [characterId],
   )
+}
+
+/** The character's current day; creates an empty one the first time. */
+export function useDay(character: CharacterRecord): PreparedDayRecord | undefined {
+  const day = useCurrentDay(character.id)
+  useEffect(() => {
+    if (day === null) void ensureCurrentDay(character)
+  }, [day, character])
+  return day ?? undefined
 }

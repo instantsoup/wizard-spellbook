@@ -1,7 +1,7 @@
 // Character and spellbook actions. UI calls these; they call the rules engine.
 
 import type { Spell } from './spell-schema'
-import { BOCCOBS_PAGES, BOOK_PAGES, canLearn, makeKnownSpell, startingCantrips, type LearnRequest, type WizardCharacter } from '../rules'
+import { bookCapacity, canLearn, makeKnownSpell, startingCantrips, type LearnRequest, type WizardCharacter } from '../rules'
 import { db, newId, STARTING_BOOK_NAME, type BookRecord, type CharacterRecord, type KnownSpellRecord, type SpellbookDB } from './db'
 
 export const ACTIVE_CHARACTER_KEY = 'activeCharacterId'
@@ -101,13 +101,12 @@ export async function updateCharacter(id: string, changes: Partial<CharacterInpu
 
 /** Deletes a character and everything that belongs to it. */
 export async function deleteCharacter(id: string, d: SpellbookDB = db) {
-  await d.transaction('rw', [d.characters, d.knownSpells, d.days, d.templates, d.ledger, d.settings, d.books], async () => {
+  await d.transaction('rw', [d.characters, d.knownSpells, d.days, d.templates, d.settings, d.books], async () => {
     await d.characters.delete(id)
     await d.knownSpells.where('characterId').equals(id).delete()
     await d.books.where('characterId').equals(id).delete()
     await d.days.where('characterId').equals(id).delete()
     await d.templates.where('characterId').equals(id).delete()
-    await d.ledger.where('characterId').equals(id).delete()
     if ((await getActiveCharacterId(d)) === id) {
       const next = await d.characters.toCollection().first()
       await setActiveCharacter(next?.id, d)
@@ -136,7 +135,7 @@ export async function learnSpells(
     const added: KnownSpellRecord[] = []
     for (const item of items) {
       const book = books.find((b) => b.id === item.req.bookId) ?? books[0]
-      const req = { ...item.req, bookId: book.id, bookPages: book.boccobs ? BOCCOBS_PAGES : BOOK_PAGES }
+      const req = { ...item.req, bookId: book.id, bookPages: bookCapacity(book) }
       const result = canLearn(character, item.spell, [...known, ...added], req)
       if (!result.ok) {
         errors.push(...result.errors.map((e) => `${item.spell.name}: ${e}`))

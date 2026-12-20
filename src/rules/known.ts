@@ -49,10 +49,6 @@ export function freePickStatus(c: WizardCharacter, known: KnownSpell[]): FreePic
   })
 }
 
-export function totalFreePicksRemaining(c: WizardCharacter, known: KnownSpell[]): number {
-  return freePickStatus(c, known).reduce((sum, s) => sum + s.remaining, 0)
-}
-
 /** 100 gp per spell level (cantrips count as 1st). */
 export const GP_PER_SPELL_LEVEL = 100
 
@@ -87,10 +83,6 @@ export function entryCost(k: KnownSpell): number {
   return k.costGp + (k.scrollCostGp ?? 0)
 }
 
-export function totalSpent(known: KnownSpell[]): number {
-  return known.reduce((sum, k) => sum + entryCost(k), 0)
-}
-
 /**
  * Cantrips a new wizard starts with: "all 0-level wizard spells" (PH p. 57) except prohibited
  * schools. That covers every book in the spell list, not only the Player's Handbook.
@@ -107,6 +99,11 @@ export interface LearnRequest {
   bookId?: string
   /** That book's pages (100, or 1000 for a Boccob's): the spell must fit in what's left. */
   bookPages?: number
+}
+
+/** How many pages a spellbook holds: 100, or 1000 for a Boccob's blessed book. */
+export function bookCapacity(book: { boccobs?: boolean }): number {
+  return book.boccobs ? BOCCOBS_PAGES : BOOK_PAGES
 }
 
 /** Pages already used in a book by these entries. */

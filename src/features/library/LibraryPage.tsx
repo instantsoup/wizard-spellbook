@@ -5,9 +5,10 @@ import { SpellRow } from '../../components/SpellCard'
 import { Button, Card, Chip, inputClass, Loading, Messages, Page } from '../../components/ui'
 import type { CharacterRecord } from '../../data/db'
 import { useBooks, useKnownSpells } from '../../data/hooks'
+import { readLocal, readLocalJson, writeLocal } from '../../data/local'
 import { CLASS_NAMES, SCHOOLS, type ClassCode, type School, type Spell, type SpellList } from '../../data/spell-schema'
 import { useSpells } from '../../data/spells'
-import { alignmentBar, casterLevel, freePickStatus, isProhibited, maxSpellLevel } from '../../rules'
+import { casterLevel, freePickStatus, isProhibited, maxSpellLevel } from '../../rules'
 import { AddToBookSheet } from './AddToBookSheet'
 import {
   activeFilterCount,
@@ -15,19 +16,13 @@ import {
   EMPTY_FILTERS,
   filterOptions,
   filterSpells,
+  neverCastable,
   type ExcludableComponent,
   type LibraryFilters,
 } from './filters'
 
 const STORAGE_KEY = 'libraryFilters'
-const loadFilters = (): LibraryFilters => {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    return saved ? { ...EMPTY_FILTERS, ...JSON.parse(saved), query: '' } : EMPTY_FILTERS
-  } catch {
-    return EMPTY_FILTERS
-  }
-}
+const loadFilters = (): LibraryFilters => ({ ...EMPTY_FILTERS, ...readLocalJson<Partial<LibraryFilters>>(STORAGE_KEY), query: '' })
 const toggle = <T,>(list: T[], x: T) => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x])
 const PAGE = 60
 
@@ -38,12 +33,8 @@ const BROWSE_LISTS: { value: SpellList; label: string }[] = [
 ]
 const LIST_KEY = 'libraryList'
 const loadList = (): SpellList => {
-  try {
-    const v = localStorage.getItem(LIST_KEY) as SpellList | null
-    return v && BROWSE_LISTS.some((l) => l.value === v) ? v : 'all'
-  } catch {
-    return 'all'
-  }
+  const v = readLocal(LIST_KEY)
+  return BROWSE_LISTS.find((l) => l.value === v)?.value ?? 'all'
 }
 
 /** The searchable spell library. Without a character it is for browsing every class list. */
@@ -65,32 +56,20 @@ export function LibraryPage({ character }: { character?: CharacterRecord }) {
   // phone); more load as the end of the list scrolls near.
   const moreRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...f, query: '' }))
-    } catch {
-      /* storage unavailable: filters just won't be remembered */
-    }
-  }, [f])
+  useEffect(() => writeLocal(STORAGE_KEY, JSON.stringify({ ...f, query: '' })), [f])
   useEffect(() => {
     if (!toast) return
     const t = setTimeout(() => setToast(undefined), 3000)
     return () => clearTimeout(t)
   }, [toast])
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(LIST_KEY, browseList)
-    } catch {
-      /* not remembered */
-    }
-  }, [browseList])
+  useEffect(() => writeLocal(LIST_KEY, browseList), [browseList])
 
   const prohibited = (s: School) => !!character && isProhibited(character, s)
   // Spells the character can never cast (prohibited schools; sanctified spells for evil
   // characters) never appear anywhere in the Library.
   const available = useMemo(
-    () => spells.filter((s) => !(character && (isProhibited(character, s.school) || alignmentBar(character, s)))),
+    () => spells.filter((s) => !neverCastable(character, s)),
     [spells, character],
   )
   const index = useMemo(() => buildSearchIndex(available), [available])
