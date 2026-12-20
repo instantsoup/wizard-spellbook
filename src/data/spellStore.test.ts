@@ -47,6 +47,20 @@ describe('spell store', () => {
     expect(store.view(next, 'Wiz').byId.get('fireball')?.name).toBe('Fireball (imported)')
   })
 
+  it('finishes every merge, imported spells included (the domain lists)', async () => {
+    let pushStored: (s: SpellRecord[]) => void = () => {}
+    const store = createSpellStore(
+      async () => [S.fireball],
+      (onChange) => (pushStored = onChange),
+      (records) => records.map((r) => ({ ...r, domains: { Fire: 3 } })),
+    )
+    store.subscribe(() => {})
+    await flush()
+    pushStored([{ ...S.fireball, name: 'Fireball (imported)' }])
+    const fireball = store.view(store.getSnapshot(), 'all').byId.get('fireball')
+    expect([fireball?.name, fireball?.domains]).toEqual(['Fireball (imported)', { Fire: 3 }])
+  })
+
   it('tells listeners when spells arrive or change', async () => {
     const { store, pushStored } = setup(async () => [S.fireball])
     const listener = vi.fn()

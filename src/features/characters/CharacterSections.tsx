@@ -6,7 +6,8 @@ import { signed } from '../../components/labels'
 import { SCHOOL_STYLE } from '../../components/schools'
 import { Card, Chip, Field, inputClass, Stepper } from '../../components/ui'
 import type { CharacterInput } from '../../data/characters'
-import { useSpells } from '../../data/spells'
+import type { Domain } from '../../data/domains'
+import { useDomains, useSpells } from '../../data/spells'
 import {
   ALIGNMENT_NAMES,
   ALIGNMENTS,
@@ -82,9 +83,14 @@ const CORE_DOMAINS = ['Air', 'Animal', 'Chaos', 'Death', 'Destruction', 'Earth',
 
 export function DomainsCard({ domains = [], onChange }: { domains?: string[]; onChange: (domains: string[]) => void }) {
   const { spells } = useSpells('all')
+  const domainList = useDomains()
+  const domainInfo = useMemo(() => new Map(domainList.map((d) => [d.name, d])), [domainList])
   const otherDomains = useMemo(
-    () => [...new Set(spells.flatMap((sp) => Object.keys(sp.domains ?? {})))].filter((d) => !CORE_DOMAINS.includes(d)).sort(),
-    [spells],
+    () =>
+      [...new Set([...domainList.map((d) => d.name), ...spells.flatMap((sp) => Object.keys(sp.domains ?? {}))])]
+        .filter((d) => !CORE_DOMAINS.includes(d))
+        .sort(),
+    [spells, domainList],
   )
   const setDomain = (i: number, d: string) => {
     const next = [...domains]
@@ -95,28 +101,48 @@ export function DomainsCard({ domains = [], onChange }: { domains?: string[]; on
     <Card className="space-y-3">
       <h2 className="font-display text-lg text-leather">Domains</h2>
       {[0, 1].map((i) => (
-        <Field key={i} label={i === 0 ? 'First domain' : 'Second domain'}>
-          <select className={inputClass} value={domains[i] ?? ''} onChange={(e) => setDomain(i, e.target.value)}>
-            <option value="">Choose…</option>
-            <optgroup label="Player's Handbook">
-              {CORE_DOMAINS.map((d) => (
-                <option key={d} value={d} disabled={domains[1 - i] === d}>
-                  {d}
-                </option>
-              ))}
-            </optgroup>
-            <optgroup label="Other books and Kan'Derra">
-              {otherDomains.map((d) => (
-                <option key={d} value={d} disabled={domains[1 - i] === d}>
-                  {d}
-                </option>
-              ))}
-            </optgroup>
-          </select>
-        </Field>
+        <div key={i} className="space-y-1.5">
+          <Field label={i === 0 ? 'First domain' : 'Second domain'}>
+            <select className={inputClass} value={domains[i] ?? ''} onChange={(e) => setDomain(i, e.target.value)}>
+              <option value="">Choose…</option>
+              <optgroup label="Player's Handbook">
+                {CORE_DOMAINS.map((d) => (
+                  <option key={d} value={d} disabled={domains[1 - i] === d}>
+                    {d}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Other books and Kan'Derra">
+                {otherDomains.map((d) => (
+                  <option key={d} value={d} disabled={domains[1 - i] === d}>
+                    {d}
+                  </option>
+                ))}
+              </optgroup>
+            </select>
+          </Field>
+          <DomainPower domain={domainInfo.get(domains[i] ?? '')} />
+        </div>
       ))}
       <p className="text-xs text-ink/60">You get one domain slot per spell level, for a spell from either domain.</p>
     </Card>
+  )
+}
+
+/** A chosen domain's requirement and granted power, under its picker. */
+function DomainPower({ domain }: { domain?: Domain }) {
+  if (!domain) return null
+  return (
+    <div className="rounded-lg bg-ink/5 px-3 py-2 text-sm text-ink/80">
+      {domain.requirement && <p className="font-semibold">{domain.requirement}</p>}
+      <p>
+        <span className="font-semibold">Granted power{domain.powerType ? ` (${domain.powerType})` : ''}:</span> {domain.grantedPower}
+      </p>
+      <p className="mt-1 text-xs text-ink/60">
+        {domain.source}
+        {domain.page ? `, p. ${domain.page}` : ''}
+      </p>
+    </div>
   )
 }
 

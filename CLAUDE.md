@@ -41,6 +41,8 @@ decisions that matter most.
   `localStorage` directly.
 - `public/data/spells/`: bundled spell files, loaded in `manifest.json` order (later files win
   on the same id).
+- `public/data/domains.json`: cleric domains (granted power, spell per level 1–9), applied to
+  the spells as they load (`src/data/domains.ts`). Built in dnd-data (`scripts/build_domains.sh`).
 - `scripts/`: data pipeline (build the SRD file, convert spell lists, apply corrections, validate).
 
 ## Spell data and licensing (do not break)
@@ -52,6 +54,9 @@ decisions that matter most.
   public repo or site; a test checks this. Full text lives in a separate **private** data repo
   (dnd-data) and is loaded on a phone through More → My spells → Import file, replacing the
   summaries by id.
+- `domains.json` is the one exception, by the owner's decision: every domain's spell list and
+  its granted power text (a few sentences each), from the SRD and the books. Spell text still
+  never goes in it.
 - When a spell exists in several printings, the later 3.5 one wins: Spell Compendium over the
   book it reprints, and anything 3.5 over Savage Species (3.0/3.25).
 - Spell ids are stable: books refer to spells by id.

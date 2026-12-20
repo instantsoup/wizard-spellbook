@@ -91,6 +91,37 @@ this to correct an SRD spell without editing `srd.json`.
 Any other field name is reported as an error, which catches typos such as
 `"savingthrow"`.
 
+## Cleric domains
+
+`public/data/domains.json` lists every cleric domain: its granted power and its spell at
+each level 1–9. When the spells load, each domain's levels come from this list, so a spell
+gets a domain even if its own record (or an imported full-text record) doesn't name it.
+Domains the file doesn't list, such as Kan'Derra's Facets, keep the levels the spells give.
+
+```json
+{
+  "name": "Fire",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "Turn or destroy water creatures as a good cleric turns undead. ...",
+  "spells": [["burning-hands"], ["produce-flame"], ["resist-energy"], ...]
+}
+```
+
+| Field | Required | Notes |
+|---|---|---|
+| `name` | yes | Domain name, as used in spells' `domains`. |
+| `source`, `page` | yes, no | Book and page. Later printings win (Spell Compendium over the book it reprints). |
+| `requirement` | no | For example `"Must be chaotic evil."` |
+| `grantedPower` | yes | The granted power's text. |
+| `powerType` | no | `"Su"`, `"Ex"` or `"Sp"`. |
+| `spells` | yes | Nine lists of spell ids (index 0 is 1st level). Two ids where the domain offers a choice, such as *blasphemy* or *holy word*. An empty list means the spell isn't in the app. |
+| `notes` | no | The book's footnotes. |
+
+`npm run validate:spells` checks this file too, and that every id is in a spell file. It is
+built in the private dnd-data repo from the SRD and the books; this file holds the domain
+lists and granted powers only, never spell text.
+
 ## Rebuilding the SRD file
 
 `srd.json` was generated once from the 3.5 SRD Markdown at

@@ -6,9 +6,12 @@
 // breaks the format (see docs/spell-format.md), or a duplicate id within one file.
 // Warns on: a .json file that is not in the manifest, or an id used in several files
 // (allowed: the later file in the manifest replaces the earlier spell).
+// Also checks public/data/domains.json (beside the spells folder): its format, and that every
+// spell id it lists is in a spell file.
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
+import { validateDomainFile, type Domain } from '../src/data/domains.ts'
 import { validateSpellFile } from '../src/data/spell-schema.ts'
 
 const dir = process.argv[2] ?? 'public/data/spells'
@@ -59,10 +62,28 @@ for (const f of readdirSync(dir)) {
   }
 }
 
+const domainsPath = join(dirname(dir), 'domains.json')
+let domainCount = 0
+if (existsSync(domainsPath)) {
+  try {
+    const domains = JSON.parse(readFileSync(domainsPath, 'utf8')) as Domain[]
+    const problems = validateDomainFile(domains)
+    for (const e of problems) errors.push(`domains.json: ${e}`)
+    if (!problems.length) {
+      domainCount = domains.length
+      for (const d of domains)
+        for (const id of d.spells.flat())
+          if (!idSources.has(id)) errors.push(`domains.json: ${d.name} lists "${id}", which no spell file has`)
+    }
+  } catch (e) {
+    errors.push(`domains.json: not valid JSON (${(e as Error).message})`)
+  }
+}
+
 for (const w of warnings) console.warn(`warning: ${w}`)
 if (errors.length) {
   for (const e of errors) console.error(`error: ${e}`)
   console.error(`\n${errors.length} problem(s) found.`)
   process.exit(1)
 }
-console.log(`OK: ${(manifest as string[]).length} file(s), ${total} spell(s), ${idSources.size} unique.`)
+console.log(`OK: ${(manifest as string[]).length} file(s), ${total} spell(s), ${idSources.size} unique; ${domainCount} domain(s).`)

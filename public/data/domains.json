@@ -1,0 +1,4150 @@
+[
+ {
+  "name": "Abyss",
+  "source": "Spell Compendium",
+  "page": 282,
+  "requirement": "Must be chaotic evil.",
+  "grantedPower": "Once per day as a free action, you can channel the furious power of the demons. This power grants you a +4 bonus to Strength but also gives you a –2 penalty to Armor Class. The effect lasts for 5 rounds and cannot be ended prematurely. Add Intimidate to your list of cleric class skills.",
+  "powerType": "Su",
+  "spells": [
+   [
+    "align-weapon",
+    "cause-fear"
+   ],
+   [
+    "bulls-strength",
+    "death-knell"
+   ],
+   [
+    "babau-slime",
+    "summon-monster-iii"
+   ],
+   [
+    "balor-nimbus",
+    "poison"
+   ],
+   [
+    "slay-living",
+    "summon-monster-v"
+   ],
+   [
+    "bulls-strength-mass",
+    "harm"
+   ],
+   [
+    "destruction",
+    "summon-monster-vii"
+   ],
+   [
+    "finger-of-death",
+    "bodaks-glare"
+   ],
+   [
+    "implosion",
+    "summon-monster-ix"
+   ]
+  ],
+  "notes": [
+   "* Chaotic evil creatures only."
+  ]
+ },
+ {
+  "name": "Air",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "Turn or destroy earth creatures as a good cleric turns undead. Rebuke, command, or bolster air creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability.",
+  "spells": [
+   [
+    "obscuring-mist"
+   ],
+   [
+    "wind-wall"
+   ],
+   [
+    "gaseous-form"
+   ],
+   [
+    "air-walk"
+   ],
+   [
+    "control-winds"
+   ],
+   [
+    "chain-lightning"
+   ],
+   [
+    "control-weather"
+   ],
+   [
+    "whirlwind"
+   ],
+   [
+    "elemental-swarm"
+   ]
+  ],
+  "notes": [
+   "*Cast as an air spell only."
+  ]
+ },
+ {
+  "name": "Animal",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "You can use speak with animals once per day as a spell-like ability. Add Knowledge (nature) to your list of cleric class skills.",
+  "spells": [
+   [
+    "calm-animals"
+   ],
+   [
+    "hold-animal"
+   ],
+   [
+    "dominate-animal"
+   ],
+   [
+    "summon-natures-ally-iv"
+   ],
+   [
+    "commune-with-nature"
+   ],
+   [
+    "antilife-shell"
+   ],
+   [
+    "animal-shapes"
+   ],
+   [
+    "summon-natures-ally-viii"
+   ],
+   [
+    "shapechange"
+   ]
+  ],
+  "notes": [
+   "*Can only summon animals."
+  ]
+ },
+ {
+  "name": "Arborea",
+  "source": "Spell Compendium",
+  "page": 282,
+  "requirement": "Must be chaotic good.",
+  "grantedPower": "Once per day as a free action, you can channel the glory of the eladrin to grant yourself a morale bonus on weapon damage rolls and saves against charm and fear effects. This bonus is equal to your Charisma bonus (if any) and lasts for 1 minute. Add Survival to your list of cleric class skills.",
+  "powerType": "Su",
+  "spells": [
+   [
+    "endure-elements",
+    "longstrider"
+   ],
+   [
+    "aid",
+    "eagles-splendor"
+   ],
+   [
+    "heroism",
+    "summon-monster-iii"
+   ],
+   [
+    "neutralize-poison",
+    "opalescent-glare"
+   ],
+   [
+    "break-enchantment",
+    "summon-monster-v"
+   ],
+   [
+    "heroes-feast",
+    "eagles-splendor-mass"
+   ],
+   [
+    "spell-turning",
+    "summon-monster-vii"
+   ],
+   [
+    "heroism-greater",
+    "mind-blank"
+   ],
+   [
+    "freedom",
+    "summon-monster-ix"
+   ]
+  ],
+  "notes": [
+   "* Chaotic good creatures only."
+  ]
+ },
+ {
+  "name": "Artifice",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "Gain +4 bonus on Craft checks. The character casts conjuration (creation) spells at +1 caster level. (Those with access to both the Artifice and Creation domains cast conjuration \\[creation\\] spells at +3 caster level.)",
+  "spells": [
+   [
+    "animate-rope"
+   ],
+   [
+    "wood-shape"
+   ],
+   [
+    "stone-shape"
+   ],
+   [
+    "minor-creation"
+   ],
+   [
+    "fabricate"
+   ],
+   [
+    "major-creation"
+   ],
+   [
+    "hardening"
+   ],
+   [
+    "true-creation"
+   ],
+   [
+    "prismatic-sphere"
+   ]
+  ]
+ },
+ {
+  "name": "Baator",
+  "source": "Spell Compendium",
+  "page": 283,
+  "requirement": "Must be lawful evil.",
+  "grantedPower": "You gain the ability to see perfectly in darkness of any kind, even that created by a deeper darkness spell. Add Bluffto your list of cleric class skills.",
+  "powerType": "Su",
+  "spells": [
+   [
+    "bane",
+    "disguise-self"
+   ],
+   [
+    "darkness",
+    "foxs-cunning"
+   ],
+   [
+    "detect-thoughts",
+    "summon-monster-iii"
+   ],
+   [
+    "deeper-darkness",
+    "suggestion"
+   ],
+   [
+    "spell-resistance",
+    "summon-monster-v"
+   ],
+   [
+    "dominate-person",
+    "foxs-cunning-mass"
+   ],
+   [
+    "repulsion",
+    "summon-monster-vii"
+   ],
+   [
+    "demand",
+    "spell-turning"
+   ],
+   [
+    "imprisonment",
+    "summon-monster-ix"
+   ]
+  ],
+  "notes": [
+   "* Lawful evil creatures only."
+  ]
+ },
+ {
+  "name": "Balance",
+  "source": "Spell Compendium",
+  "page": 271,
+  "grantedPower": "Once per day, as a free action, you can add your Wisdom modifier to your Armor Class. This bonus lasts for 1 round per cleric level.",
+  "spells": [
+   [
+    "make-whole"
+   ],
+   [
+    "calm-emotions"
+   ],
+   [
+    "clarity-of-mind"
+   ],
+   [
+    "dismissal"
+   ],
+   [],
+   [
+    "banishment"
+   ],
+   [
+    "word-of-balance"
+   ],
+   [
+    "protection-from-spells"
+   ],
+   [
+    "weighed-in-the-balance"
+   ]
+  ]
+ },
+ {
+  "name": "Bestial",
+  "source": "Book of Vile Darkness",
+  "page": 80,
+  "grantedPower": "Character gains the scent extraordinary ability.",
+  "spells": [
+   [
+    "magic-fang"
+   ],
+   [
+    "bulls-strength"
+   ],
+   [
+    "magic-fang-greater"
+   ],
+   [
+    "claws-of-the-savage"
+   ],
+   [
+    "charm-monster"
+   ],
+   [
+    "hold-monster"
+   ],
+   [
+    "whirlwind-of-teeth"
+   ],
+   [
+    "spread-of-savagery"
+   ],
+   [
+    "were-doom"
+   ]
+  ]
+ },
+ {
+  "name": "Cavern",
+  "source": "Spell Compendium",
+  "page": 271,
+  "grantedPower": "You gain the stonecunning ability (PH 15). If you already have stonecunning, your racial bonus on checks to notice unusual stonework increases to +4.",
+  "spells": [
+   [
+    "detect-secret-doors"
+   ],
+   [
+    "darkness"
+   ],
+   [
+    "meld-into-stone"
+   ],
+   [
+    "secure-shelter"
+   ],
+   [
+    "passwall"
+   ],
+   [
+    "find-the-path"
+   ],
+   [
+    "maw-of-stone"
+   ],
+   [
+    "earthquake"
+   ],
+   [
+    "imprisonment"
+   ]
+  ]
+ },
+ {
+  "name": "Celerity",
+  "source": "Spell Compendium",
+  "page": 271,
+  "grantedPower": "Your land speed is faster than the norm for your race by 10 feet. This benefit is lost if you are wearing medium or heavy armor or carrying a medium or heavy load.",
+  "spells": [
+   [
+    "expeditious-retreat"
+   ],
+   [
+    "cats-grace"
+   ],
+   [
+    "blur"
+   ],
+   [
+    "haste"
+   ],
+   [
+    "tree-stride"
+   ],
+   [
+    "wind-walk"
+   ],
+   [
+    "cats-grace-mass"
+   ],
+   [
+    "blink-greater"
+   ],
+   [
+    "time-stop"
+   ]
+  ]
+ },
+ {
+  "name": "Celestia",
+  "source": "Spell Compendium",
+  "page": 283,
+  "requirement": "Must be lawful good.",
+  "grantedPower": "Once per day as a free action, you can generate an aura of menace similar to that of the archons. The aura lasts for 1 minute. Any hostile enemy within a 20-foot radius of you must succeed on a Will save (DC 10 + 1/2 your cleric level + your Cha modifier) to resist its effects. Those who fail take a –2 penalty on attack rolls, Armor Class, and saves for 24 hours or until they successfully hit you. A creature that has resisted or broken the effect cannot be affected again by your aura for 24 hours. Add Sense Motive to your list of cleric class skills.",
+  "powerType": "Su",
+  "spells": [
+   [
+    "light-of-lunia",
+    "shield-of-faith"
+   ],
+   [
+    "bears-endurance",
+    "shield-other"
+   ],
+   [
+    "magic-vestment",
+    "summon-monster-iii"
+   ],
+   [
+    "divine-power",
+    "magic-weapon-greater"
+   ],
+   [
+    "righteous-might",
+    "summon-monster-v"
+   ],
+   [
+    "blade-barrier",
+    "bears-endurance-mass"
+   ],
+   [
+    "regenerate",
+    "summon-monster-vii"
+   ],
+   [
+    "power-word-stun",
+    "shield-of-law"
+   ],
+   [
+    "foresight",
+    "summon-monster-ix"
+   ]
+  ],
+  "notes": [
+   "* Lawful good creatures only."
+  ]
+ },
+ {
+  "name": "Celestial",
+  "source": "Book of Exalted Deeds",
+  "page": 86,
+  "grantedPower": "You gain the supernatural ability to smite evil once per day. Add a +4 bonus to your melee attack roll and your cleric level to your damage. You must declare the smite before making the attack, and the attempt is wasted if the target is not evil.",
+  "spells": [
+   [
+    "vision-of-heaven"
+   ],
+   [
+    "consecrate"
+   ],
+   [
+    "blessed-sight"
+   ],
+   [
+    "planar-ally-lesser"
+   ],
+   [
+    "heavenly-lightning"
+   ],
+   [
+    "call-faithful-servants"
+   ],
+   [
+    "heavenly-lightning-storm"
+   ],
+   [
+    "holy-aura"
+   ],
+   [
+    "gate"
+   ]
+  ]
+ },
+ {
+  "name": "Chaos",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "You cast chaos spells at +1 caster level.",
+  "spells": [
+   [
+    "protection-from-law"
+   ],
+   [
+    "shatter"
+   ],
+   [
+    "magic-circle-against-law"
+   ],
+   [
+    "chaos-hammer"
+   ],
+   [
+    "dispel-law"
+   ],
+   [
+    "animate-objects"
+   ],
+   [
+    "word-of-chaos"
+   ],
+   [
+    "cloak-of-chaos"
+   ],
+   [
+    "summon-monster-ix"
+   ]
+  ],
+  "notes": [
+   "*Cast as a chaos spell only."
+  ]
+ },
+ {
+  "name": "Charm",
+  "source": "Spell Compendium",
+  "page": 271,
+  "grantedPower": "You can boost your Charisma by 4 points once per day. Activating this power is a free action. The Charisma increase lasts 1 minute.",
+  "spells": [
+   [
+    "charm-person"
+   ],
+   [
+    "calm-emotions"
+   ],
+   [
+    "suggestion"
+   ],
+   [
+    "good-hope"
+   ],
+   [
+    "charm-monster"
+   ],
+   [
+    "geas-quest"
+   ],
+   [
+    "insanity"
+   ],
+   [
+    "demand"
+   ],
+   [
+    "dominate-monster"
+   ]
+  ]
+ },
+ {
+  "name": "Cold",
+  "source": "Spell Compendium",
+  "page": 271,
+  "grantedPower": "You can turn or destroy fire creatures as a good cleric turns undead. You can also rebuke or command cold creatures as an evil cleric rebukes undead. Use these abilities a number of times per day equal to 3 + your Cha modifier.",
+  "powerType": "Su",
+  "spells": [
+   [
+    "chill-touch"
+   ],
+   [
+    "chill-metal"
+   ],
+   [
+    "sleet-storm"
+   ],
+   [
+    "ice-storm"
+   ],
+   [
+    "wall-of-ice"
+   ],
+   [
+    "cone-of-cold"
+   ],
+   [
+    "control-weather"
+   ],
+   [
+    "polar-ray"
+   ],
+   [
+    "obedient-avalanche"
+   ]
+  ]
+ },
+ {
+  "name": "Community",
+  "source": "Spell Compendium",
+  "page": 271,
+  "grantedPower": "Use calm emotions as a spell-like ability once per day. Gain a +2 bonus on Diplomacy checks.",
+  "spells": [
+   [
+    "bless"
+   ],
+   [
+    "status"
+   ],
+   [
+    "prayer"
+   ],
+   [
+    "tongues"
+   ],
+   [
+    "telepathic-bond"
+   ],
+   [
+    "heroes-feast"
+   ],
+   [
+    "refuge"
+   ],
+   [
+    "mages-magnificent-mansion"
+   ],
+   [
+    "heal-mass"
+   ]
+  ]
+ },
+ {
+  "name": "Competition",
+  "source": "Spell Compendium",
+  "page": 272,
+  "grantedPower": "You gain a +1 bonus on opposed checks you make.",
+  "powerType": "Ex",
+  "spells": [
+   [
+    "remove-fear"
+   ],
+   [
+    "zeal"
+   ],
+   [
+    "prayer"
+   ],
+   [
+    "divine-power"
+   ],
+   [
+    "righteous-might"
+   ],
+   [
+    "zealot-pact"
+   ],
+   [
+    "regenerate"
+   ],
+   [
+    "moment-of-prescience"
+   ],
+   [
+    "visage-of-the-deity-greater"
+   ]
+  ]
+ },
+ {
+  "name": "Corruption",
+  "source": "Book of Vile Darkness",
+  "page": 80,
+  "grantedPower": "Once per day, character can attack an object and ignore its hardness rating.",
+  "spells": [
+   [
+    "doom"
+   ],
+   [
+    "blindness-deafness"
+   ],
+   [
+    "contagion"
+   ],
+   [
+    "morality-undone"
+   ],
+   [
+    "feeblemind"
+   ],
+   [
+    "pox"
+   ],
+   [
+    "insanity"
+   ],
+   [
+    "befoul"
+   ],
+   [
+    "despoil"
+   ]
+  ]
+ },
+ {
+  "name": "Courage",
+  "source": "Spell Compendium",
+  "page": 272,
+  "grantedPower": "You radiate an aura of courage that grants all allies within 10 feet (including yourself) a +4 morale bonus on saving throws against fear effects. This ability functions only while you are conscious.",
+  "powerType": "Su",
+  "spells": [
+   [
+    "remove-fear"
+   ],
+   [
+    "aid"
+   ],
+   [
+    "cloak-of-bravery"
+   ],
+   [
+    "heroism"
+   ],
+   [
+    "valiant-fury"
+   ],
+   [
+    "heroes-feast"
+   ],
+   [
+    "heroism-greater"
+   ],
+   [
+    "lions-roar"
+   ],
+   [
+    "cloak-of-bravery-greater"
+   ]
+  ]
+ },
+ {
+  "name": "Craft",
+  "source": "Spell Compendium",
+  "page": 272,
+  "grantedPower": "You cast conjuration (creation) spells at +1 caster level and gain Skill Focus as a bonus feat for one Craft skill of your choice.",
+  "spells": [
+   [
+    "animate-rope"
+   ],
+   [
+    "wood-shape"
+   ],
+   [
+    "stone-shape"
+   ],
+   [
+    "minor-creation"
+   ],
+   [
+    "wall-of-stone"
+   ],
+   [
+    "fantastic-machine"
+   ],
+   [
+    "major-creation"
+   ],
+   [
+    "forcecage"
+   ],
+   [
+    "fantastic-machine-greater"
+   ]
+  ]
+ },
+ {
+  "name": "Creation",
+  "source": "Spell Compendium",
+  "page": 272,
+  "grantedPower": "You cast conjuration (creation) spells at +1 caster level.",
+  "spells": [
+   [
+    "create-water"
+   ],
+   [
+    "minor-image"
+   ],
+   [
+    "create-food-and-water"
+   ],
+   [
+    "minor-creation"
+   ],
+   [
+    "major-creation"
+   ],
+   [
+    "heroes-feast"
+   ],
+   [
+    "permanent-image"
+   ],
+   [
+    "true-creation"
+   ],
+   [
+    "pavilion-of-grandeur"
+   ]
+  ]
+ },
+ {
+  "name": "Darkness",
+  "source": "Spell Compendium",
+  "page": 272,
+  "grantedPower": "You gain Blind-Fight as a bonus feat.",
+  "spells": [
+   [
+    "obscuring-mist"
+   ],
+   [
+    "blindness-deafness"
+   ],
+   [
+    "blacklight"
+   ],
+   [
+    "armor-of-darkness"
+   ],
+   [
+    "darkbolt-vile"
+   ],
+   [
+    "prying-eyes"
+   ],
+   [
+    "nightmare"
+   ],
+   [
+    "power-word-blind"
+   ],
+   [
+    "power-word-kill"
+   ]
+  ]
+ },
+ {
+  "name": "Death",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "You may use a death touch once per day. Your death touch is a supernatural ability that produces a death effect. You must succeed on a melee touch attack against a living creature (using the rules for touch spells). When you touch, roll 1d6 per cleric level you possess. If the total at least equals the creature’s current hit points, it dies (no save).",
+  "spells": [
+   [
+    "cause-fear"
+   ],
+   [
+    "death-knell"
+   ],
+   [
+    "animate-dead"
+   ],
+   [
+    "death-ward"
+   ],
+   [
+    "slay-living"
+   ],
+   [
+    "create-undead"
+   ],
+   [
+    "destruction"
+   ],
+   [
+    "create-greater-undead"
+   ],
+   [
+    "wail-of-the-banshee"
+   ]
+  ]
+ },
+ {
+  "name": "Deathbound",
+  "source": "Spell Compendium",
+  "page": 272,
+  "grantedPower": "Your limit for creating undead animated with spells increases to three times your caster level instead of the normal two times caster level.",
+  "spells": [
+   [
+    "chill-of-the-grave"
+   ],
+   [
+    "blade-of-pain-and-fear"
+   ],
+   [
+    "fangs-of-the-vampire-king"
+   ],
+   [
+    "wither-limb"
+   ],
+   [
+    "revive-undead"
+   ],
+   [
+    "awaken-undead"
+   ],
+   [
+    "avasculate"
+   ],
+   [
+    "avascular-mass"
+   ],
+   [
+    "wail-of-the-banshee"
+   ]
+  ]
+ },
+ {
+  "name": "Demonic",
+  "source": "Book of Vile Darkness",
+  "page": 81,
+  "grantedPower": "Character gains +1 divine bonus on attack and damage rolls for unarmed strikes and attacks with natural weapons.",
+  "spells": [
+   [
+    "demonflesh"
+   ],
+   [
+    "demoncall"
+   ],
+   [
+    "demon-wings"
+   ],
+   [
+    "dimensional-anchor"
+   ],
+   [
+    "planar-binding-lesser"
+   ],
+   [
+    "planar-binding"
+   ],
+   [
+    "fiendish-clarity"
+   ],
+   [
+    "utterdark"
+   ],
+   [
+    "gate"
+   ]
+  ]
+ },
+ {
+  "name": "Destiny",
+  "source": "Races of Destiny",
+  "page": 164,
+  "grantedPower": "Once per day as an immediate action, you can grant a willing creature within 30 feet the ability to reroll an attack, save, ability check, or skill check. You must be able to see the creature to be affected. You cannot use this power on yourself. This is a supernatural 3rd-Level Sorcerer/Wizard Spell ability.",
+  "spells": [
+   [
+    "omen-of-peril"
+   ],
+   [
+    "augury"
+   ],
+   [
+    "delay-death"
+   ],
+   [
+    "bestow-curse"
+   ],
+   [
+    "stalwart-pact"
+   ],
+   [
+    "warp-destiny"
+   ],
+   [
+    "bestow-curse-greater"
+   ],
+   [
+    "moment-of-prescience"
+   ],
+   [
+    "choose-destiny"
+   ]
+  ]
+ },
+ {
+  "name": "Destruction",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "You gain the smite power, the supernatural ability to make a single melee attack with a +4 bonus on attack rolls and a bonus on damage rolls equal to your cleric level (if you hit). You must declare the smite before making the attack. This ability is usable once per day.",
+  "spells": [
+   [
+    "inflict-light-wounds"
+   ],
+   [
+    "shatter"
+   ],
+   [
+    "contagion"
+   ],
+   [
+    "inflict-critical-wounds"
+   ],
+   [
+    "inflict-light-wounds-mass"
+   ],
+   [
+    "harm"
+   ],
+   [
+    "disintegrate"
+   ],
+   [
+    "earthquake"
+   ],
+   [
+    "implosion"
+   ]
+  ]
+ },
+ {
+  "name": "Diabolic",
+  "source": "Book of Vile Darkness",
+  "page": 81,
+  "grantedPower": "Once per day, character can add her class level as a bonus on a Bluff, Diplomacy, Intimidate, or Sense Motive check.",
+  "spells": [
+   [
+    "devils-tail"
+   ],
+   [
+    "devils-eye"
+   ],
+   [
+    "devils-ego"
+   ],
+   [
+    "hellfire"
+   ],
+   [
+    "planar-binding-lesser"
+   ],
+   [
+    "planar-binding"
+   ],
+   [
+    "hellfire-storm"
+   ],
+   [
+    "demand"
+   ],
+   [
+    "gate"
+   ]
+  ]
+ },
+ {
+  "name": "Domination",
+  "source": "Spell Compendium",
+  "page": 273,
+  "grantedPower": "You gain Spell Focus (enchantment) as a bonus feat.",
+  "spells": [
+   [
+    "command"
+   ],
+   [
+    "enthrall"
+   ],
+   [
+    "suggestion"
+   ],
+   [
+    "dominate-person"
+   ],
+   [
+    "command-greater"
+   ],
+   [
+    "geas-quest"
+   ],
+   [
+    "suggestion-mass"
+   ],
+   [
+    "true-domination"
+   ],
+   [
+    "monstrous-thrall"
+   ]
+  ]
+ },
+ {
+  "name": "Dragon",
+  "source": "Spell Compendium",
+  "page": 273,
+  "grantedPower": "Add Bluffand Intimidate to your list of cleric class skills.",
+  "spells": [
+   [
+    "magic-fang"
+   ],
+   [
+    "resist-energy"
+   ],
+   [
+    "magic-fang-greater"
+   ],
+   [
+    "voice-of-the-dragon"
+   ],
+   [
+    "true-seeing"
+   ],
+   [
+    "stoneskin"
+   ],
+   [
+    "dragon-ally"
+   ],
+   [
+    "suggestion-mass"
+   ],
+   [
+    "dominate-monster"
+   ]
+  ]
+ },
+ {
+  "name": "Dream",
+  "source": "Spell Compendium",
+  "page": 273,
+  "grantedPower": "You are immune to fear effects.",
+  "spells": [
+   [
+    "sleep"
+   ],
+   [
+    "augury"
+   ],
+   [
+    "deep-slumber"
+   ],
+   [
+    "phantasmal-killer"
+   ],
+   [
+    "nightmare"
+   ],
+   [
+    "dream-sight"
+   ],
+   [
+    "scrying-greater"
+   ],
+   [
+    "power-word-stun"
+   ],
+   [
+    "weird"
+   ]
+  ]
+ },
+ {
+  "name": "Drow",
+  "source": "Spell Compendium",
+  "page": 273,
+  "grantedPower": "You gain Lightning Reflexes as a bonus feat.",
+  "spells": [
+   [
+    "cloak-of-dark-power"
+   ],
+   [
+    "clairaudience-clairvoyance"
+   ],
+   [
+    "suggestion"
+   ],
+   [
+    "discern-lies"
+   ],
+   [],
+   [
+    "dispelling-screen-greater"
+   ],
+   [
+    "word-of-chaos"
+   ],
+   [
+    "planar-ally-greater"
+   ],
+   [
+    "gate"
+   ]
+  ]
+ },
+ {
+  "name": "Dwarf",
+  "source": "Spell Compendium",
+  "page": 273,
+  "grantedPower": "You gain Great Fortitude as a bonus feat.",
+  "spells": [
+   [
+    "magic-weapon"
+   ],
+   [
+    "bears-endurance"
+   ],
+   [
+    "glyph-of-warding"
+   ],
+   [
+    "magic-weapon-greater"
+   ],
+   [
+    "fabricate"
+   ],
+   [
+    "stone-tell"
+   ],
+   [
+    "dictum"
+   ],
+   [
+    "protection-from-spells"
+   ],
+   [
+    "elemental-swarm"
+   ]
+  ],
+  "notes": [
+   "*Earth spell only."
+  ]
+ },
+ {
+  "name": "Earth",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "Turn or destroy air creatures as a good cleric turns undead. Rebuke, command, or bolster earth creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability.",
+  "spells": [
+   [
+    "magic-stone"
+   ],
+   [
+    "soften-earth-and-stone"
+   ],
+   [
+    "stone-shape"
+   ],
+   [
+    "spike-stones"
+   ],
+   [
+    "wall-of-stone"
+   ],
+   [
+    "stoneskin"
+   ],
+   [
+    "earthquake"
+   ],
+   [
+    "iron-body"
+   ],
+   [
+    "elemental-swarm"
+   ]
+  ],
+  "notes": [
+   "*Cast as an earth spell only."
+  ]
+ },
+ {
+  "name": "Elf",
+  "source": "Spell Compendium",
+  "page": 273,
+  "grantedPower": "You gain the Point Blank Shot feat.",
+  "spells": [
+   [
+    "true-strike"
+   ],
+   [
+    "cats-grace"
+   ],
+   [
+    "snare"
+   ],
+   [
+    "tree-stride"
+   ],
+   [
+    "commune-with-nature"
+   ],
+   [
+    "find-the-path"
+   ],
+   [
+    "liveoak"
+   ],
+   [
+    "sunburst"
+   ],
+   [
+    "antipathy"
+   ]
+  ]
+ },
+ {
+  "name": "Elysium",
+  "source": "Spell Compendium",
+  "page": 283,
+  "requirement": "Must be neutral good.",
+  "grantedPower": "You gain the ability to smite evil with a single melee attack once per day. You add your Charisma bonus (if any) to your attack roll and deal an extra 1 point of damage per class level. This smite attack is treated as good-aligned for the purpose of overcoming damage reduction. At 5th level and every five levels thereafter, you can use this smite attack one additional time per day.",
+  "powerType": "Su",
+  "spells": [
+   [
+    "charm-person",
+    "protection-from-evil"
+   ],
+   [
+    "enthrall",
+    "planar-tolerance"
+   ],
+   [
+    "magic-circle-against-evil",
+    "mantle-of-good"
+   ],
+   [
+    "charm-monster",
+    "holy-smite"
+   ],
+   [
+    "dispel-evil",
+    "cure-light-wounds-mass"
+   ],
+   [
+    "find-the-path",
+    "mind-fog"
+   ],
+   [
+    "control-weather",
+    "holy-word"
+   ],
+   [
+    "holy-aura",
+    "sunburst"
+   ],
+   [
+    "heal-mass",
+    "moment-of-prescience"
+   ]
+  ]
+ },
+ {
+  "name": "Endurance",
+  "source": "Book of Exalted Deeds",
+  "page": 86,
+  "grantedPower": "You can perform a feat of endurance, which is the supernatural ability to gain an enhancement bonus to Constitution equal to one-half your level. Activating the power is a free action, the power lasts 1 minute, and it is usable once per day.",
+  "spells": [
+   [
+    "endure-elements"
+   ],
+   [
+    "bears-endurance"
+   ],
+   [
+    "refreshment"
+   ],
+   [
+    "sustain"
+   ],
+   [
+    "stoneskin"
+   ],
+   [
+    "bears-endurance-mass"
+   ],
+   [
+    "globe-of-invulnerability"
+   ],
+   [
+    "spell-turning"
+   ],
+   [
+    "iron-body"
+   ]
+  ]
+ },
+ {
+  "name": "Envy",
+  "source": "Spell Compendium",
+  "page": 273,
+  "grantedPower": "Add Bluffto your list of cleric class skills. In addition, you cast spells that damage or drain ability scores or bestow negative levels at +1 caster level.",
+  "spells": [
+   [
+    "disguise-self"
+   ],
+   [
+    "ray-of-enfeeblement"
+   ],
+   [
+    "touch-of-idiocy"
+   ],
+   [
+    "vampiric-touch"
+   ],
+   [
+    "crushing-despair"
+   ],
+   [
+    "magic-jar"
+   ],
+   [
+    "limited-wish"
+   ],
+   [
+    "simulacrum"
+   ],
+   [
+    "wish"
+   ]
+  ]
+ },
+ {
+  "name": "Evil",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "You cast evil spells at +1 caster level.",
+  "spells": [
+   [
+    "protection-from-good"
+   ],
+   [
+    "desecrate"
+   ],
+   [
+    "magic-circle-against-good"
+   ],
+   [
+    "unholy-blight"
+   ],
+   [
+    "dispel-good"
+   ],
+   [
+    "create-undead"
+   ],
+   [
+    "blasphemy"
+   ],
+   [
+    "unholy-aura"
+   ],
+   [
+    "summon-monster-ix"
+   ]
+  ],
+  "notes": [
+   "*Cast as an evil spell only."
+  ]
+ },
+ {
+  "name": "Family",
+  "source": "Spell Compendium",
+  "page": 274,
+  "grantedPower": "Once per day as a free action, you can protect a number of creatures equal to your Charisma modifier (minimum one creature) with a +4 dodge bonus to AC. This ability lasts 1 round per level. An affected creature loses this protection if it moves more than 10 feet from you. You can affect yourself with this ability.",
+  "powerType": "Su",
+  "spells": [
+   [
+    "bless"
+   ],
+   [
+    "shield-other"
+   ],
+   [
+    "helping-hand"
+   ],
+   [
+    "imbue-with-spell-ability"
+   ],
+   [
+    "telepathic-bond"
+   ],
+   [
+    "heroes-feast"
+   ],
+   [
+    "refuge"
+   ],
+   [
+    "protection-from-spells"
+   ],
+   [
+    "prismatic-sphere"
+   ]
+  ]
+ },
+ {
+  "name": "Fate",
+  "source": "Spell Compendium",
+  "page": 274,
+  "grantedPower": "You gain the uncanny dodge ability. If you have another class that gives you uncanny dodge, your cleric levels add to that class’s level for determining when you gain the improved uncanny dodge class feature (PH 26).",
+  "powerType": "Ex",
+  "spells": [
+   [
+    "true-strike"
+   ],
+   [
+    "augury"
+   ],
+   [
+    "bestow-curse"
+   ],
+   [
+    "status"
+   ],
+   [
+    "mark-of-justice"
+   ],
+   [
+    "geas-quest"
+   ],
+   [
+    "vision"
+   ],
+   [
+    "mind-blank"
+   ],
+   [
+    "foresight"
+   ]
+  ]
+ },
+ {
+  "name": "Fey",
+  "source": "Book of Exalted Deeds",
+  "page": 86,
+  "grantedPower": "Gain a +4 bonus on saving throws against the spell-like abilities of feys (such as dryads, nymphs, and sprites).",
+  "spells": [
+   [
+    "faerie-fire"
+   ],
+   [
+    "charm-person"
+   ],
+   [
+    "inspired-aim"
+   ],
+   [
+    "blinding-beauty"
+   ],
+   [
+    "tree-stride"
+   ],
+   [
+    "heroes-feast"
+   ],
+   [
+    "liveoak"
+   ],
+   [
+    "unearthly-beauty"
+   ],
+   [
+    "summon-natures-ally-ix"
+   ]
+  ]
+ },
+ {
+  "name": "Fire",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "Turn or destroy water creatures as a good cleric turns undead. Rebuke, command, or bolster fire creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability.",
+  "spells": [
+   [
+    "burning-hands"
+   ],
+   [
+    "produce-flame"
+   ],
+   [
+    "resist-energy"
+   ],
+   [
+    "wall-of-fire"
+   ],
+   [
+    "fire-shield"
+   ],
+   [
+    "fire-seeds"
+   ],
+   [
+    "fire-storm"
+   ],
+   [
+    "incendiary-cloud"
+   ],
+   [
+    "elemental-swarm"
+   ]
+  ],
+  "notes": [
+   "*Resist cold or fire only.",
+   "**Cast as a fire spell only."
+  ]
+ },
+ {
+  "name": "Force",
+  "source": "Spell Compendium",
+  "page": 274,
+  "grantedPower": "By manipulating cosmic forces of inertia, once per day you can reroll any damage roll (for a weapon, a spell, or an ability) and take the better of the two rolls.",
+  "powerType": "Su",
+  "spells": [
+   [
+    "mage-armor"
+   ],
+   [
+    "magic-missile"
+   ],
+   [
+    "blast-of-force"
+   ],
+   [
+    "resilient-sphere"
+   ],
+   [
+    "wall-of-force"
+   ],
+   [
+    "repulsion"
+   ],
+   [
+    "forcecage"
+   ],
+   [
+    "telekinetic-sphere"
+   ],
+   [
+    "crushing-hand"
+   ]
+  ]
+ },
+ {
+  "name": "Glory",
+  "source": "Spell Compendium",
+  "page": 274,
+  "grantedPower": "Turn undead with a +2 bonus on the turning check and +1d6 on the turning damage roll.",
+  "spells": [
+   [
+    "disrupt-undead"
+   ],
+   [
+    "bless-weapon"
+   ],
+   [
+    "searing-light"
+   ],
+   [
+    "holy-smite"
+   ],
+   [
+    "holy-sword"
+   ],
+   [
+    "bolt-of-glory"
+   ],
+   [
+    "sunbeam"
+   ],
+   [
+    "crown-of-glory"
+   ],
+   [
+    "gate"
+   ]
+  ]
+ },
+ {
+  "name": "Gluttony",
+  "source": "Spell Compendium",
+  "page": 274,
+  "grantedPower": "For a total time per day of 1 round per cleric level you possess, you can increase your size as if you were affected by the enlarge person spell. Activating the power or ending it is a free action.",
+  "spells": [
+   [
+    "goodberry"
+   ],
+   [
+    "death-knell"
+   ],
+   [
+    "create-food-and-water"
+   ],
+   [
+    "vampiric-touch"
+   ],
+   [
+    "baleful-polymorph"
+   ],
+   [
+    "heroes-feast"
+   ],
+   [
+    "stone-to-flesh"
+   ],
+   [
+    "bite-of-the-king"
+   ],
+   [
+    "trap-the-soul"
+   ]
+  ]
+ },
+ {
+  "name": "Gnome",
+  "source": "Spell Compendium",
+  "page": 275,
+  "grantedPower": "You cast illusion spells at +1 caster level.",
+  "spells": [
+   [
+    "silent-image"
+   ],
+   [
+    "gembomb"
+   ],
+   [
+    "minor-image"
+   ],
+   [
+    "minor-creation"
+   ],
+   [
+    "hallucinatory-terrain"
+   ],
+   [
+    "fantastic-machine"
+   ],
+   [
+    "screen"
+   ],
+   [
+    "irresistible-dance"
+   ],
+   [
+    "summon-natures-ally-ix"
+   ]
+  ],
+  "notes": [
+   "*Earth elementals or animals only."
+  ]
+ },
+ {
+  "name": "Good",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "You cast good spells at +1 caster level.",
+  "spells": [
+   [
+    "protection-from-evil"
+   ],
+   [
+    "aid"
+   ],
+   [
+    "magic-circle-against-evil"
+   ],
+   [
+    "holy-smite"
+   ],
+   [
+    "dispel-evil"
+   ],
+   [
+    "blade-barrier"
+   ],
+   [
+    "holy-word"
+   ],
+   [
+    "holy-aura"
+   ],
+   [
+    "summon-monster-ix"
+   ]
+  ],
+  "notes": [
+   "*Cast as a good spell only."
+  ]
+ },
+ {
+  "name": "Greed",
+  "source": "Spell Compendium",
+  "page": 275,
+  "grantedPower": "You gain a +2 competence bonus on Appraise, Open Lock, and Sleight of Hand checks.",
+  "spells": [
+   [
+    "cheat"
+   ],
+   [
+    "entice-gift"
+   ],
+   [
+    "knock"
+   ],
+   [
+    "fire-trap"
+   ],
+   [
+    "fabricate"
+   ],
+   [
+    "guards-and-wards"
+   ],
+   [
+    "teleport-object"
+   ],
+   [
+    "phantasmal-thief"
+   ],
+   [
+    "sympathy"
+   ]
+  ]
+ },
+ {
+  "name": "Hades",
+  "source": "Spell Compendium",
+  "page": 284,
+  "requirement": "Must be neutral evil.",
+  "grantedPower": "You gain the ability to smite good with a single melee attack once per day. You add your Charisma bonus (if any) to your attack roll and deal an extra 1 point of damage per class level. This smite attack is treated as evil-aligned for the purpose of overcoming damage reduction. At 5th level and every five levels thereafter, you can use this smite attack one additional time per day.",
+  "powerType": "Su",
+  "spells": [
+   [
+    "doom",
+    "protection-from-good"
+   ],
+   [
+    "resist-planar-alignment",
+    "rebuke"
+   ],
+   [
+    "magic-circle-against-good",
+    "mantle-of-evil"
+   ],
+   [
+    "contagion",
+    "unholy-blight"
+   ],
+   [
+    "crushing-despair",
+    "dispel-good"
+   ],
+   [
+    "mind-fog",
+    "waves-of-fatigue"
+   ],
+   [
+    "blasphemy",
+    "plane-shift"
+   ],
+   [
+    "unholy-aura",
+    "waves-of-exhaustion"
+   ],
+   [
+    "energy-drain",
+    "gate"
+   ]
+  ]
+ },
+ {
+  "name": "Halfling",
+  "source": "Spell Compendium",
+  "page": 275,
+  "grantedPower": "Once per day for 10 minutes, you add your Charisma modifier to your Climb, Jump, Move Silently, and Hide checks. Activating this ability is a free action.",
+  "spells": [
+   [
+    "magic-stone"
+   ],
+   [
+    "cats-grace"
+   ],
+   [
+    "magic-vestment"
+   ],
+   [
+    "freedom-of-movement"
+   ],
+   [
+    "mages-faithful-hound"
+   ],
+   [
+    "move-earth"
+   ],
+   [
+    "shadow-walk"
+   ],
+   [
+    "word-of-recall"
+   ],
+   [
+    "foresight"
+   ]
+  ]
+ },
+ {
+  "name": "Hatred",
+  "source": "Spell Compendium",
+  "page": 275,
+  "grantedPower": "Once per day as a free action, choose one opponent. Against that foe you gain a +2 profane bonus on attack rolls, saving throws, and Armor Class for 1 minute.",
+  "powerType": "Su",
+  "spells": [
+   [
+    "doom"
+   ],
+   [
+    "scare"
+   ],
+   [
+    "bestow-curse"
+   ],
+   [
+    "rage"
+   ],
+   [
+    "righteous-might"
+   ],
+   [
+    "forbiddance"
+   ],
+   [
+    "blasphemy"
+   ],
+   [
+    "antipathy"
+   ],
+   [
+    "wail-of-the-banshee"
+   ]
+  ]
+ },
+ {
+  "name": "Healing",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "You cast healing spells at +1 caster level.",
+  "spells": [
+   [
+    "cure-light-wounds"
+   ],
+   [
+    "cure-moderate-wounds"
+   ],
+   [
+    "cure-serious-wounds"
+   ],
+   [
+    "cure-critical-wounds"
+   ],
+   [
+    "cure-light-wounds-mass"
+   ],
+   [
+    "heal"
+   ],
+   [
+    "regenerate"
+   ],
+   [
+    "cure-critical-wounds-mass"
+   ],
+   [
+    "heal-mass"
+   ]
+  ]
+ },
+ {
+  "name": "Herald",
+  "source": "Book of Exalted Deeds",
+  "page": 87,
+  "grantedPower": "Intimidate is a class skill. You gain a +4 sacred bonus on Diplomacy and Intimidate checks.",
+  "spells": [
+   [
+    "comprehend-languages"
+   ],
+   [
+    "enthrall"
+   ],
+   [
+    "tongues"
+   ],
+   [
+    "sending"
+   ],
+   [
+    "command-greater"
+   ],
+   [
+    "dream"
+   ],
+   [],
+   [
+    "crown-of-glory"
+   ],
+   [
+    "aspect-of-the-deity-greater"
+   ]
+  ]
+ },
+ {
+  "name": "Hunger",
+  "source": "Spell Compendium",
+  "page": 275,
+  "grantedPower": "You gain a bite attack. If you are Small, your bite attack deals 1d4 points of damage; Medium, 1d6; or Large, 1d8. You are proficient with your bite, and considered armed. If you already have a natural bite attack, use the higher of the two damage values. This is considered a secondary natural attack.",
+  "spells": [
+   [
+    "ghoul-light"
+   ],
+   [
+    "ghoul-glyph"
+   ],
+   [
+    "ghoul-gesture"
+   ],
+   [
+    "enervation"
+   ],
+   [
+    "ghoul-gauntlet"
+   ],
+   [
+    "eyes-of-the-king"
+   ],
+   [
+    "field-of-ghouls"
+   ],
+   [
+    "bite-of-the-king"
+   ],
+   [
+    "energy-drain"
+   ]
+  ]
+ },
+ {
+  "name": "Illusion",
+  "source": "Spell Compendium",
+  "page": 275,
+  "grantedPower": "You cast all illusion spells at +1 caster level.",
+  "spells": [
+   [
+    "silent-image"
+   ],
+   [
+    "minor-image"
+   ],
+   [
+    "displacement"
+   ],
+   [
+    "phantasmal-killer"
+   ],
+   [
+    "persistent-image"
+   ],
+   [
+    "mislead"
+   ],
+   [
+    "project-image"
+   ],
+   [
+    "screen"
+   ],
+   [
+    "weird"
+   ]
+  ]
+ },
+ {
+  "name": "Inquisition",
+  "source": "Spell Compendium",
+  "page": 275,
+  "grantedPower": "Gain a +4 bonus on dispel checks.",
+  "spells": [
+   [
+    "detect-chaos"
+   ],
+   [
+    "zone-of-truth"
+   ],
+   [
+    "detect-thoughts"
+   ],
+   [
+    "discern-lies"
+   ],
+   [
+    "true-seeing"
+   ],
+   [
+    "geas-quest"
+   ],
+   [
+    "dictum"
+   ],
+   [
+    "shield-of-law"
+   ],
+   [
+    "imprisonment"
+   ]
+  ]
+ },
+ {
+  "name": "Joy",
+  "source": "Book of Exalted Deeds",
+  "page": 87,
+  "grantedPower": "You gain a +4 sacred bonus on Diplomacy checks.",
+  "spells": [
+   [
+    "vision-of-heaven"
+   ],
+   [
+    "elation"
+   ],
+   [
+    "distilled-joy"
+   ],
+   [
+    "good-hope"
+   ],
+   [
+    "chaavs-laugh"
+   ],
+   [
+    "heroism-greater"
+   ],
+   [
+    "starmantle"
+   ],
+   [
+    "sympathy"
+   ],
+   [
+    "irresistible-dance"
+   ]
+  ]
+ },
+ {
+  "name": "Knowledge",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "Add all Knowledge skills to your list of cleric class skills. You cast divination spells at +1 caster level.",
+  "spells": [
+   [
+    "detect-secret-doors"
+   ],
+   [
+    "detect-thoughts"
+   ],
+   [
+    "clairaudience-clairvoyance"
+   ],
+   [
+    "divination"
+   ],
+   [
+    "true-seeing"
+   ],
+   [
+    "find-the-path"
+   ],
+   [
+    "legend-lore"
+   ],
+   [
+    "discern-location"
+   ],
+   [
+    "foresight"
+   ]
+  ]
+ },
+ {
+  "name": "Law",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "You cast law spells at +1 caster level.",
+  "spells": [
+   [
+    "protection-from-chaos"
+   ],
+   [
+    "calm-emotions"
+   ],
+   [
+    "magic-circle-against-chaos"
+   ],
+   [
+    "orders-wrath"
+   ],
+   [
+    "dispel-chaos"
+   ],
+   [
+    "hold-monster"
+   ],
+   [
+    "dictum"
+   ],
+   [
+    "shield-of-law"
+   ],
+   [
+    "summon-monster-ix"
+   ]
+  ],
+  "notes": [
+   "*Cast as a law spell only."
+  ]
+ },
+ {
+  "name": "Liberation",
+  "source": "Spell Compendium",
+  "page": 276,
+  "grantedPower": "If you are affected by a charm, compulsion, or fear effect and fail your saving throw, you can attempt the save again 1 round later at the same DC. You get only this one extra chance to succeed on your saving throw.",
+  "powerType": "Su",
+  "spells": [
+   [
+    "omen-of-peril"
+   ],
+   [
+    "undetectable-alignment"
+   ],
+   [
+    "rage"
+   ],
+   [
+    "freedom-of-movement"
+   ],
+   [
+    "break-enchantment"
+   ],
+   [
+    "dispel-magic-greater"
+   ],
+   [
+    "refuge"
+   ],
+   [
+    "mind-blank"
+   ],
+   [
+    "unbinding"
+   ]
+  ]
+ },
+ {
+  "name": "Limbo",
+  "source": "Spell Compendium",
+  "page": 284,
+  "requirement": "Must be chaotic neutral.",
+  "grantedPower": "You gain the ability to smite law with a single melee attack once per day. You add your Charisma bonus (if any) to your attack roll and deal an extra 1 point of damage per class level. This smite attack is treated as chaotic-aligned for the purpose of overcoming damage reduction. At 5th level and every five levels thereafter, you can use this smite attack one additional time per day.",
+  "powerType": "Su",
+  "spells": [
+   [
+    "confusion-lesser",
+    "protection-from-law"
+   ],
+   [
+    "entropic-shield",
+    "resist-planar-alignment"
+   ],
+   [
+    "magic-circle-against-law",
+    "mantle-of-chaos"
+   ],
+   [
+    "chaos-hammer",
+    "perinarch"
+   ],
+   [
+    "baleful-polymorph",
+    "dispel-law"
+   ],
+   [
+    "animate-objects",
+    "insanity"
+   ],
+   [
+    "song-of-discord",
+    "word-of-chaos"
+   ],
+   [
+    "cloak-of-chaos",
+    "irresistible-dance"
+   ],
+   [
+    "perinarch-planar",
+    "shapechange"
+   ]
+  ]
+ },
+ {
+  "name": "Luck",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "You gain the power of good fortune, which is usable once per day. This extraordinary ability allows you to reroll one roll that you have just made before the DM declares whether the roll results in success or failure. You must take the result of the reroll, even if it’s worse than the original roll.",
+  "spells": [
+   [
+    "entropic-shield"
+   ],
+   [
+    "aid"
+   ],
+   [
+    "protection-from-energy"
+   ],
+   [
+    "freedom-of-movement"
+   ],
+   [
+    "break-enchantment"
+   ],
+   [
+    "mislead"
+   ],
+   [
+    "spell-turning"
+   ],
+   [
+    "moment-of-prescience"
+   ],
+   [
+    "miracle"
+   ]
+  ]
+ },
+ {
+  "name": "Lust",
+  "source": "Spell Compendium",
+  "page": 276,
+  "grantedPower": "Once per day as a free action, you gain an enhancement bonus to Charisma equal to your cleric level. The power lasts for 1 round.",
+  "powerType": "Su",
+  "spells": [
+   [
+    "charm-person"
+   ],
+   [
+    "invisibility"
+   ],
+   [
+    "clairaudience-clairvoyance"
+   ],
+   [
+    "planar-ally-lesser"
+   ],
+   [
+    "scrying"
+   ],
+   [
+    "symbol-of-persuasion"
+   ],
+   [
+    "refuge"
+   ],
+   [
+    "sympathy"
+   ],
+   [
+    "trap-the-soul"
+   ]
+  ]
+ },
+ {
+  "name": "Madness",
+  "source": "Spell Compendium",
+  "page": 276,
+  "grantedPower": "You subtract 1 from all Wisdom-based skill checks and all Will saves. However, once per day, you can see and act with the clarity of true madness: Add one-half your level to a single Wisdom-based skill check or Will save. You must choose to use this benefit before the check or save is rolled.",
+  "spells": [
+   [
+    "confusion-lesser"
+   ],
+   [
+    "touch-of-madness"
+   ],
+   [
+    "rage"
+   ],
+   [
+    "confusion"
+   ],
+   [
+    "bolts-of-bedevilment"
+   ],
+   [
+    "phantasmal-killer"
+   ],
+   [
+    "insanity"
+   ],
+   [
+    "maddening-scream"
+   ],
+   [
+    "weird"
+   ]
+  ]
+ },
+ {
+  "name": "Magic",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "Use scrolls, wands, and other devices with spell completion or spell trigger activation as a wizard of one-half your cleric level (at least 1st level). For the purpose of using a scroll or other magic device, if you are also a wizard, actual wizard levels and these effective wizard levels stack.",
+  "spells": [
+   [
+    "magic-aura"
+   ],
+   [
+    "identify"
+   ],
+   [
+    "dispel-magic"
+   ],
+   [
+    "imbue-with-spell-ability"
+   ],
+   [
+    "spell-resistance"
+   ],
+   [
+    "antimagic-field"
+   ],
+   [
+    "spell-turning"
+   ],
+   [
+    "protection-from-spells"
+   ],
+   [
+    "mages-disjunction"
+   ]
+  ]
+ },
+ {
+  "name": "Mechanus",
+  "source": "Spell Compendium",
+  "page": 284,
+  "requirement": "Must be lawful neutral.",
+  "grantedPower": "You gain the ability to smite chaos with a single melee attack once per day. You add your Charisma bonus (if any) to your attack roll and deal an extra 1 point of damage per class level. This smite attack is treated as lawful-aligned for the purpose of overcoming damage reduction. At 5th level and every five levels thereafter, you can use this smite attack one additional time per day.",
+  "powerType": "Su",
+  "spells": [
+   [
+    "command",
+    "protection-from-chaos"
+   ],
+   [
+    "calm-emotions",
+    "mechanus-mind"
+   ],
+   [
+    "magic-circle-against-chaos",
+    "mantle-of-law"
+   ],
+   [
+    "discern-lies",
+    "orders-wrath"
+   ],
+   [
+    "dispel-chaos",
+    "mark-of-justice"
+   ],
+   [
+    "hold-monster",
+    "wall-of-gears"
+   ],
+   [
+    "dictum",
+    "hold-person-mass"
+   ],
+   [
+    "iron-body",
+    "shield-of-law"
+   ],
+   [
+    "call-marut",
+    "mages-disjunction"
+   ]
+  ]
+ },
+ {
+  "name": "Mentalism",
+  "source": "Spell Compendium",
+  "page": 276,
+  "grantedPower": "Once per day as a standard action, you can generate a mental ward, granting a creature you touch a resistance bonus on its next Will saving throw equal to your level +2. The mental ward is an abjuration effect with a duration of 1 hour.",
+  "powerType": "Sp",
+  "spells": [
+   [
+    "confusion-lesser"
+   ],
+   [
+    "detect-thoughts"
+   ],
+   [
+    "clairaudience-clairvoyance"
+   ],
+   [
+    "modify-memory"
+   ],
+   [
+    "mind-fog"
+   ],
+   [
+    "telepathic-bond"
+   ],
+   [
+    "antipathy"
+   ],
+   [
+    "mind-blank"
+   ],
+   [
+    "astral-projection"
+   ]
+  ]
+ },
+ {
+  "name": "Metal",
+  "source": "Spell Compendium",
+  "page": 276,
+  "grantedPower": "You gain Martial Weapon Proficiency and Weapon Focus as bonus feats for either the light hammer or the warhammer (your choice).",
+  "spells": [
+   [
+    "magic-weapon"
+   ],
+   [
+    "heat-metal"
+   ],
+   [
+    "keen-edge"
+   ],
+   [
+    "rusting-grasp"
+   ],
+   [
+    "wall-of-iron"
+   ],
+   [
+    "blade-barrier"
+   ],
+   [
+    "transmute-metal-to-wood"
+   ],
+   [
+    "iron-body"
+   ],
+   [
+    "repel-metal-or-stone"
+   ]
+  ]
+ },
+ {
+  "name": "Mind",
+  "source": "Spell Compendium",
+  "page": 276,
+  "grantedPower": "You gain a +2 bonus on Bluff, Diplomacy, and Sense Motive checks.",
+  "spells": [
+   [
+    "comprehend-languages"
+   ],
+   [
+    "detect-thoughts"
+   ],
+   [
+    "telepathic-bond-lesser"
+   ],
+   [
+    "discern-lies"
+   ],
+   [
+    "telepathic-bond"
+   ],
+   [
+    "probe-thoughts"
+   ],
+   [
+    "brain-spider"
+   ],
+   [
+    "mind-blank"
+   ],
+   [
+    "weird"
+   ]
+  ]
+ },
+ {
+  "name": "Moon",
+  "source": "Spell Compendium",
+  "page": 277,
+  "grantedPower": "Turn or destroy lycanthropes as a good cleric turns or destroys undead. You can use this ability a number of times per day equal to 3 + your Cha modifier.",
+  "spells": [
+   [
+    "faerie-fire"
+   ],
+   [
+    "moonbeam"
+   ],
+   [
+    "moon-blade"
+   ],
+   [
+    "fear"
+   ],
+   [
+    "moon-path"
+   ],
+   [
+    "permanent-image"
+   ],
+   [
+    "insanity"
+   ],
+   [
+    "animal-shapes"
+   ],
+   [
+    "moonfire"
+   ]
+  ]
+ },
+ {
+  "name": "Mysticism",
+  "source": "Spell Compendium",
+  "page": 277,
+  "grantedPower": "Once per day, you can use a free action to channel your deity’s power to grant yourself a luck bonus on your saving throws equal to your Charisma modifier (minimum +1). The effect lasts for 1 round per cleric level.",
+  "powerType": "Su",
+  "spells": [
+   [
+    "divine-favor"
+   ],
+   [
+    "spiritual-weapon"
+   ],
+   [
+    "visage-of-the-deity-lesser"
+   ],
+   [
+    "weapon-of-the-deity"
+   ],
+   [
+    "righteous-might"
+   ],
+   [
+    "visage-of-the-deity"
+   ],
+   [
+    "blasphemy",
+    "holy-word"
+   ],
+   [
+    "holy-aura",
+    "unholy-aura"
+   ],
+   [
+    "visage-of-the-deity-greater"
+   ]
+  ],
+  "notes": [
+   "* Choose good or evil version based on your alignment."
+  ]
+ },
+ {
+  "name": "Nobility",
+  "source": "Spell Compendium",
+  "page": 277,
+  "grantedPower": "Once per day as a standard action, you can inspire allies, giving them a +2 morale bonus on saving throws, attack rolls and damage rolls, ability checks, and skill checks. Allies must be able to hear you speak for 1 round. This effect lasts for a number of rounds equal to your Charisma bonus (minimum 1 round).",
+  "powerType": "Sp",
+  "spells": [
+   [
+    "divine-favor"
+   ],
+   [
+    "enthrall"
+   ],
+   [
+    "magic-vestment"
+   ],
+   [
+    "discern-lies"
+   ],
+   [
+    "command-greater"
+   ],
+   [
+    "geas-quest"
+   ],
+   [
+    "repulsion"
+   ],
+   [
+    "demand"
+   ],
+   [
+    "storm-of-vengeance"
+   ]
+  ]
+ },
+ {
+  "name": "Ocean",
+  "source": "Spell Compendium",
+  "page": 277,
+  "grantedPower": "You have the supernatural ability to breathe water as if under the effect of a water breathing spell, for up to 1 minute per level. This effect occurs automatically as soon as it applies, lasts until it runs out or is no longer needed, and can operate multiple times per day (up to the total daily time limit).",
+  "powerType": "Su",
+  "spells": [
+   [
+    "endure-elements"
+   ],
+   [
+    "sound-burst"
+   ],
+   [
+    "water-breathing"
+   ],
+   [
+    "freedom-of-movement"
+   ],
+   [
+    "wall-of-ice"
+   ],
+   [
+    "freezing-sphere"
+   ],
+   [
+    "waterspout"
+   ],
+   [
+    "maelstrom"
+   ],
+   [
+    "elemental-swarm"
+   ]
+  ],
+  "notes": [
+   "*Cast as a water spell only."
+  ]
+ },
+ {
+  "name": "Oracle",
+  "source": "Spell Compendium",
+  "page": 277,
+  "grantedPower": "You cast all divination spells at +2 caster level.",
+  "spells": [
+   [
+    "identify"
+   ],
+   [
+    "augury"
+   ],
+   [
+    "divination"
+   ],
+   [
+    "scrying"
+   ],
+   [
+    "commune"
+   ],
+   [
+    "legend-lore"
+   ],
+   [
+    "scrying-greater"
+   ],
+   [
+    "discern-location"
+   ],
+   [
+    "foresight"
+   ]
+  ]
+ },
+ {
+  "name": "Orc",
+  "source": "Spell Compendium",
+  "page": 278,
+  "grantedPower": "You gain the smite power, the ability to make a single melee attack with a bonus on the damage roll equal to your cleric level (if you hit). You must declare the smite before making the attack. It is usable once per day. If used against a dwarf or an elf, you get a +4 bonus on the smite attack roll.",
+  "powerType": "Su",
+  "spells": [
+   [
+    "cause-fear"
+   ],
+   [
+    "produce-flame"
+   ],
+   [
+    "prayer"
+   ],
+   [
+    "divine-power"
+   ],
+   [
+    "prying-eyes"
+   ],
+   [
+    "eyebite"
+   ],
+   [
+    "blasphemy"
+   ],
+   [
+    "cloak-of-chaos"
+   ],
+   [
+    "power-word-kill"
+   ]
+  ]
+ },
+ {
+  "name": "Pact",
+  "source": "Spell Compendium",
+  "page": 278,
+  "grantedPower": "Add Appraise, Intimidate, and Sense Motive to your list of cleric class skills.",
+  "spells": [
+   [
+    "command"
+   ],
+   [
+    "shield-other"
+   ],
+   [
+    "speak-with-dead"
+   ],
+   [
+    "divination"
+   ],
+   [
+    "stalwart-pact"
+   ],
+   [
+    "zealot-pact"
+   ],
+   [
+    "renewal-pact"
+   ],
+   [
+    "death-pact"
+   ],
+   [
+    "gate"
+   ]
+  ]
+ },
+ {
+  "name": "Pain",
+  "source": "Book of Vile Darkness",
+  "page": 81,
+  "grantedPower": "Character converts damage that he deals in one blow per day into healing for himself, up to 1 point of damage per level.",
+  "spells": [
+   [
+    "angry-ache"
+   ],
+   [
+    "sadism"
+   ],
+   [
+    "wrack"
+   ],
+   [
+    "liquid-pain"
+   ],
+   [
+    "thousand-needles"
+   ],
+   [
+    "pox"
+   ],
+   [
+    "wave-of-pain"
+   ],
+   [
+    "symbol-of-pain"
+   ],
+   [
+    "eternity-of-torture"
+   ]
+  ]
+ },
+ {
+  "name": "Pestilence",
+  "source": "Spell Compendium",
+  "page": 278,
+  "grantedPower": "You gain immunity to the effects of all diseases, though you can still carry infectious diseases.",
+  "spells": [
+   [
+    "doom"
+   ],
+   [
+    "summon-swarm"
+   ],
+   [
+    "contagion"
+   ],
+   [
+    "poison"
+   ],
+   [
+    "plague-of-rats"
+   ],
+   [
+    "curse-of-lycanthropy"
+   ],
+   [
+    "scourge"
+   ],
+   [
+    "horrid-wilting"
+   ],
+   [
+    "otyugh-swarm"
+   ]
+  ]
+ },
+ {
+  "name": "Planning",
+  "source": "Spell Compendium",
+  "page": 278,
+  "grantedPower": "You gain Extend Spell as a bonus feat.",
+  "spells": [
+   [
+    "deathwatch"
+   ],
+   [
+    "augury"
+   ],
+   [
+    "clairaudience-clairvoyance"
+   ],
+   [
+    "status"
+   ],
+   [
+    "detect-scrying"
+   ],
+   [
+    "heroes-feast"
+   ],
+   [
+    "scrying-greater"
+   ],
+   [
+    "discern-location"
+   ],
+   [
+    "time-stop"
+   ]
+  ]
+ },
+ {
+  "name": "Plant",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "Rebuke or command plant creatures as an evil cleric rebukes or commands undead. Use this ability a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability. Add Knowledge (nature) to your list of cleric class skills.",
+  "spells": [
+   [
+    "entangle"
+   ],
+   [
+    "barkskin"
+   ],
+   [
+    "plant-growth"
+   ],
+   [
+    "command-plants"
+   ],
+   [
+    "wall-of-thorns"
+   ],
+   [
+    "repel-wood"
+   ],
+   [
+    "animate-plants"
+   ],
+   [
+    "control-plants"
+   ],
+   [
+    "shambler"
+   ]
+  ]
+ },
+ {
+  "name": "Pleasure",
+  "source": "Book of Exalted Deeds",
+  "page": 87,
+  "grantedPower": "You are immune to any effect that damages or drains your Charisma.",
+  "spells": [
+   [
+    "remove-fear"
+   ],
+   [
+    "lastais-caress"
+   ],
+   [
+    "hearts-ease"
+   ],
+   [
+    "remove-fatigue"
+   ],
+   [
+    "eagles-splendor-mass"
+   ],
+   [
+    "celestial-blood"
+   ],
+   [
+    "empyreal-ecstasy"
+   ],
+   [
+    "spread-of-contentment"
+   ],
+   [
+    "sublime-revelry"
+   ]
+  ]
+ },
+ {
+  "name": "Portal",
+  "source": "Spell Compendium",
+  "page": 278,
+  "grantedPower": "You can detect an active or inactive portal as if it were a normal secret door (Search DC 20).",
+  "spells": [
+   [
+    "summon-monster-i"
+   ],
+   [
+    "analyze-portal"
+   ],
+   [
+    "dimensional-anchor"
+   ],
+   [
+    "dimension-door"
+   ],
+   [
+    "teleport"
+   ],
+   [
+    "banishment"
+   ],
+   [
+    "etherealness"
+   ],
+   [
+    "maze"
+   ],
+   [
+    "gate"
+   ]
+  ]
+ },
+ {
+  "name": "Pride",
+  "source": "Spell Compendium",
+  "page": 278,
+  "grantedPower": "Whenever you roll a 1 on a saving throw, you can immediately reroll the save. You must keep the result of the second roll, even if it is another 1.",
+  "spells": [
+   [
+    "hypnotism"
+   ],
+   [
+    "eagles-splendor"
+   ],
+   [
+    "heroism"
+   ],
+   [
+    "divine-power"
+   ],
+   [
+    "reduce-person-mass"
+   ],
+   [
+    "forbiddance"
+   ],
+   [
+    "heroism-greater"
+   ],
+   [
+    "spell-immunity-greater"
+   ],
+   [
+    "charm-monster-mass"
+   ]
+  ]
+ },
+ {
+  "name": "Protection",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "You can generate a protective ward as a supernatural ability. Grant someone you touch a resistance bonus equal to your cleric level on his or her next saving throw. Activating this power is a standard action. The protective ward is an abjuration effect with a duration of 1 hour that is usable once per day.",
+  "spells": [
+   [
+    "sanctuary"
+   ],
+   [
+    "shield-other"
+   ],
+   [
+    "protection-from-energy"
+   ],
+   [
+    "spell-immunity"
+   ],
+   [
+    "spell-resistance"
+   ],
+   [
+    "antimagic-field"
+   ],
+   [
+    "repulsion"
+   ],
+   [
+    "mind-blank"
+   ],
+   [
+    "prismatic-sphere"
+   ]
+  ]
+ },
+ {
+  "name": "Purification",
+  "source": "Spell Compendium",
+  "page": 279,
+  "grantedPower": "You cast all abjuration spells at +1 caster level.",
+  "spells": [
+   [
+    "nimbus-of-light"
+   ],
+   [
+    "deific-vengeance"
+   ],
+   [
+    "recitation"
+   ],
+   [
+    "castigate"
+   ],
+   [
+    "dance-of-the-unicorn"
+   ],
+   [
+    "fires-of-purity"
+   ],
+   [
+    "righteous-wrath-of-the-faithful"
+   ],
+   [
+    "sunburst"
+   ],
+   [
+    "visage-of-the-deity-greater"
+   ]
+  ]
+ },
+ {
+  "name": "Renewal",
+  "source": "Spell Compendium",
+  "page": 279,
+  "grantedPower": "If you fall below 0 hit points, you regain a number of hit points equal to 1d8 + your Charisma modifier. This ability functions once per day. If an attack brings you to –10 hit points or lower, you die before this power takes effect.",
+  "powerType": "Su",
+  "spells": [
+   [
+    "charm-person"
+   ],
+   [
+    "restoration-lesser"
+   ],
+   [
+    "remove-disease"
+   ],
+   [
+    "reincarnate"
+   ],
+   [
+    "atonement"
+   ],
+   [
+    "heroes-feast"
+   ],
+   [
+    "restoration-greater"
+   ],
+   [
+    "polymorph-any-object"
+   ],
+   [
+    "freedom"
+   ]
+  ]
+ },
+ {
+  "name": "Repose",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "The character may use a death touch once per day. The death touch is a spell-like ability that is a death effect. The character must succeed at a melee touch attack against a living creature (using the rules for touch spells). When the character touches, roll 1d6 per his or her cleric level. If the total at least equals the creature’s current hit points, it dies.",
+  "spells": [
+   [
+    "deathwatch"
+   ],
+   [
+    "gentle-repose"
+   ],
+   [
+    "speak-with-dead"
+   ],
+   [
+    "death-ward"
+   ],
+   [
+    "slay-living"
+   ],
+   [
+    "undeath-to-death"
+   ],
+   [
+    "destruction"
+   ],
+   [
+    "surelife"
+   ],
+   [
+    "wail-of-the-banshee"
+   ]
+  ]
+ },
+ {
+  "name": "Retribution",
+  "source": "Spell Compendium",
+  "page": 279,
+  "grantedPower": "Once per day, if you have been harmed by someone in combat, you can make a strike of vengeance with a melee or ranged weapon against that foe on your next action. If thie strike hits, you deal maximum damage.",
+  "powerType": "Su",
+  "spells": [
+   [
+    "shield-of-faith"
+   ],
+   [
+    "bears-endurance"
+   ],
+   [
+    "speak-with-dead"
+   ],
+   [
+    "fire-shield"
+   ],
+   [
+    "mark-of-justice"
+   ],
+   [
+    "banishment"
+   ],
+   [
+    "spell-turning"
+   ],
+   [
+    "discern-location"
+   ],
+   [
+    "storm-of-vengeance"
+   ]
+  ]
+ },
+ {
+  "name": "Rune",
+  "source": "Spell Compendium",
+  "page": 279,
+  "grantedPower": "You gain Scribe Scroll as a bonus feat.",
+  "spells": [
+   [
+    "erase"
+   ],
+   [
+    "secret-page"
+   ],
+   [
+    "glyph-of-warding"
+   ],
+   [
+    "explosive-runes"
+   ],
+   [
+    "planar-binding-lesser"
+   ],
+   [
+    "glyph-of-warding-greater"
+   ],
+   [
+    "instant-summons"
+   ],
+   [
+    "symbol-of-death"
+   ],
+   [
+    "teleportation-circle"
+   ]
+  ]
+ },
+ {
+  "name": "Scalykind",
+  "source": "Spell Compendium",
+  "page": 279,
+  "grantedPower": "Rebuke or command animals (reptilian creatures and snakes only) as an evil cleric rebukes or commands undead. You can use this ability a number of times per day equal to 3 + your Cha modifier.",
+  "spells": [
+   [
+    "magic-fang"
+   ],
+   [
+    "animal-trance"
+   ],
+   [
+    "magic-fang-greater"
+   ],
+   [
+    "poison"
+   ],
+   [
+    "animal-growth"
+   ],
+   [
+    "eyebite"
+   ],
+   [
+    "creeping-doom"
+   ],
+   [
+    "animal-shapes"
+   ],
+   [
+    "shapechange"
+   ]
+  ],
+  "notes": [
+   "*Affects only ophidian and reptilian creatures.",
+   "**Composed of tiny snakes."
+  ]
+ },
+ {
+  "name": "Sky",
+  "source": "Races of the Wild",
+  "page": 174,
+  "grantedPower": "Your fly speed (or glide speed) improves by 5 feet. Add Spot to your list of cleric class skills.",
+  "spells": [
+   [
+    "raptors-sight"
+   ],
+   [
+    "summon-dire-hawk"
+   ],
+   [
+    "enduring-flight"
+   ],
+   [
+    "aerial-alacrity"
+   ],
+   [
+    "control-winds"
+   ],
+   [
+    "wind-walk"
+   ],
+   [
+    "reverse-gravity"
+   ],
+   [
+    "mastery-of-the-sky"
+   ],
+   [
+    "summon-devoted-roc"
+   ]
+  ]
+ },
+ {
+  "name": "Slime",
+  "source": "Spell Compendium",
+  "page": 280,
+  "grantedPower": "Rebuke or command oozes as an evil cleric rebukes or commands undead. You can use this ability a number of times per day equal to 3 + your Cha modifier.",
+  "spells": [
+   [
+    "grease"
+   ],
+   [
+    "acid-arrow"
+   ],
+   [
+    "poison"
+   ],
+   [
+    "rusting-grasp"
+   ],
+   [
+    "black-tentacles"
+   ],
+   [
+    "transmute-rock-to-mud"
+   ],
+   [
+    "destruction"
+   ],
+   [
+    "power-word-blind"
+   ],
+   [
+    "implosion"
+   ]
+  ]
+ },
+ {
+  "name": "Sloth",
+  "source": "Spell Compendium",
+  "page": 280,
+  "grantedPower": "You are closest to your god while lazing and relaxing. You take no penalty to Armor Class against melee attacks while prone.",
+  "spells": [
+   [
+    "touch-of-fatigue"
+   ],
+   [
+    "unseen-servant"
+   ],
+   [
+    "deep-slumber"
+   ],
+   [
+    "slow"
+   ],
+   [
+    "symbol-of-sleep"
+   ],
+   [
+    "waves-of-fatigue"
+   ],
+   [
+    "shadow-walk"
+   ],
+   [
+    "waves-of-exhaustion"
+   ],
+   [
+    "astral-projection"
+   ]
+  ]
+ },
+ {
+  "name": "Spell",
+  "source": "Spell Compendium",
+  "page": 280,
+  "grantedPower": "You gain a +2 bonus on Concentration checks and Spellcraft checks.",
+  "spells": [
+   [
+    "mage-armor"
+   ],
+   [
+    "silence"
+   ],
+   [
+    "anyspell"
+   ],
+   [
+    "mnemonic-enhancer"
+   ],
+   [
+    "break-enchantment"
+   ],
+   [
+    "anyspell-greater"
+   ],
+   [
+    "limited-wish"
+   ],
+   [
+    "antimagic-field"
+   ],
+   [
+    "mages-disjunction"
+   ]
+  ]
+ },
+ {
+  "name": "Spider",
+  "source": "Spell Compendium",
+  "page": 280,
+  "grantedPower": "Rebuke or command spiders as an evil cleric rebukes or commands undead. You can use this ability a number of times per day equal to 3 + your Cha modifier.",
+  "spells": [
+   [
+    "spider-climb"
+   ],
+   [
+    "summon-swarm"
+   ],
+   [
+    "phantom-steed"
+   ],
+   [
+    "giant-vermin"
+   ],
+   [
+    "insect-plague"
+   ],
+   [],
+   [],
+   [
+    "creeping-doom"
+   ],
+   []
+  ],
+  "notes": [
+   "*Has a vermin shape."
+  ]
+ },
+ {
+  "name": "Storm",
+  "source": "Spell Compendium",
+  "page": 280,
+  "grantedPower": "You gain resistance to electricity 5.",
+  "spells": [
+   [
+    "entropic-shield"
+   ],
+   [
+    "gust-of-wind"
+   ],
+   [
+    "call-lightning"
+   ],
+   [
+    "sleet-storm"
+   ],
+   [
+    "ice-storm"
+   ],
+   [
+    "summon-monster-vi"
+   ],
+   [
+    "control-weather"
+   ],
+   [
+    "whirlwind"
+   ],
+   [
+    "storm-of-vengeance"
+   ]
+  ]
+ },
+ {
+  "name": "Strength",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "You can perform a feat of strength as a supernatural ability. You gain an enhancement bonus to Strength equal to your cleric level. Activating the power is a free action, the power lasts 1 round, and it is usable once per day.",
+  "spells": [
+   [
+    "enlarge-person"
+   ],
+   [
+    "bulls-strength"
+   ],
+   [
+    "magic-vestment"
+   ],
+   [
+    "spell-immunity"
+   ],
+   [
+    "righteous-might"
+   ],
+   [
+    "stoneskin"
+   ],
+   [
+    "grasping-hand"
+   ],
+   [
+    "clenched-fist"
+   ],
+   [
+    "crushing-hand"
+   ]
+  ]
+ },
+ {
+  "name": "Suffering",
+  "source": "Spell Compendium",
+  "page": 280,
+  "grantedPower": "You can use a pain touch once per day. Make a melee touch attack against a living creature, which bestows on that creature a –2 penalty to Strength and Dexterity for 1 minute on a successful attack. This ability does not affect creatures that have immunity to extra damage from critical hits.",
+  "powerType": "Sp",
+  "spells": [
+   [
+    "bane"
+   ],
+   [
+    "bears-endurance"
+   ],
+   [
+    "bestow-curse"
+   ],
+   [
+    "enervation"
+   ],
+   [
+    "feeblemind"
+   ],
+   [
+    "harm"
+   ],
+   [
+    "eyebite"
+   ],
+   [
+    "symbol-of-pain"
+   ],
+   [
+    "horrid-wilting"
+   ]
+  ]
+ },
+ {
+  "name": "Summoner",
+  "source": "Spell Compendium",
+  "page": 281,
+  "grantedPower": "You cast all conjuration (summoning) and conjuration (calling) spells at +2 caster level.",
+  "spells": [
+   [
+    "summon-monster-i"
+   ],
+   [
+    "summon-monster-ii"
+   ],
+   [
+    "summon-monster-iii"
+   ],
+   [
+    "planar-ally-lesser"
+   ],
+   [
+    "summon-monster-v"
+   ],
+   [
+    "planar-ally"
+   ],
+   [
+    "summon-monster-vii"
+   ],
+   [
+    "planar-ally-greater"
+   ],
+   [
+    "gate"
+   ]
+  ]
+ },
+ {
+  "name": "Sun",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "Once per day, you can perform a greater turning against undead in place of a regular turning. The greater turning is like a normal turning except that the undead creatures that would be turned are destroyed instead.",
+  "spells": [
+   [
+    "endure-elements"
+   ],
+   [
+    "heat-metal"
+   ],
+   [
+    "searing-light"
+   ],
+   [
+    "fire-shield"
+   ],
+   [
+    "flame-strike"
+   ],
+   [
+    "fire-seeds"
+   ],
+   [
+    "sunbeam"
+   ],
+   [
+    "sunburst"
+   ],
+   [
+    "prismatic-sphere"
+   ]
+  ]
+ },
+ {
+  "name": "Time",
+  "source": "Spell Compendium",
+  "page": 281,
+  "grantedPower": "You gain Improved Initiative as a bonus feat.",
+  "spells": [
+   [
+    "true-strike"
+   ],
+   [
+    "gentle-repose"
+   ],
+   [
+    "haste"
+   ],
+   [
+    "freedom-of-movement"
+   ],
+   [
+    "permanency"
+   ],
+   [
+    "contingency"
+   ],
+   [
+    "legend-lore"
+   ],
+   [
+    "foresight"
+   ],
+   [
+    "time-stop"
+   ]
+  ]
+ },
+ {
+  "name": "Trade",
+  "source": "Spell Compendium",
+  "page": 281,
+  "grantedPower": "Once per day as a free action, you can use detect thoughts, affecting one subject and lasting a number of minutes equal to your Charisma bonus (minimum 1 minute).",
+  "powerType": "Sp",
+  "spells": [
+   [
+    "message"
+   ],
+   [
+    "gembomb"
+   ],
+   [
+    "eagles-splendor"
+   ],
+   [
+    "sending"
+   ],
+   [
+    "fabricate"
+   ],
+   [
+    "true-seeing"
+   ],
+   [
+    "mages-magnificent-mansion"
+   ],
+   [
+    "mind-blank"
+   ],
+   [
+    "discern-location"
+   ]
+  ]
+ },
+ {
+  "name": "Travel",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "For a total time per day of 1 round per cleric level you possess, you can act normally regardless of magical effects that impede movement as if you were affected by the spell freedom of movement. This effect occurs automatically as soon as it applies, lasts until it runs out or is no longer needed, and can operate multiple times per day (up to the total daily limit of rounds). This granted power is a supernatural ability. Add Survival to your list of cleric class skills.",
+  "spells": [
+   [
+    "longstrider"
+   ],
+   [
+    "locate-object"
+   ],
+   [
+    "fly"
+   ],
+   [
+    "dimension-door"
+   ],
+   [
+    "teleport"
+   ],
+   [
+    "find-the-path"
+   ],
+   [
+    "teleport-greater"
+   ],
+   [
+    "phase-door"
+   ],
+   [
+    "astral-projection"
+   ]
+  ]
+ },
+ {
+  "name": "Trickery",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "Add Bluff, Disguise, and Hide to your list of cleric class skills.",
+  "spells": [
+   [
+    "disguise-self"
+   ],
+   [
+    "invisibility"
+   ],
+   [
+    "nondetection"
+   ],
+   [
+    "confusion"
+   ],
+   [
+    "false-vision"
+   ],
+   [
+    "mislead"
+   ],
+   [
+    "screen"
+   ],
+   [
+    "polymorph-any-object"
+   ],
+   [
+    "time-stop"
+   ]
+  ]
+ },
+ {
+  "name": "Tyranny",
+  "source": "Spell Compendium",
+  "page": 281,
+  "grantedPower": "Add +1 to the save DC of any enchantment (compulsion) spell you cast.",
+  "spells": [
+   [
+    "command"
+   ],
+   [
+    "enthrall"
+   ],
+   [
+    "discern-lies"
+   ],
+   [
+    "fear"
+   ],
+   [
+    "command-greater"
+   ],
+   [
+    "geas-quest"
+   ],
+   [
+    "grasping-hand"
+   ],
+   [
+    "charm-monster-mass"
+   ],
+   [
+    "dominate-monster"
+   ]
+  ]
+ },
+ {
+  "name": "Undeath",
+  "source": "Spell Compendium",
+  "page": 281,
+  "grantedPower": "You gain Extra Turning as a bonus feat.",
+  "spells": [
+   [
+    "detect-undead"
+   ],
+   [
+    "desecrate"
+   ],
+   [
+    "animate-dead"
+   ],
+   [
+    "death-ward"
+   ],
+   [
+    "circle-of-death"
+   ],
+   [
+    "create-undead"
+   ],
+   [
+    "control-undead"
+   ],
+   [
+    "create-greater-undead"
+   ],
+   [
+    "energy-drain"
+   ]
+  ]
+ },
+ {
+  "name": "War",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "Free Martial Weapon Proficiency with deity’s favored weapon (if necessary) and Weapon Focus with the deity’s favored weapon.",
+  "spells": [
+   [
+    "magic-weapon"
+   ],
+   [
+    "spiritual-weapon"
+   ],
+   [
+    "magic-vestment"
+   ],
+   [
+    "divine-power"
+   ],
+   [
+    "flame-strike"
+   ],
+   [
+    "blade-barrier"
+   ],
+   [
+    "power-word-blind"
+   ],
+   [
+    "power-word-stun"
+   ],
+   [
+    "power-word-kill"
+   ]
+  ]
+ },
+ {
+  "name": "Water",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "Turn or destroy fire creatures as a good cleric turns undead. Rebuke, command, or bolster water creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability.",
+  "spells": [
+   [
+    "obscuring-mist"
+   ],
+   [
+    "fog-cloud"
+   ],
+   [
+    "water-breathing"
+   ],
+   [
+    "control-water"
+   ],
+   [
+    "ice-storm"
+   ],
+   [
+    "cone-of-cold"
+   ],
+   [
+    "acid-fog"
+   ],
+   [
+    "horrid-wilting"
+   ],
+   [
+    "elemental-swarm"
+   ]
+  ],
+  "notes": [
+   "*Cast as a water spell only."
+  ]
+ },
+ {
+  "name": "Wealth",
+  "source": "Spell Compendium",
+  "page": 281,
+  "grantedPower": "Add Appraise to your list of cleric class skills. You gain Skill Focus (Appraise) as a bonus feat.",
+  "spells": [
+   [
+    "alarm"
+   ],
+   [
+    "obscure-object"
+   ],
+   [
+    "glyph-of-warding"
+   ],
+   [
+    "detect-scrying"
+   ],
+   [
+    "secret-chest"
+   ],
+   [
+    "forbiddance"
+   ],
+   [
+    "sequester"
+   ],
+   [
+    "discern-location"
+   ],
+   [
+    "antipathy"
+   ]
+  ]
+ },
+ {
+  "name": "Weather",
+  "source": "SRD",
+  "page": null,
+  "grantedPower": "Survival is a class skill.",
+  "spells": [
+   [
+    "obscuring-mist"
+   ],
+   [
+    "fog-cloud"
+   ],
+   [
+    "call-lightning"
+   ],
+   [
+    "sleet-storm"
+   ],
+   [
+    "ice-storm"
+   ],
+   [
+    "control-winds"
+   ],
+   [
+    "control-weather"
+   ],
+   [
+    "whirlwind"
+   ],
+   [
+    "storm-of-vengeance"
+   ]
+  ]
+ },
+ {
+  "name": "Windstorm",
+  "source": "Spell Compendium",
+  "page": 282,
+  "grantedPower": "Inclement weather has less of an effect on you. Rain and snow don’t penalize your Spot and Search checks. You can move through snow-covered and icy terrain at your normal movement. Wind effects, whether natural or magical, affect you as if you were one size category larger.",
+  "spells": [
+   [
+    "obscuring-mist"
+   ],
+   [
+    "binding-winds"
+   ],
+   [
+    "call-lightning"
+   ],
+   [
+    "ice-storm"
+   ],
+   [
+    "arc-of-lightning"
+   ],
+   [
+    "cloud-walkers"
+   ],
+   [
+    "control-weather"
+   ],
+   [
+    "whirlwind"
+   ],
+   [
+    "whirlwind-greater"
+   ]
+  ]
+ },
+ {
+  "name": "Winter",
+  "source": "Frostburn",
+  "page": 85,
+  "grantedPower": "During the winter season, you gain a +2 sacred bonus on all Wisdom-based skill checks.",
+  "spells": [
+   [
+    "snowsight"
+   ],
+   [
+    "snow-walk"
+   ],
+   [
+    "winters-embrace"
+   ],
+   [
+    "ice-storm"
+   ],
+   [
+    "blizzard"
+   ],
+   [
+    "death-hail"
+   ],
+   [
+    "control-weather"
+   ],
+   [
+    "summon-giants"
+   ],
+   [
+    "fimbulwinter"
+   ]
+  ],
+  "notes": [
+   "*New spell described in this chapter. NEW DRUID SPELLS 4TH-LEVEL DRUID SPELLS 1ST-LEVEL DRUID SPELLS Conjure Ice Beast I: Conjures ice creature to fight for you. Crunchy Snow: –20 penalty on Move Silently checks in area. Ease of Breath: +20 inherent bonus on Fortitude saves to resist altitude sickness. Ice Skate: While on ice, your speed increases by 60 feet. Ivory Flesh: Flesh turns white, granting +5 circumstance bonus on Hide checks in snow and ice. Snowdrift: Forms existing snow into another shape. Snowsight: Normal vision in winter weather conditions. 2ND-LEVEL DRUID SPELLS Blood Snow: Area of fallen snow drains 1d2 points of Con/round and causes nausea. Brumal Stiffening: Brittle weapon’s hardness reduced by 5. Conjure Ice Beast II: Conjures ice creature to fight for you. Conjure Ice Object: Conjures an object made of ice. Evergreen: Magical heat warms plant life, healing 1d8 damage +1/level (max. +10) and granting immunity to cold. Flash-Freeze: Earth, stone, and water become frozen. Frost Weapon: Weapon gains frost special ability, +1d6 cold damage. Numbing Sphere: Creates rolling ball of intense cold that deals 1d6 cold damage plus 1d4 Dex damage, lasts 1 round/level. Obscuring Snow: Obscures sight in a 30-ft. radius around the caster. Snow Walk: Increase your speed and walk effortlessly on top of snow without leaving tracks or scent."
+  ]
+ },
+ {
+  "name": "Wrath",
+  "source": "Spell Compendium",
+  "page": 282,
+  "grantedPower": "Once per day, you can subtract a number of points from your Wisdom score equal to or less than your cleric level. For every 2 points you subtract from your Wisdom score, add 1 point and add them to your Strength score. You suffer all the effects of reduced Wisdom, including access to spells and bonus spells, reduction of Will saves, and penalties on Wisdom-based skills. This trade between ability scores lasts for 1 round per cleric level and cannot be ended prematurely.",
+  "spells": [
+   [
+    "rhinos-rush"
+   ],
+   [
+    "bulls-strength"
+   ],
+   [
+    "rage"
+   ],
+   [
+    "shout"
+   ],
+   [
+    "righteous-might"
+   ],
+   [
+    "song-of-discord"
+   ],
+   [
+    "transformation"
+   ],
+   [
+    "shout-greater"
+   ],
+   [
+    "storm-of-vengeance"
+   ]
+  ]
+ }
+]

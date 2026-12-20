@@ -249,6 +249,7 @@ test('cleric: domains, prepare from the whole list, swap for a cure spell', asyn
   await expect(page.getByText('Intelligence when you started')).toHaveCount(0)
   await expect(page.getByRole('combobox', { name: /^Specialty/ })).toHaveCount(0)
   await page.getByRole('combobox', { name: /^First domain/ }).selectOption('Fire')
+  await expect(page.getByText(/Turn or destroy water creatures/)).toBeVisible() // granted power
   await page.getByRole('combobox', { name: /^Second domain/ }).selectOption('Sun')
   await page.getByRole('combobox', { name: /^Alignment/ }).selectOption('LG')
   await page.getByRole('button', { name: 'Create character' }).click()

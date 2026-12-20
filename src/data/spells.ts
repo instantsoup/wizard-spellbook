@@ -2,8 +2,9 @@
 // device (imported / custom). Later entries with the same id replace earlier ones.
 
 import { liveQuery } from 'dexie'
-import { useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { db } from './db'
+import { applyDomains, fetchDomains, type Domain } from './domains'
 import { byName, spellsForClass, validateSpellFile, type Spell, type SpellList, type SpellRecord } from './spell-schema'
 
 const base = () => `${import.meta.env.BASE_URL}data/spells/`
@@ -60,7 +61,12 @@ interface Snapshot {
  * (imported, custom) watched once; each class list is built once per change and shared by every
  * screen, so moving between screens doesn't re-merge, re-sort or re-index ~2,500 spells.
  */
-export function createSpellStore(fetcher: () => Promise<SpellRecord[]>, watchStored: (onChange: (s: SpellRecord[]) => void) => void) {
+export function createSpellStore(
+  fetcher: () => Promise<SpellRecord[]>,
+  watchStored: (onChange: (s: SpellRecord[]) => void) => void,
+  /** Applied to the merged records, device spells included (the domain lists). */
+  finish: (records: SpellRecord[]) => SpellRecord[] = (r) => r,
+) {
   let bundled: SpellRecord[] | undefined
   let stored: SpellRecord[] = []
   let snapshot: Snapshot = {}
@@ -74,7 +80,7 @@ export function createSpellStore(fetcher: () => Promise<SpellRecord[]>, watchSto
     views = new Map()
     for (const l of listeners) l()
   }
-  const remerge = () => bundled && publish({ records: mergeRecords([bundled, stored]) })
+  const remerge = () => bundled && publish({ records: finish(mergeRecords([bundled, stored])) })
   const load = () => {
     fetcher()
       .then((b) => {
@@ -126,12 +132,36 @@ function build(snap: Snapshot, cls: SpellList): SpellData {
   }
 }
 
-const store = createSpellStore(fetchBundledSpells, (onChange) => {
-  liveQuery(() => db.storedSpells.toArray()).subscribe({
-    next: (rows) => onChange(rows.map(({ origin: _o, ...s }) => s)),
-    error: (e) => console.warn('Could not read your imported spells:', e),
-  })
-})
+let domainsPromise: Promise<Domain[]> | undefined
+/** The cleric domain lists, fetched once. Without them the spells still load, with the domains their own records give. */
+const loadDomains = () => (domainsPromise ??= fetchDomains().catch((e: Error) => (console.warn(e.message), [] as Domain[])))
+let domains: Domain[] = []
+
+const store = createSpellStore(
+  // The domain lists arrive with the spell files, so every merge can apply them.
+  () => Promise.all([fetchBundledSpells(), loadDomains()]).then(([records, d]) => ((domains = d), records)),
+  (onChange) => {
+    liveQuery(() => db.storedSpells.toArray()).subscribe({
+      next: (rows) => onChange(rows.map(({ origin: _o, ...s }) => s)),
+      error: (e) => console.warn('Could not read your imported spells:', e),
+    })
+  },
+  // Imported full-text records replace bundled ones by id, so they get the domain lists too.
+  (records) => applyDomains(records, domains),
+)
+
+/** The cleric domains (granted powers and spell lists); empty until loaded. */
+export function useDomains(): Domain[] {
+  const [list, setList] = useState<Domain[]>([])
+  useEffect(() => {
+    let live = true
+    loadDomains().then((d) => live && setList(d))
+    return () => {
+      live = false
+    }
+  }, [])
+  return list
+}
 /** Spells on one class list (the wizard's Sor/Wiz list by default), or 'all'. */
 export function useSpells(cls: SpellList = 'Wiz'): SpellData {
   const snap = useSyncExternalStore(store.subscribe, store.getSnapshot)
