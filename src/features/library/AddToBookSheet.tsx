@@ -7,7 +7,7 @@ import type { CharacterRecord, KnownSpellRecord } from '../../data/db'
 import { useBooks } from '../../data/hooks'
 import { loadSelectedBook, pickBook } from '../../data/selectedBook'
 import type { Spell } from '../../data/spell-schema'
-import { bookCapacity, canLearn, freePickStatus, learnCost, scrollPrice, type AcquisitionMethod, type LearnRequest } from '../../rules'
+import { canLearn, freePickStatus, learnCost, scrollPrice, type AcquisitionMethod, type LearnRequest } from '../../rules'
 
 type Choice = 'free' | Extract<AcquisitionMethod, 'scroll' | 'other-book' | 'copy'>
 
@@ -52,15 +52,11 @@ export function AddToBookSheet({
   const [busy, setBusy] = useState(false)
   const [saveErrors, setSaveErrors] = useState<string[]>([])
 
-  const req: LearnRequest =
-    choice === 'free'
-      ? { method: freeLevel === 1 ? 'starting-free' : 'levelup-free', freePickLevel: freeLevel }
-      : { method: choice }
-  if (book) {
-    req.bookId = book.id
-    req.bookPages = bookCapacity(book)
+  const req: LearnRequest = {
+    ...(choice === 'free' ? { method: freeLevel === 1 ? 'starting-free' : 'levelup-free', freePickLevel: freeLevel } : { method: choice }),
+    book,
   }
-  const cost = learnCost(spell.level, req.method, { boccobs: book?.boccobs })
+  const cost = learnCost(spell.level, req.method, book)
   const scrollCost = Number(scrollGp)
   const scrollValid = scrollGp.trim() !== '' && Number.isFinite(scrollCost) && scrollCost >= 0
   const total = cost + (choice === 'scroll' && scrollValid ? scrollCost : 0)

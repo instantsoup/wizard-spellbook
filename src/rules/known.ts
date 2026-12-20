@@ -1,11 +1,12 @@
-// Spells known (Eidetic Spellcasting): starting spells, free level-up picks,
-// learned spells and what they cost.
+// Spells known: starting cantrips and spells, free level-up picks, and whether a spell can be
+// learned (written into a book). Pages and costs are in books.ts.
 
 import type { Spell } from '../data/spell-schema'
 import { alignmentBar, alignmentNotes } from './alignment'
+import { learnCost, pagesFor, pagesLeft, type Spellbook } from './books'
 import { casterLevel, castingScoreName, isProhibited, meetsCastingMinimum } from './character'
 import { maxSpellLevel, minIntForSpellLevel } from './tables'
-import { check, FREE_METHODS, type AcquisitionMethod, type KnownSpell, type RuleCheck, type Character } from './types'
+import { check, type AcquisitionMethod, type KnownSpell, type RuleCheck, type Character } from './types'
 
 /**
  * Free picks granted at each caster level: 3 + Int mod (at 1st) at level 1, then 2 per level.
@@ -49,40 +50,6 @@ export function freePickStatus(c: Character, known: KnownSpell[]): FreePickStatu
   })
 }
 
-/** 100 gp per spell level (cantrips count as 1st). */
-export const GP_PER_SPELL_LEVEL = 100
-
-/** Pages a spell takes in a spellbook: one per spell level, one for a cantrip (PH p. 179). */
-export const pagesFor = (spellLevel: number) => Math.max(1, spellLevel)
-
-/** Pages in a standard spellbook, and in a Boccob's blessed book (DMG). */
-export const BOOK_PAGES = 100
-export const BOCCOBS_PAGES = 1000
-
-/**
- * Gold cost to write a spell into a book. Free methods cost nothing; copying from your own
- * book costs half (PH p. 179); a Boccob's blessed book needs no costly inks (DMG).
- */
-export function learnCost(spellLevel: number, method: AcquisitionMethod, opts: { boccobs?: boolean } = {}): number {
-  if (FREE_METHODS.includes(method) || opts.boccobs) return 0
-  const full = GP_PER_SPELL_LEVEL * pagesFor(spellLevel)
-  return method === 'copy' ? full / 2 : full
-}
-
-/**
- * Market price of an arcane scroll of a spell, at the lowest caster level that can cast it
- * (DMG: 25 gp x spell level x caster level; a 0-level spell counts as 1/2).
- */
-export function scrollPrice(spellLevel: number): number {
-  if (spellLevel <= 0) return 12.5
-  return 25 * spellLevel * Math.max(1, spellLevel * 2 - 1)
-}
-
-/** Everything this book entry cost: scribing plus the scroll, if it came from one. */
-export function entryCost(k: KnownSpell): number {
-  return k.costGp + (k.scrollCostGp ?? 0)
-}
-
 /**
  * Cantrips a new wizard starts with: "all 0-level wizard spells" (PH p. 57) except prohibited
  * schools. That covers every book in the spell list, not only the Player's Handbook.
@@ -95,20 +62,11 @@ export interface LearnRequest {
   method: AcquisitionMethod
   /** Required for free picks: which caster level's pick this uses. */
   freePickLevel?: number
-  /** The spellbook to write it in. Entries without a book count as the starting book. */
-  bookId?: string
-  /** That book's pages (100, or 1000 for a Boccob's): the spell must fit in what's left. */
-  bookPages?: number
-}
-
-/** How many pages a spellbook holds: 100, or 1000 for a Boccob's blessed book. */
-export function bookCapacity(book: { boccobs?: boolean }): number {
-  return book.boccobs ? BOCCOBS_PAGES : BOOK_PAGES
-}
-
-/** Pages already used in a book by these entries. */
-export function pagesUsed(known: KnownSpell[], bookId: string): number {
-  return known.filter((k) => k.bookId === bookId).reduce((n, k) => n + pagesFor(k.spellLevel), 0)
+  /**
+   * The spellbook to write it in: the spell must fit in its pages, and a Boccob's costs
+   * nothing. Without one, entries count as one book (no page check).
+   */
+  book?: Spellbook
 }
 
 /** Can this spell be added to the book this way? */
@@ -116,16 +74,16 @@ export function canLearn(c: Character, spell: Spell, known: KnownSpell[], req: L
   const errors: string[] = []
   const warnings: string[] = []
 
-  const inThisBook = (k: KnownSpell) => req.bookId === undefined || k.bookId === undefined || k.bookId === req.bookId
+  const inThisBook = (k: KnownSpell) => req.book === undefined || k.bookId === undefined || k.bookId === req.book.id
   if (known.some((k) => k.spellId === spell.id && inThisBook(k))) errors.push(`${spell.name} is already in this book.`)
   if (isProhibited(c, spell.school)) errors.push(`${spell.school} is a prohibited school.`)
   const barred = alignmentBar(c, spell)
   if (barred) errors.push(barred)
   warnings.push(...alignmentNotes(c, spell))
-  if (req.bookId && req.bookPages !== undefined) {
-    const left = req.bookPages - pagesUsed(known, req.bookId)
+  if (req.book) {
+    const left = pagesLeft(req.book, known)
     const need = pagesFor(spell.level)
-    if (need > left) errors.push(`Not enough pages: ${spell.name} needs ${need}, and this book has ${Math.max(0, left)} left.`)
+    if (need > left) errors.push(`Not enough pages: ${spell.name} needs ${need}, and this book has ${left} left.`)
   }
 
   const castable = maxSpellLevel(casterLevel(c))
@@ -171,7 +129,7 @@ export function canLearn(c: Character, spell: Spell, known: KnownSpell[], req: L
 export function makeKnownSpell(
   spell: Spell,
   req: LearnRequest,
-  extra?: { note?: string; scrollCostGp?: number; boccobs?: boolean },
+  extra?: { note?: string; scrollCostGp?: number },
 ): KnownSpell {
   const freePickLevel = req.method === 'starting-free' ? 1 : req.method === 'levelup-free' ? req.freePickLevel : undefined
   return {
@@ -179,8 +137,8 @@ export function makeKnownSpell(
     spellLevel: spell.level,
     method: req.method,
     ...(freePickLevel ? { freePickLevel } : {}),
-    ...(req.bookId ? { bookId: req.bookId } : {}),
-    costGp: learnCost(spell.level, req.method, { boccobs: extra?.boccobs }),
+    ...(req.book ? { bookId: req.book.id } : {}),
+    costGp: learnCost(spell.level, req.method, req.book),
     ...(req.method === 'scroll' && extra?.scrollCostGp !== undefined ? { scrollCostGp: Math.max(0, extra.scrollCostGp) } : {}),
     ...(extra?.note ? { note: extra.note } : {}),
   }

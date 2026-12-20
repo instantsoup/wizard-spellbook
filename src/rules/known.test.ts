@@ -3,6 +3,7 @@ import { evoker5, generalist1, S } from './fixtures'
 import {
   bookCapacity,
   canLearn,
+  pagesLeft,
   freePicksGranted,
   freePickStatus,
   learnCost,
@@ -10,7 +11,7 @@ import {
   startingCantrips,
   scrollPrice,
   entryCost,
-} from './known'
+} from '.'
 import type { KnownSpell } from './types'
 
 const k = (spellId: string, spellLevel: number, extra: Partial<KnownSpell> = {}): KnownSpell => ({
@@ -47,6 +48,17 @@ describe('free picks', () => {
 })
 
 describe('canLearn', () => {
+  it('checks the named book: its own duplicates and the pages it has left', () => {
+    const start = { id: 'start' }
+    const full = { id: 'full' }
+    const known = [k('fireball', 3, { bookId: 'start' }), ...Array.from({ length: 33 }, (_, i) => k(`f${i}`, 3, { bookId: 'full' }))]
+    expect(pagesLeft(full, known)).toBe(1)
+    expect(pagesLeft({ id: 'full', boccobs: true }, known)).toBe(901)
+    expect(canLearn(evoker5, S.fireball, known, { method: 'scroll', book: start }).errors).toContain('Fireball is already in this book.')
+    expect(canLearn(evoker5, S.haste, known, { method: 'scroll', book: full }).errors).toContain('Not enough pages: Haste needs 3, and this book has 1 left.')
+    expect(canLearn(evoker5, S.haste, known, { method: 'scroll', book: { id: 'empty' } }).ok).toBe(true)
+    expect(makeKnownSpell(S.haste, { method: 'scroll', book: { id: 'b', boccobs: true } })).toMatchObject({ bookId: 'b', costGp: 0 })
+  })
   it('allows a paid spell from a scroll', () => {
     expect(canLearn(evoker5, S.fireball, [], { method: 'scroll' })).toMatchObject({ ok: true, warnings: [] })
   })

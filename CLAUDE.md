@@ -23,6 +23,8 @@ decisions that matter most.
 
 - `src/rules/`: the pure rules engine (slots, bonus spells, specialists, free picks, costs,
   pages, alignment, preparation, ledger). No React or storage. Well tested; keep it that way.
+- `src/rules/books.ts`: spellbook pages and capacity (Boccob's), and what writing a spell costs.
+  A learn request carries the book itself (`req.book`).
 - `src/rules/classes.ts`: what each class does differently (spell list, casting ability,
   spells-per-day table, spellbook, specialty, domains, cure/inflict swaps, alignment blocks).
   Everything else asks `classRules(c)`; never compare `casterClass` to a name (a test checks).
@@ -83,7 +85,8 @@ decisions that matter most.
 
 - Phone first: 44 px tap targets, no sideways scrolling, parchment and dark themes.
 - Plain, short UI text. Don't add settings for things the rules decide.
-- Database changes get a new Dexie version with an upgrade, and backup restore must repair
-  older backups the same way. Add tests for both.
+- Database changes: put the row change in `src/data/migrate.ts` (one migration per table) and
+  add a Dexie version whose upgrade runs it (`migrateTable` in `db.ts`). Backup restore runs the
+  same migrations, and a test checks an old phone and an old backup end up identical.
 - Don't reformat whole files (the project doesn't run Prettier).
 - Commit to `main` and push; the deploy workflow publishes the site.

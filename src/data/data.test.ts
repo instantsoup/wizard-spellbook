@@ -273,11 +273,11 @@ describe('spellbooks', () => {
     const boccob = (await addBook(c.id, "Boccob's", true, d)).book!
     const again = await learnSpells(c, [{ spell: S.fireball, req: { method: 'research' } }], d)
     expect(again.errors[0]).toMatch(/already in this book/)
-    const copy = await learnSpells(c, [{ spell: S.fireball, req: { method: 'copy', bookId: travel.id } }], d)
+    const copy = await learnSpells(c, [{ spell: S.fireball, req: { method: 'copy', book: travel } }], d)
     expect(copy.added[0]).toMatchObject({ method: 'copy', costGp: 150, bookId: travel.id })
-    const free = await learnSpells(c, [{ spell: S.fireball, req: { method: 'copy', bookId: boccob.id } }], d)
+    const free = await learnSpells(c, [{ spell: S.fireball, req: { method: 'copy', book: boccob } }], d)
     expect(free.added[0].costGp).toBe(0)
-    const scroll = await learnSpells(c, [{ spell: S.haste, req: { method: 'scroll', bookId: boccob.id }, scrollCostGp: 375 }], d)
+    const scroll = await learnSpells(c, [{ spell: S.haste, req: { method: 'scroll', book: boccob }, scrollCostGp: 375 }], d)
     expect(scroll.added[0]).toMatchObject({ costGp: 0, scrollCostGp: 375 })
   })
 
@@ -285,7 +285,7 @@ describe('spellbooks', () => {
     const { addBook } = await import('./characters')
     const c = await createCharacter({ ...evoker5, name: 'E' }, d)
     const b = (await addBook(c.id, 'Second', false, d)).book!
-    const r = await learnSpells(c, [{ spell: S.fireball, req: { method: 'copy', bookId: b.id } }], d)
+    const r = await learnSpells(c, [{ spell: S.fireball, req: { method: 'copy', book: b } }], d)
     expect(r.errors[0]).toMatch(/isn't in another of your books/)
   })
 
@@ -296,7 +296,7 @@ describe('spellbooks', () => {
     const [start] = await booksFor(c.id, d)
     expect((await deleteBook(start.id, d)).error).toMatch(/at least one/)
     const extra = (await addBook(c.id, 'Extra', false, d)).book!
-    await learnSpells(c, [{ spell: S.fireball, req: { method: 'research', bookId: extra.id } }], d)
+    await learnSpells(c, [{ spell: S.fireball, req: { method: 'research', book: extra } }], d)
     expect((await updateBook(extra.id, { name: 'Starting spellbook' }, d)).error).toMatch(/already have a book/)
     expect((await updateBook(extra.id, { name: 'Field book', boccobs: true }, d)).ok).toBe(true)
     await deleteBook(extra.id, d)
@@ -352,6 +352,6 @@ describe('spellbook pages', () => {
     const haste = await learnSpells(c, [{ spell: S.haste, req: { method: 'research' } }], d)
     expect(haste.errors[0]).toMatch(/Not enough pages: Haste needs 3, and this book has 0 left/)
     const big = (await addBook(c.id, 'Big', true, d)).book!
-    expect((await learnSpells(c, [{ spell: S.haste, req: { method: 'research', bookId: big.id } }], d)).ok).toBe(true)
+    expect((await learnSpells(c, [{ spell: S.haste, req: { method: 'research', book: big } }], d)).ok).toBe(true)
   })
 })

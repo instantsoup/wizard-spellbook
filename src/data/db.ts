@@ -1,8 +1,8 @@
 // On-device storage (IndexedDB via Dexie). Every schema change is a new version with an
 // upgrade; backup restore (backup.ts) must repair older backups the same way.
 
-import Dexie, { type EntityTable } from 'dexie'
-import { migrateCharacter } from './migrate'
+import Dexie, { type EntityTable, type Transaction } from 'dexie'
+import { MIGRATIONS } from './migrate'
 import type { KnownSpell, PreparedSlot, Character } from '../rules'
 import type { SpellRecord } from './spell-schema'
 
@@ -86,75 +86,71 @@ export class SpellbookDB extends Dexie {
       storedSpells: 'id, origin',
       settings: 'key',
     })
-    // v2: table-rule settings were removed; strip them from saved wizards.
-    this.version(2)
-      .stores({})
-      .upgrade((tx) =>
-      tx
-        .table('characters')
-        .toCollection()
-        .modify((c: Record<string, unknown>) => {
-          delete c.houseRules
-        }),
-    )
-    // v3: the app tracks only spellbook costs; drop extra costs and manual expenses.
-    this.version(3)
-      .stores({})
-      .upgrade(async (tx) => {
-        await tx.table('ledger').clear()
-        await tx
-          .table('knownSpells')
-          .toCollection()
-          .modify((k: Record<string, unknown>) => {
-            delete k.extraCostGp
-          })
-      })
+    // Each upgrade below runs the table's migration from migrate.ts (the same one backup
+    // restore uses), so old phones and old backups are repaired the same way.
+    // v2: table-rule settings were removed from saved wizards.
+    this.version(2).stores({}).upgrade((tx) => migrateTable(tx, 'characters'))
+    // v3: the app tracks only spellbook costs; drop extra costs (the ledger table goes in v6).
+    this.version(3).stores({}).upgrade((tx) => migrateTable(tx, 'knownSpells'))
     // v4: custom casting stores a score for spells per day instead of a modifier.
-    this.version(4)
-      .stores({})
-      .upgrade((tx) =>
-        tx
-          .table('characters')
-          .toCollection()
-          .modify((c: Record<string, unknown>, ref: { value: unknown }) => {
-            ref.value = migrateCharacter(c)
-          }),
-      )
+    this.version(4).stores({}).upgrade((tx) => migrateTable(tx, 'characters'))
     // v5: characters can have several spellbooks. Each gets a starting book holding the
     // spells it already knows.
     this.version(5)
       .stores({ books: 'id, characterId', knownSpells: 'id, characterId, spellId, bookId, [characterId+spellId]' })
       .upgrade(async (tx) => {
-        for (const c of await tx.table('characters').toArray()) {
-          const bookId = newId()
-          await tx.table('books').add({ id: bookId, characterId: c.id, name: STARTING_BOOK_NAME, createdAt: c.createdAt ?? Date.now() })
-          await tx
-            .table('knownSpells')
-            .where('characterId')
-            .equals(c.id)
-            .modify((k: Record<string, unknown>) => {
-              k.bookId = bookId
-            })
-        }
+        for (const c of await tx.table('characters').toArray()) await repairBooks(tx.table('books'), tx.table('knownSpells'), c.id, c.createdAt)
       })
     // v6: the ledger table (manual expenses, emptied in v3) is gone; the Ledger page is built
     // from the book entries.
     this.version(6).stores({ ledger: null })
     // v7: the class level is stored as classLevel (was wizardLevel).
-    this.version(7)
-      .stores({})
-      .upgrade((tx) =>
-        tx
-          .table('characters')
-          .toCollection()
-          .modify((c: Record<string, unknown>, ref: { value: unknown }) => {
-            ref.value = migrateCharacter(c)
-          }),
-      )
+    this.version(7).stores({}).upgrade((tx) => migrateTable(tx, 'characters'))
   }
 }
 
 export const newId = () => crypto.randomUUID()
+
+/** Runs a table's migration (migrate.ts) over every saved row. */
+function migrateTable(tx: Transaction, table: string) {
+  const migrate = MIGRATIONS[table]
+  if (!migrate) return
+  return tx
+    .table(table)
+    .toCollection()
+    .modify((row: Record<string, unknown>, ref: { value: unknown }) => {
+      ref.value = migrate(row)
+    })
+}
+
+/** A character's books, oldest (the starting book) first. */
+export const sortBooks = (books: BookRecord[]) => books.sort((a, b) => a.createdAt - b.createdAt || a.name.localeCompare(b.name))
+
+/**
+ * Makes sure a character has a book and every entry is in one of its books: adds a "Starting
+ * spellbook" if there is none, and moves entries without a (surviving) book into the first.
+ * Used by the v5 upgrade, by backup restore and before writing spells.
+ */
+export async function repairBooks(
+  books: EntityTable<BookRecord, 'id'>,
+  knownSpells: EntityTable<KnownSpellRecord, 'id'>,
+  characterId: string,
+  createdAt = Date.now(),
+): Promise<BookRecord[]> {
+  let list = sortBooks(await books.where('characterId').equals(characterId).toArray())
+  if (!list.length) {
+    const book: BookRecord = { id: newId(), characterId, name: STARTING_BOOK_NAME, createdAt }
+    await books.add(book)
+    list = [book]
+  }
+  const ids = new Set(list.map((b) => b.id))
+  await knownSpells
+    .where('characterId')
+    .equals(characterId)
+    .filter((k) => !k.bookId || !ids.has(k.bookId))
+    .modify({ bookId: list[0].id })
+  return list
+}
 
 export const db = new SpellbookDB()
 

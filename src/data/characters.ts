@@ -1,8 +1,8 @@
 // Character and spellbook actions. UI calls these; they call the rules engine.
 
 import type { Spell } from './spell-schema'
-import { bookCapacity, canLearn, makeKnownSpell, startingCantrips, type LearnRequest, type Character } from '../rules'
-import { db, newId, STARTING_BOOK_NAME, type BookRecord, type CharacterRecord, type KnownSpellRecord, type SpellbookDB } from './db'
+import { canLearn, makeKnownSpell, startingCantrips, type LearnRequest, type Character } from '../rules'
+import { db, newId, repairBooks, sortBooks, STARTING_BOOK_NAME, type BookRecord, type CharacterRecord, type KnownSpellRecord, type SpellbookDB } from './db'
 
 export const ACTIVE_CHARACTER_KEY = 'activeCharacterId'
 
@@ -30,7 +30,7 @@ export async function createCharacter(input: CharacterInput, d: SpellbookDB = db
 
 /** A character's books, oldest (the starting book) first. */
 export async function booksFor(characterId: string, d: SpellbookDB = db): Promise<BookRecord[]> {
-  return (await d.books.where('characterId').equals(characterId).toArray()).sort((a, b) => a.createdAt - b.createdAt || a.name.localeCompare(b.name))
+  return sortBooks(await d.books.where('characterId').equals(characterId).toArray())
 }
 
 /**
@@ -38,21 +38,7 @@ export async function booksFor(characterId: string, d: SpellbookDB = db): Promis
  * an older backup, made before characters had several books.
  */
 export async function ensureBooks(characterId: string, d: SpellbookDB = db): Promise<BookRecord[]> {
-  return d.transaction('rw', d.books, d.knownSpells, async () => {
-    let books = await booksFor(characterId, d)
-    if (!books.length) {
-      await d.books.add({ id: newId(), characterId, name: STARTING_BOOK_NAME, createdAt: Date.now() })
-      books = await booksFor(characterId, d)
-    }
-    const first = books[0].id
-    const ids = new Set(books.map((b) => b.id))
-    await d.knownSpells
-      .where('characterId')
-      .equals(characterId)
-      .filter((k) => !k.bookId || !ids.has(k.bookId))
-      .modify({ bookId: first })
-    return books
-  })
+  return d.transaction('rw', d.books, d.knownSpells, () => repairBooks(d.books, d.knownSpells, characterId))
 }
 
 /** Adds a spellbook. Names must differ so books can be told apart. */
@@ -134,15 +120,16 @@ export async function learnSpells(
     const errors: string[] = []
     const added: KnownSpellRecord[] = []
     for (const item of items) {
-      const book = books.find((b) => b.id === item.req.bookId) ?? books[0]
-      const req = { ...item.req, bookId: book.id, bookPages: bookCapacity(book) }
+      // The stored book, not the caller's copy: its pages and Boccob's flag are what count.
+      const book = books.find((b) => b.id === item.req.book?.id) ?? books[0]
+      const req = { ...item.req, book }
       const result = canLearn(character, item.spell, [...known, ...added], req)
       if (!result.ok) {
         errors.push(...result.errors.map((e) => `${item.spell.name}: ${e}`))
         continue
       }
       added.push({
-        ...makeKnownSpell(item.spell, req, { ...item, boccobs: book.boccobs }),
+        ...makeKnownSpell(item.spell, req, item),
         id: newId(),
         characterId: character.id,
         addedAt: Date.now(),

@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect } from 'react'
 import { ACTIVE_CHARACTER_KEY } from './characters'
 import { ensureCurrentDay } from './days'
-import { db, type BookRecord, type CharacterRecord, type KnownSpellRecord, type PreparedDayRecord } from './db'
+import { db, sortBooks, type BookRecord, type CharacterRecord, type KnownSpellRecord, type PreparedDayRecord } from './db'
 
 /** undefined while loading, null when there is no character yet. */
 export function useActiveCharacter(): CharacterRecord | null | undefined {
@@ -51,7 +51,7 @@ export function useBooks(characterId: string | undefined): BookRecord[] | undefi
   return useLiveQuery(
     async () =>
       characterId
-        ? (await db.books.where('characterId').equals(characterId).toArray()).sort((a, b) => a.createdAt - b.createdAt || a.name.localeCompare(b.name))
+        ? sortBooks(await db.books.where('characterId').equals(characterId).toArray())
         : [],
     [characterId],
   )

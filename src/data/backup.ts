@@ -2,7 +2,7 @@
 
 import { db, type SpellbookDB } from './db'
 import { ensureBooks } from './characters'
-import { migrateCharacter } from './migrate'
+import { migrateRows } from './migrate'
 
 export const BACKUP_APP = 'wizard-spellbook'
 export const BACKUP_VERSION = 1
@@ -50,10 +50,8 @@ export async function restoreBackup(backup: Backup, d: SpellbookDB = db) {
   await d.transaction('rw', TABLES.map((t) => d.table(t)), async () => {
     for (const t of TABLES) {
       await d.table(t).clear()
-      let rows = backup.data[t] ?? []
-      // Older backups may hold data the app no longer tracks.
-      if (t === 'knownSpells') rows = (rows as Record<string, unknown>[]).map(({ extraCostGp: _x, ...k }) => k)
-      if (t === 'characters') rows = (rows as Record<string, unknown>[]).map(migrateCharacter)
+      // Older backups are brought up to date the same way the database upgrades do.
+      const rows = migrateRows(t, (backup.data[t] ?? []) as Record<string, unknown>[])
       if (rows.length) await d.table(t).bulkAdd(rows)
     }
     // Backups made before several spellbooks: give every character its starting book.

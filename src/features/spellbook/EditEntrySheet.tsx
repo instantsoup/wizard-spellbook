@@ -5,7 +5,7 @@ import { Button, Field, inputClass, Messages } from '../../components/ui'
 import { forgetSpell, learnSpells, updateKnownSpell } from '../../data/characters'
 import type { BookRecord, CharacterRecord, KnownSpellRecord } from '../../data/db'
 import type { Spell } from '../../data/spell-schema'
-import { bookCapacity, canLearn, entryCost, FREE_METHODS, learnCost, scrollPrice } from '../../rules'
+import { canLearn, entryCost, FREE_METHODS, learnCost, scrollPrice } from '../../rules'
 
 /** Edit a spell already in the book (its note, and what the scroll cost), or remove it. */
 export function EditEntrySheet({
@@ -38,9 +38,9 @@ export function EditEntrySheet({
   const [target, setTarget] = useState(targets[0]?.id)
   const [copyErrors, setCopyErrors] = useState<string[]>([])
   const targetBook = targets.find((b) => b.id === target)
-  const copyCost = targetBook ? learnCost(entry.spellLevel, 'copy', { boccobs: targetBook.boccobs }) : 0
+  const copyCost = targetBook ? learnCost(entry.spellLevel, 'copy', targetBook) : 0
   const copyCheck =
-    spell && targetBook ? canLearn(character, spell, known, { method: 'copy', bookId: targetBook.id, bookPages: bookCapacity(targetBook) }) : undefined
+    spell && targetBook ? canLearn(character, spell, known, { method: 'copy', book: targetBook }) : undefined
 
   return (
     <Sheet title={name} onClose={onClose}>
@@ -104,7 +104,7 @@ export function EditEntrySheet({
             disabled={!copyCheck?.ok}
             className="mt-2 w-full"
             onClick={async () => {
-              const r = await learnSpells(character, [{ spell, req: { method: 'copy', bookId: target } }])
+              const r = await learnSpells(character, [{ spell, req: { method: 'copy', book: targetBook } }])
               if (!r.ok) return setCopyErrors(r.errors)
               onClose()
             }}

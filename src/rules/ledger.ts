@@ -1,7 +1,7 @@
 // Gold spent on the spellbook: what each learned spell cost to scribe (100 gp x spell
 // level), plus the price of any scroll it was copied from.
 
-import { entryCost } from './known'
+import { entryCost } from './books'
 import type { AcquisitionMethod, KnownSpell } from './types'
 
 export interface LedgerSummary {
