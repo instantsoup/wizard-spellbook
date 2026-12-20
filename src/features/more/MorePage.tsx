@@ -5,7 +5,7 @@ import { downloadBackup, parseBackup, restoreBackup } from '../../data/backup'
 import { deleteCharacter, setActiveCharacter } from '../../data/characters'
 import type { CharacterRecord } from '../../data/db'
 import { useCharacters, useSetting } from '../../data/hooks'
-import { CLASS_LABEL } from '../../rules'
+import { classRules } from '../../rules'
 import { getTheme, setTheme, type ThemeChoice } from '../../theme'
 import { FEEDBACK_KINDS, feedbackUrl, type FeedbackKind } from './feedback'
 
@@ -25,7 +25,7 @@ export function MorePage({ character }: { character?: CharacterRecord }) {
       Version: __BUILD_ID__,
       Page: location.hash || '#/',
       Character: character
-        ? `${CLASS_LABEL[character.casterClass ?? 'wizard']} ${character.wizardLevel}${character.specialty ? `, ${character.specialty}` : ''}${character.domains?.length ? `, ${character.domains.join('/')}` : ''}`
+        ? `${classRules(character).label} ${character.classLevel}${character.specialty ? `, ${character.specialty}` : ''}${character.domains?.length ? `, ${character.domains.join('/')}` : ''}`
         : 'none',
       Device: navigator.userAgent,
     })
@@ -54,7 +54,7 @@ export function MorePage({ character }: { character?: CharacterRecord }) {
             <button type="button" className="min-h-11 flex-1 text-left" onClick={() => setActiveCharacter(c.id)}>
               <span className={c.id === character?.id ? 'font-semibold text-rubric' : ''}>{c.name}</span>
               <span className="ml-2 text-sm text-ink/60">
-                {CLASS_LABEL[c.casterClass ?? 'wizard']} {c.wizardLevel}
+                {classRules(c).label} {c.classLevel}
                 {c.specialty ? ` · ${c.specialty}` : ''}
                 {c.domains?.length ? ` · ${c.domains.join(', ')}` : ''}
               </span>
@@ -107,7 +107,7 @@ export function MorePage({ character }: { character?: CharacterRecord }) {
         </Field>
       </Card>
 
-      {character && character.casterClass !== 'cleric' && (
+      {character && classRules(character).spellbook && (
         <>
           <SectionTitle>Gold</SectionTitle>
           <Card className="flex items-center justify-between gap-3">

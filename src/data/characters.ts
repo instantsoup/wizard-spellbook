@@ -1,7 +1,7 @@
 // Character and spellbook actions. UI calls these; they call the rules engine.
 
 import type { Spell } from './spell-schema'
-import { bookCapacity, canLearn, makeKnownSpell, startingCantrips, type LearnRequest, type WizardCharacter } from '../rules'
+import { bookCapacity, canLearn, makeKnownSpell, startingCantrips, type LearnRequest, type Character } from '../rules'
 import { db, newId, STARTING_BOOK_NAME, type BookRecord, type CharacterRecord, type KnownSpellRecord, type SpellbookDB } from './db'
 
 export const ACTIVE_CHARACTER_KEY = 'activeCharacterId'
@@ -15,7 +15,7 @@ export async function setActiveCharacter(id: string | undefined, d: SpellbookDB 
   else await d.settings.delete(ACTIVE_CHARACTER_KEY)
 }
 
-export type CharacterInput = WizardCharacter & { name: string }
+export type CharacterInput = Character & { name: string }
 
 export async function createCharacter(input: CharacterInput, d: SpellbookDB = db): Promise<CharacterRecord> {
   const now = Date.now()

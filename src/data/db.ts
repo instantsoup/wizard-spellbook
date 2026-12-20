@@ -3,10 +3,10 @@
 
 import Dexie, { type EntityTable } from 'dexie'
 import { migrateCharacter } from './migrate'
-import type { KnownSpell, PreparedSlot, WizardCharacter } from '../rules'
+import type { KnownSpell, PreparedSlot, Character } from '../rules'
 import type { SpellRecord } from './spell-schema'
 
-export interface CharacterRecord extends WizardCharacter {
+export interface CharacterRecord extends Character {
   id: string
   name: string
   createdAt: number
@@ -140,6 +140,17 @@ export class SpellbookDB extends Dexie {
     // v6: the ledger table (manual expenses, emptied in v3) is gone; the Ledger page is built
     // from the book entries.
     this.version(6).stores({ ledger: null })
+    // v7: the class level is stored as classLevel (was wizardLevel).
+    this.version(7)
+      .stores({})
+      .upgrade((tx) =>
+        tx
+          .table('characters')
+          .toCollection()
+          .modify((c: Record<string, unknown>, ref: { value: unknown }) => {
+            ref.value = migrateCharacter(c)
+          }),
+      )
   }
 }
 

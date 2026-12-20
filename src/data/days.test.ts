@@ -41,7 +41,7 @@ describe('days', () => {
   it('new day follows a level-up', async () => {
     const c = await createCharacter({ ...evoker5, name: 'E' }, d)
     await ensureCurrentDay(c, d)
-    const next = await startNewDay({ ...c, wizardLevel: 7 }, { keepSpells: true }, d)
+    const next = await startNewDay({ ...c, classLevel: 7 }, { keepSpells: true }, d)
     expect(next.slots.some((s) => s.slotLevel === 4)).toBe(true)
   })
 

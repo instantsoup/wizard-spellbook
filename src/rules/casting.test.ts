@@ -14,7 +14,7 @@ describe('casting modifier and caster level', () => {
 
   it('a custom score sets bonus spells and the casting minimum; the DC modifier is separate', () => {
     // Tainted Scholar: depravity 20 -> score 30 (+10); corruption 24 -> DC +12
-    const scholar = { ...generalist1, wizardLevel: 3, int: { base: 10, enhancement: 0, inherent: 0 }, customCasting: { score: 30, dc: 12 } }
+    const scholar = { ...generalist1, classLevel: 3, int: { base: 10, enhancement: 0, inherent: 0 }, customCasting: { score: 30, dc: 12 } }
     const slots = computeSlots(scholar)
     expect(bonusSpellModifier(scholar)).toBe(10)
     expect(slots.map((l) => l.bonus)).toEqual([0, 3, 3])
@@ -30,9 +30,9 @@ describe('casting modifier and caster level', () => {
     expect(casterLevel(c)).toBe(8)
     expect(computeSlots(c)).toHaveLength(5) // up to 4th level
     const picks = freePickStatus(c, [])
-    expect(picks.map((p) => p.wizardLevel)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
+    expect(picks.map((p) => p.grantedAt)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
     expect(picks.at(-1)?.maxSpellLevel).toBe(4)
-    expect(casterLevel({ ...evoker5, wizardLevel: 18, extraCasterLevels: 5 })).toBe(20)
+    expect(casterLevel({ ...evoker5, classLevel: 18, extraCasterLevels: 5 })).toBe(20)
     expect(validateCharacter({ ...evoker5, extraCasterLevels: -1 }).ok).toBe(false)
   })
 

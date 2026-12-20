@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { Spell } from '../data/spell-schema'
-import { alignmentBar, canFillSlot, computeSlots, domainLevel, listSlots, spellDc, spontaneousKind, spontaneousSpell, swapOne, swappableSlot, validateCharacter, type WizardCharacter } from '.'
+import { alignmentBar, canFillSlot, computeSlots, domainLevel, listSlots, spellDc, spontaneousKind, spontaneousSpell, swapOne, swappableSlot, validateCharacter, type Character } from '.'
 
-const cleric5: WizardCharacter = {
+const cleric5: Character = {
   casterClass: 'cleric',
-  wizardLevel: 5,
+  classLevel: 5,
   int: { base: 10, enhancement: 0, inherent: 0 },
   intModAtLevel1: 0,
   prohibited: [],

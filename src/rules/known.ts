@@ -5,14 +5,14 @@ import type { Spell } from '../data/spell-schema'
 import { alignmentBar, alignmentNotes } from './alignment'
 import { casterLevel, castingScoreName, isProhibited, meetsCastingMinimum } from './character'
 import { maxSpellLevel, minIntForSpellLevel } from './tables'
-import { check, FREE_METHODS, type AcquisitionMethod, type KnownSpell, type RuleCheck, type WizardCharacter } from './types'
+import { check, FREE_METHODS, type AcquisitionMethod, type KnownSpell, type RuleCheck, type Character } from './types'
 
 /**
  * Free picks granted at each caster level: 3 + Int mod (at 1st) at level 1, then 2 per level.
  * Prestige class levels that add wizard spellcasting count too (the "as if you had also gained a
  * level in an arcane spellcasting class" wording), so this runs to caster level, not wizard level.
  */
-export function freePicksGranted(c: WizardCharacter): Map<number, number> {
+export function freePicksGranted(c: Character): Map<number, number> {
   const granted = new Map<number, number>()
   granted.set(1, Math.max(0, 3 + c.intModAtLevel1))
   for (let lvl = 2; lvl <= casterLevel(c); lvl++) granted.set(lvl, 2)
@@ -20,7 +20,7 @@ export function freePicksGranted(c: WizardCharacter): Map<number, number> {
 }
 
 export interface FreePickStatus {
-  wizardLevel: number
+  grantedAt: number
   granted: number
   used: number
   remaining: number
@@ -29,22 +29,22 @@ export interface FreePickStatus {
 }
 
 /** Free picks per granting level, counting starting-free and levelup-free spells. */
-export function freePickStatus(c: WizardCharacter, known: KnownSpell[]): FreePickStatus[] {
+export function freePickStatus(c: Character, known: KnownSpell[]): FreePickStatus[] {
   const used = new Map<number, number>()
   for (const k of known) {
     if ((k.method === 'starting-free' || k.method === 'levelup-free') && k.freePickLevel) {
       used.set(k.freePickLevel, (used.get(k.freePickLevel) ?? 0) + 1)
     }
   }
-  return [...freePicksGranted(c)].map(([wizardLevel, granted]) => {
-    const u = used.get(wizardLevel) ?? 0
+  return [...freePicksGranted(c)].map(([grantedAt, granted]) => {
+    const u = used.get(grantedAt) ?? 0
     return {
-      wizardLevel,
+      grantedAt,
       granted,
       used: u,
       remaining: Math.max(0, granted - u),
       // Starting picks must be 1st level; level-up picks any level castable at that level.
-      maxSpellLevel: wizardLevel === 1 ? 1 : maxSpellLevel(wizardLevel),
+      maxSpellLevel: grantedAt === 1 ? 1 : maxSpellLevel(grantedAt),
     }
   })
 }
@@ -87,7 +87,7 @@ export function entryCost(k: KnownSpell): number {
  * Cantrips a new wizard starts with: "all 0-level wizard spells" (PH p. 57) except prohibited
  * schools. That covers every book in the spell list, not only the Player's Handbook.
  */
-export function startingCantrips(c: WizardCharacter, spells: Spell[]): Spell[] {
+export function startingCantrips(c: Character, spells: Spell[]): Spell[] {
   return spells.filter((s) => s.level === 0 && !isProhibited(c, s.school))
 }
 
@@ -112,7 +112,7 @@ export function pagesUsed(known: KnownSpell[], bookId: string): number {
 }
 
 /** Can this spell be added to the book this way? */
-export function canLearn(c: WizardCharacter, spell: Spell, known: KnownSpell[], req: LearnRequest): RuleCheck {
+export function canLearn(c: Character, spell: Spell, known: KnownSpell[], req: LearnRequest): RuleCheck {
   const errors: string[] = []
   const warnings: string[] = []
 
@@ -141,7 +141,7 @@ export function canLearn(c: WizardCharacter, spell: Spell, known: KnownSpell[], 
         break
       }
       if (req.method === 'levelup-free' && lvl < 2) errors.push('Level-up picks start at level 2.')
-      const status = freePickStatus(c, known).find((s) => s.wizardLevel === lvl)
+      const status = freePickStatus(c, known).find((s) => s.grantedAt === lvl)
       if (!status) {
         errors.push(`You haven't reached caster level ${lvl}.`)
         break

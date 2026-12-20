@@ -8,7 +8,7 @@ import { useBooks, useKnownSpells } from '../../data/hooks'
 import { readLocal, readLocalJson, writeLocal } from '../../data/local'
 import { CLASS_NAMES, SCHOOLS, type ClassCode, type School, type Spell, type SpellList } from '../../data/spell-schema'
 import { useSpells } from '../../data/spells'
-import { casterLevel, freePickStatus, isProhibited, maxSpellLevel } from '../../rules'
+import { casterLevel, classRules, freePickStatus, isProhibited, maxSpellLevel } from '../../rules'
 import { AddToBookSheet } from './AddToBookSheet'
 import {
   activeFilterCount,
@@ -42,9 +42,11 @@ export function LibraryPage({ character }: { character?: CharacterRecord }) {
   const known = useKnownSpells(character?.id)
   const books = useBooks(character?.id)
   const [browseList, setBrowseList] = useState<SpellList>(loadList)
-  const cleric = character?.casterClass === 'cleric'
-  // A character browses its own class list; clerics know all of theirs, so nothing to add.
-  const list: SpellList = character ? (cleric ? 'Clr' : 'Wiz') : browseList
+  const rules = character && classRules(character)
+  // A character browses its own class list. Only spellbook casters add spells; the others
+  // already know their whole list.
+  const learns = !!rules?.spellbook
+  const list: SpellList = rules ? rules.list : browseList
   const { spells, loading, error } = useSpells(list)
   const [f, setF] = useState<LibraryFilters>(loadFilters)
   const [showMore, setShowMore] = useState(false)
@@ -99,7 +101,7 @@ export function LibraryPage({ character }: { character?: CharacterRecord }) {
     setLimit(PAGE)
   }
   const castable = character ? maxSpellLevel(casterLevel(character)) : 9
-  const picks = character && !cleric ? freePickStatus(character, known).filter((s) => s.remaining > 0) : []
+  const picks = character && learns ? freePickStatus(character, known).filter((s) => s.remaining > 0) : []
   const freeLeft = picks.reduce((n, s) => n + s.remaining, 0)
   // Group picks by the highest spell level they can take.
   const byMax = [...picks.reduce((m, p) => m.set(p.maxSpellLevel, (m.get(p.maxSpellLevel) ?? 0) + p.remaining), new Map<number, number>())].sort(
@@ -111,7 +113,7 @@ export function LibraryPage({ character }: { character?: CharacterRecord }) {
     <Page
       title="Library"
       subtitle={
-        cleric ? `${available.length} spells on the cleric list` : character ? `${available.length} spells you can learn from` : `${available.length} spells`
+        !rules ? `${available.length} spells` : learns ? `${available.length} spells you can learn from` : `${available.length} spells on the ${rules.label.toLowerCase()} list`
       }
     >
       {!character && (
@@ -177,7 +179,7 @@ export function LibraryPage({ character }: { character?: CharacterRecord }) {
       <div className="mb-2 flex flex-wrap gap-1.5">
         {character && (
           <>
-            {!cleric && (
+            {learns && (
               <Chip selected={f.notInBook} onClick={() => set({ notInBook: !f.notInBook })}>
                 Not in book
               </Chip>
@@ -253,7 +255,7 @@ export function LibraryPage({ character }: { character?: CharacterRecord }) {
           const bookCount = known?.filter((k) => k.spellId === s.id).length ?? 0
           const inBook = knownIds.has(s.id) && bookCount >= Math.max(1, books?.length ?? 1)
           const tooHigh = s.level > castable
-          if (!character || cleric) {
+          if (!character || !learns) {
             return (
               <SpellRow
                 key={s.id}
@@ -261,7 +263,7 @@ export function LibraryPage({ character }: { character?: CharacterRecord }) {
                 open={openId === s.id}
                 onToggle={() => setOpenId(openId === s.id ? undefined : s.id)}
                 showLevel={list !== 'all'}
-                muted={cleric && tooHigh}
+                muted={!!character && tooHigh}
               />
             )
           }

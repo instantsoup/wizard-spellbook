@@ -4,6 +4,7 @@ import { BottomNav } from './components/BottomNav'
 import { Loading } from './components/ui'
 import type { CharacterRecord } from './data/db'
 import { useActiveCharacter } from './data/hooks'
+import { classRules } from './rules'
 import { EditCharacterPage, NewCharacterPage } from './features/characters/CharacterPages'
 import { StartingSpellsPage } from './features/characters/StartingSpellsPage'
 import { CustomSpellPage } from './features/library/CustomSpellPage'
@@ -17,13 +18,13 @@ import { BookPage } from './features/spellbook/BookPage'
 
 /**
  * Renders its child with the active character; without one, the Library is the place to go.
- * `wizardOnly` pages (the spellbook and its ledger) send clerics to Prepare.
+ * `needsSpellbook` pages (the spellbook and its ledger) send classes without one to Prepare.
  */
-function WithCharacter({ render, wizardOnly }: { render: (c: CharacterRecord) => ReactNode; wizardOnly?: boolean }) {
+function WithCharacter({ render, needsSpellbook }: { render: (c: CharacterRecord) => ReactNode; needsSpellbook?: boolean }) {
   const c = useActiveCharacter()
   if (c === undefined) return <Loading />
   if (c === null) return <Navigate to="/library" replace />
-  if (wizardOnly && c.casterClass === 'cleric') return <Navigate to="/prepare" replace />
+  if (needsSpellbook && !classRules(c).spellbook) return <Navigate to="/prepare" replace />
   return <>{render(c)}</>
 }
 
@@ -38,7 +39,7 @@ function MaybeCharacter({ render }: { render: (c: CharacterRecord | undefined) =
 function Home() {
   const c = useActiveCharacter()
   if (c === undefined) return <Loading />
-  return <Navigate to={!c ? '/library' : c.casterClass === 'cleric' ? '/prepare' : '/book'} replace />
+  return <Navigate to={!c ? '/library' : classRules(c).spellbook ? '/book' : '/prepare'} replace />
 }
 
 export default function App() {
@@ -49,14 +50,14 @@ export default function App() {
         <Route path="/setup" element={<NewCharacterPage />} />
         <Route path="/setup/spells" element={<StartingSpellsPage />} />
         <Route path="/character" element={<EditCharacterPage />} />
-        <Route path="/book" element={<WithCharacter wizardOnly render={(c) => <BookPage character={c} />} />} />
+        <Route path="/book" element={<WithCharacter needsSpellbook render={(c) => <BookPage character={c} />} />} />
         <Route path="/library" element={<MaybeCharacter render={(c) => <LibraryPage key={c?.id ?? 'browse'} character={c} />} />} />
         <Route path="/library/custom" element={<CustomSpellPage />} />
         <Route path="/library/custom/:id" element={<CustomSpellPage />} />
         <Route path="/spells" element={<MySpellsPage />} />
         <Route path="/prepare" element={<WithCharacter render={(c) => <PreparePage character={c} />} />} />
         <Route path="/today" element={<WithCharacter render={(c) => <TodayPage character={c} />} />} />
-        <Route path="/ledger" element={<WithCharacter wizardOnly render={(c) => <LedgerPage character={c} />} />} />
+        <Route path="/ledger" element={<WithCharacter needsSpellbook render={(c) => <LedgerPage character={c} />} />} />
         <Route path="/more" element={<MaybeCharacter render={(c) => <MorePage character={c} />} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

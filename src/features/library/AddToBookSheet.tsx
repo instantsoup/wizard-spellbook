@@ -34,7 +34,7 @@ export function AddToBookSheet({
   const freeOptions = useMemo(
     () =>
       freePickStatus(character, known).filter(
-        (s) => s.remaining > 0 && (s.wizardLevel === 1 ? spell.level === 1 : spell.level <= s.maxSpellLevel),
+        (s) => s.remaining > 0 && (s.grantedAt === 1 ? spell.level === 1 : spell.level <= s.maxSpellLevel),
       ),
     [character, known, spell.level],
   )
@@ -46,7 +46,7 @@ export function AddToBookSheet({
   const book = pickBook(freeBooks, bookId ?? loadSelectedBook(character.id))
   const inOtherBook = known.some((k) => k.spellId === spell.id)
   const [choice, setChoice] = useState<Choice>(canUseFree ? 'free' : 'scroll')
-  const [freeLevel, setFreeLevel] = useState(freeOptions[0]?.wizardLevel)
+  const [freeLevel, setFreeLevel] = useState(freeOptions[0]?.grantedAt)
   // What the scroll cost, as typed. Starts at the standard price; 0 for a scroll found as loot.
   const [scrollGp, setScrollGp] = useState(String(scrollPrice(spell.level)))
   const [busy, setBusy] = useState(false)
@@ -110,8 +110,8 @@ export function AddToBookSheet({
                 onChange={(e) => setFreeLevel(Number(e.target.value))}
               >
                 {freeOptions.map((s) => (
-                  <option key={s.wizardLevel} value={s.wizardLevel}>
-                    {s.wizardLevel === 1 ? 'Starting spell (1st level)' : `Level ${s.wizardLevel} pick`} · {s.remaining} left
+                  <option key={s.grantedAt} value={s.grantedAt}>
+                    {s.grantedAt === 1 ? 'Starting spell (1st level)' : `Level ${s.grantedAt} pick`} · {s.remaining} left
                   </option>
                 ))}
               </select>

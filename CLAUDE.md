@@ -23,6 +23,10 @@ decisions that matter most.
 
 - `src/rules/`: the pure rules engine (slots, bonus spells, specialists, free picks, costs,
   pages, alignment, preparation, ledger). No React or storage. Well tested; keep it that way.
+- `src/rules/classes.ts`: what each class does differently (spell list, casting ability,
+  spells-per-day table, spellbook, specialty, domains, cure/inflict swaps, alignment blocks).
+  Everything else asks `classRules(c)`; never compare `casterClass` to a name (a test checks).
+  A new class is a new entry there plus any rules new to it.
 - `src/data/`: Dexie (IndexedDB) storage, schema versions and upgrades in `db.ts`, character
   and spellbook actions in `characters.ts`, backup/restore, spell loading and the spell schema.
 - `src/features/<screen>/`: screens (library, spellbook, prepare, today, ledger, characters, more).
@@ -51,7 +55,7 @@ decisions that matter most.
 ## Rules decisions
 
 - Rules as written; no table-rule settings. Learning costs 100 gp × spell level (cantrips 100 gp).
-- Characters: wizard or cleric (`casterClass`; the class level is stored in `wizardLevel`);
+- Characters: wizard or cleric (`casterClass`, the `Character` type; the level is `classLevel`);
   custom casting score and DC modifier for classes like Tainted Scholar; prestige caster levels
   add to caster level (and, for wizards, free picks).
 - Clerics: cleric table, Wisdom (`wis`), two `domains` with one domain slot per level 1–9 (a

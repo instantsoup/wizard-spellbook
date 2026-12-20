@@ -211,7 +211,7 @@ describe('database upgrade', () => {
         version: 1,
         exportedAt: '2026-11-01T00:00:00Z',
         data: {
-          characters: [{ ...evoker5, id: 'c1', name: 'Old', houseRules: { gpPerSpellLevel: 50 } }],
+          characters: [{ ...evoker5, classLevel: undefined, wizardLevel: 5, id: 'c1', name: 'Old', houseRules: { gpPerSpellLevel: 50 } }],
           knownSpells: [{ id: 'k1', characterId: 'c1', spellId: 'haste', spellLevel: 3, method: 'scroll', costGp: 300, extraCostGp: 375, addedAt: 1 }],
           ledger: [{ id: 'l1', characterId: 'c1', label: 'Ink', amountGp: 15, at: 1 }],
         },
@@ -219,6 +219,7 @@ describe('database upgrade', () => {
     )
     await restoreBackup(backup, d)
     expect(await d.characters.get('c1')).not.toHaveProperty('houseRules')
+    expect(await d.characters.get('c1')).toMatchObject({ classLevel: 5 }) // was wizardLevel
     expect(await d.knownSpells.get('k1')).not.toHaveProperty('extraCostGp')
     expect(d.tables.map((t) => t.name)).not.toContain('ledger')
   })
@@ -340,7 +341,7 @@ describe('spellbooks', () => {
 describe('spellbook pages', () => {
   it('blocks a spell that would overfill the book; a Boccob\'s holds 1000 pages', async () => {
     const { addBook, booksFor } = await import('./characters')
-    const c = await createCharacter({ ...evoker5, wizardLevel: 20, name: 'E' }, d)
+    const c = await createCharacter({ ...evoker5, classLevel: 20, name: 'E' }, d)
     const [start] = await booksFor(c.id, d)
     // fill 97 of the starting book's 100 pages with existing entries
     await d.knownSpells.bulkAdd(

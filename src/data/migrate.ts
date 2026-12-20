@@ -2,9 +2,11 @@
  * Brings a saved character up to date. Used by the database upgrade and by backup restore.
  * - `houseRules` (table rules) were removed.
  * - Custom casting first stored a bonus-spell modifier; it now stores the score (10 + 2 x modifier).
+ * - The class level was stored as `wizardLevel` (from before clerics); it is now `classLevel`.
  */
 export function migrateCharacter(c: Record<string, unknown>): Record<string, unknown> {
-  const { houseRules: _h, ...out } = c
+  const { houseRules: _h, wizardLevel, ...out } = c
+  if (out.classLevel === undefined && wizardLevel !== undefined) out.classLevel = wizardLevel
   const cc = out.customCasting as { bonusSpells?: number; score?: number; dc: number } | undefined
   if (cc && cc.score === undefined && typeof cc.bonusSpells === 'number') {
     out.customCasting = { score: 10 + 2 * cc.bonusSpells, dc: cc.dc }

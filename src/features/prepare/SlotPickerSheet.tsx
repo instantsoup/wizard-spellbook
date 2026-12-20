@@ -4,7 +4,7 @@ import { Sheet } from '../../components/Sheet'
 import { SpellRow } from '../../components/SpellCard'
 import { Button, inputClass } from '../../components/ui'
 import type { Spell } from '../../data/spell-schema'
-import { candidatesForSlot, type PreparedSlot, type WizardCharacter } from '../../rules'
+import { candidatesForSlot, classRules, type PreparedSlot, type Character } from '../../rules'
 
 function slotTitle(slot: Pick<PreparedSlot, 'slotLevel' | 'kind'>, specialty?: string) {
   const lvl = slot.slotLevel === 0 ? '0-level' : `${ordinal(slot.slotLevel)}-level`
@@ -21,7 +21,7 @@ export function SlotPickerSheet({
   onPick,
   onClose,
 }: {
-  character: WizardCharacter
+  character: Character
   slot: PreparedSlot
   knownSpells: Spell[]
   onPick: (spellId: string | undefined) => void
@@ -46,7 +46,7 @@ export function SlotPickerSheet({
         <input
           className={`${inputClass} mb-2`}
           type="search"
-          placeholder={character.casterClass === 'cleric' ? 'Search spells' : 'Search your book'}
+          placeholder={classRules(character).spellbook ? 'Search your book' : 'Search spells'}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
@@ -81,7 +81,7 @@ export function SlotPickerSheet({
       ))}
       {candidates.length === 0 && (
         <p className="py-6 text-center text-ink/60">
-          {character.casterClass === 'cleric' ? 'No spells fit this slot.' : 'No spells in your book fit this slot.'}
+          {classRules(character).spellbook ? 'No spells in your book fit this slot.' : 'No spells fit this slot.'}
           {slot.kind === 'specialist' ? ` Add ${character.specialty} spells from the Library.` : ''}
         </p>
       )}

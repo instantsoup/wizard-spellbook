@@ -40,8 +40,8 @@ describe('free picks', () => {
       k('fireball', 3, { method: 'scroll' }), // paid, doesn't use a pick
     ]
     const status = freePickStatus(evoker5, known)
-    expect(status.find((s) => s.wizardLevel === 1)).toMatchObject({ used: 1, remaining: 6, maxSpellLevel: 1 })
-    expect(status.find((s) => s.wizardLevel === 3)).toMatchObject({ used: 1, remaining: 1, maxSpellLevel: 2 })
+    expect(status.find((s) => s.grantedAt === 1)).toMatchObject({ used: 1, remaining: 6, maxSpellLevel: 1 })
+    expect(status.find((s) => s.grantedAt === 3)).toMatchObject({ used: 1, remaining: 1, maxSpellLevel: 2 })
     expect(status.reduce((n, s) => n + s.remaining, 0)).toBe(15 - 2)
   })
 })

@@ -1,6 +1,6 @@
 // Prepared days and saved loadouts (templates).
 
-import { emptyDay, reconcileDay, type PreparedSlot, type WizardCharacter } from '../rules'
+import { emptyDay, reconcileDay, type PreparedSlot, type Character } from '../rules'
 import { db, newId, type CharacterRecord, type PreparedDayRecord, type PrepTemplateRecord, type SpellbookDB } from './db'
 
 /** How many past days to keep per character. */
@@ -27,7 +27,7 @@ export async function ensureCurrentDay(character: CharacterRecord, d: SpellbookD
  * otherwise every slot starts empty. Slots always match the character's current layout.
  */
 export async function startNewDay(
-  character: WizardCharacter & { id: string },
+  character: Character & { id: string },
   opts: { keepSpells: boolean; label?: string },
   d: SpellbookDB = db,
 ): Promise<PreparedDayRecord> {

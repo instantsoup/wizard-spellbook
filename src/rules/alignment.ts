@@ -5,8 +5,9 @@
 // (Clerics can't cast spells opposed to their own or their deity's alignment; that comes with
 // cleric mode.)
 
+import { classRules } from './classes'
 import type { Spell } from '../data/spell-schema'
-import type { WizardCharacter } from './types'
+import type { Character } from './types'
 
 export const ALIGNMENTS = ['LG', 'NG', 'CG', 'LN', 'N', 'CN', 'LE', 'NE', 'CE'] as const
 export type Alignment = (typeof ALIGNMENTS)[number]
@@ -35,16 +36,16 @@ function axes(a: Alignment): Axis[] {
   return out
 }
 
-export const isEvil = (c: Pick<WizardCharacter, 'alignment'>) => !!c.alignment && axes(c.alignment).includes('Evil')
+export const isEvil = (c: Pick<Character, 'alignment'>) => !!c.alignment && axes(c.alignment).includes('Evil')
 
 /** Why this character can't cast the spell at all, or undefined if it can. */
 export function alignmentBar(
-  c: Pick<WizardCharacter, 'alignment' | 'casterClass' | 'deityAlignment'>,
+  c: Pick<Character, 'alignment' | 'casterClass' | 'deityAlignment'>,
   spell: Pick<Spell, 'special'> & Partial<Pick<Spell, 'descriptors'>>,
 ): string | undefined {
   if (spell.special === 'Sanctified' && isEvil(c)) return "Evil characters can't cast sanctified spells."
   // PHB: a cleric can't cast spells of an alignment opposed to his own or his deity's.
-  if (c.casterClass === 'cleric') {
+  if (classRules(c).opposedAlignmentBlocks) {
     for (const [who, a] of [['your', c.alignment], ["your deity's", c.deityAlignment]] as const) {
       if (!a) continue
       const opposed = (spell.descriptors ?? []).find((d) => d in OPPOSITE && axes(a).includes(OPPOSITE[d as Axis]))
@@ -55,9 +56,9 @@ export function alignmentBar(
 }
 
 /** Notes for spells whose alignment the character is opposed to (casting one is an act of that alignment). */
-export function alignmentNotes(c: Pick<WizardCharacter, 'alignment' | 'casterClass'>, spell: Pick<Spell, 'descriptors' | 'special'>): string[] {
-  // Clerics are blocked from opposed spells outright (alignmentBar), so no notes.
-  if (!c.alignment || c.casterClass === 'cleric') return []
+export function alignmentNotes(c: Pick<Character, 'alignment' | 'casterClass'>, spell: Pick<Spell, 'descriptors' | 'special'>): string[] {
+  // Classes blocked from opposed spells outright (alignmentBar) get no notes.
+  if (!c.alignment || classRules(c).opposedAlignmentBlocks) return []
   const own = axes(c.alignment)
   const spellAxes = new Set<Axis>(spell.descriptors.filter((d): d is Axis => d in OPPOSITE))
   if (spell.special === 'Corrupt') spellAxes.add('Evil')

@@ -64,7 +64,7 @@ describe('a day of preparation', () => {
 
   it('warns when the slot layout no longer matches the character', () => {
     const day = emptyDay(evoker5)
-    const leveled = { ...evoker5, wizardLevel: 6 }
+    const leveled = { ...evoker5, classLevel: 6 }
     expect(validateDay(leveled, day, byId, knownIds).warnings).toHaveLength(1)
   })
 
@@ -94,7 +94,7 @@ describe('a day of preparation', () => {
     expect(next.filter((s) => s.spellId === 'magic-missile')).toHaveLength(5)
     expect(next.some((s) => s.expended)).toBe(false)
 
-    const leveled = reconcileDay({ ...evoker5, wizardLevel: 7 }, day)
+    const leveled = reconcileDay({ ...evoker5, classLevel: 7 }, day)
     expect(leveled.filter((s) => s.slotLevel === 4)).toHaveLength(3) // new 4th-level slots: base 1, bonus 1, specialist 1
     expect(leveled.filter((s) => s.spellId === 'magic-missile')).toHaveLength(5)
   })

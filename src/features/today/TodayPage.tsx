@@ -8,7 +8,7 @@ import { saveDaySlots } from '../../data/days'
 import type { CharacterRecord } from '../../data/db'
 import { useCastingSpells } from '../../data/castingSpells'
 import { useSpells } from '../../data/spells'
-import { castGroups, castOne, dayUsage, isCleric, restoreOne, spellDc, spontaneousKind, spontaneousSpell, swapOne, swappableSlot, type CastGroup } from '../../rules'
+import { castGroups, castOne, classRules, dayUsage, restoreOne, spellDc, spontaneousKind, spontaneousSpell, swapOne, swappableSlot, type CastGroup } from '../../rules'
 import { dayTitle } from '../../components/labels'
 import { RestSheet } from '../../components/RestSheet'
 import { useWakeLock } from '../../components/useWakeLock'
@@ -17,7 +17,7 @@ import { useDay } from '../../data/hooks'
 export function TodayPage({ character }: { character: CharacterRecord }) {
   const day = useDay(character)
   const { byId, loading } = useCastingSpells(character)
-  // cure/inflict spells for spontaneous casting (on the cleric list, so in the full list too)
+  // cure/inflict spells for spontaneous casting (looked up in the full list)
   const { byId: allById } = useSpells('all')
   const [details, setDetails] = useState<CastGroup>()
   const [resting, setResting] = useState(false)
@@ -45,7 +45,7 @@ export function TodayPage({ character }: { character: CharacterRecord }) {
     await saveDaySlots(day.id, r.slots)
     setUndo({ index: r.index, name: nameOf(g) })
   }
-  // The cure/inflict spell a group can be swapped for (clerics; not if only domain slots are left).
+  // The cure/inflict spell a group can be swapped for (not if only domain slots are left).
   const swapFor = (g: CastGroup) => {
     const free = swappableSlot(day.slots, g)
     if (free < 0) return undefined
@@ -71,7 +71,7 @@ export function TodayPage({ character }: { character: CharacterRecord }) {
       subtitle={`${dayTitle(day)} · ${remaining} of ${prepared} spells left`}
       actions={<Button onClick={() => setResting(true)}>Rest</Button>}
     >
-      {isCleric(character) && prepared > 0 && (
+      {classRules(character).spontaneousCure && prepared > 0 && (
         <p className="mb-3 text-sm text-ink/60">Tap ⓘ on a spell to swap it for a {spontaneousKind(character)} spell of its level.</p>
       )}
       {prepared === 0 ? (

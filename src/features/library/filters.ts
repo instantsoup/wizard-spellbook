@@ -1,6 +1,6 @@
 import MiniSearch from 'minisearch'
 import { allLevels, type School, type Spell } from '../../data/spell-schema'
-import { alignmentBar, casterLevel, isProhibited, maxSpellLevel, meetsCastingMinimum, type WizardCharacter } from '../../rules'
+import { alignmentBar, casterLevel, isProhibited, maxSpellLevel, meetsCastingMinimum, type Character } from '../../rules'
 
 export type ExcludableComponent = 'V' | 'S' | 'M' | 'F' | 'XP'
 
@@ -58,14 +58,14 @@ export function buildSearchIndex(spells: Spell[]) {
  * with `anyLevel` (every class list shown), a level filter matches a spell's level on any list.
  */
 /** A spell the character can never cast (prohibited school, or barred by alignment): the Library hides it. */
-export function neverCastable(character: WizardCharacter | undefined, s: Spell): boolean {
+export function neverCastable(character: Character | undefined, s: Spell): boolean {
   return !!character && (isProhibited(character, s.school) || !!alignmentBar(character, s))
 }
 
 export function filterSpells(
   spells: Spell[],
   f: LibraryFilters,
-  ctx: { character?: WizardCharacter; knownIds?: ReadonlySet<string>; index?: MiniSearch<Spell>; anyLevel?: boolean },
+  ctx: { character?: Character; knownIds?: ReadonlySet<string>; index?: MiniSearch<Spell>; anyLevel?: boolean },
 ): Spell[] {
   const { character, knownIds = new Set<string>() } = ctx
   const castable = character ? maxSpellLevel(casterLevel(character)) : 9

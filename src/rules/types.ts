@@ -1,5 +1,6 @@
 import type { School } from '../data/spell-schema'
 import type { Alignment } from './alignment'
+import type { CasterClass } from './classes'
 
 export type { School }
 
@@ -23,19 +24,14 @@ export interface IntScore {
   inherent: number
 }
 
-/** Spellcasting classes the app knows. */
-export type CasterClass = 'wizard' | 'cleric'
-export const CASTER_CLASSES: readonly CasterClass[] = ['wizard', 'cleric']
-export const CLASS_LABEL: Record<CasterClass, string> = { wizard: 'Wizard', cleric: 'Cleric' }
-
 /** The parts of a character the rules engine needs. */
-export interface WizardCharacter {
+export interface Character {
   /** Defaults to wizard when missing (characters made before classes existed). */
   casterClass?: CasterClass
   /** Unset = no alignment checks. */
   alignment?: Alignment
-  /** Class level (named for wizards, the first class; used for every class). */
-  wizardLevel: number
+  /** Level in the caster class. */
+  classLevel: number
   /** Levels in prestige classes that add +1 wizard spellcasting level (default 0). */
   extraCasterLevels?: number
   /**

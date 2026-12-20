@@ -46,7 +46,7 @@ export function StartingSpellsPage() {
   if (error) return <Page title="Starting spells"><Messages errors={[error]} /></Page>
   if (!character) return null
 
-  const status = freePickStatus(character, known).find((s) => s.wizardLevel === 1)!
+  const status = freePickStatus(character, known).find((s) => s.grantedAt === 1)!
   const remaining = status.remaining - selected.length
   const toggle = (id: string) =>
     setSelected((sel) => (sel.includes(id) ? sel.filter((x) => x !== id) : remaining > 0 ? [...sel, id] : sel))
@@ -68,7 +68,7 @@ export function StartingSpellsPage() {
         <p className="mt-2 text-sm">
           Choose <span className="font-semibold">{status.granted}</span> free 1st-level spells (3 + your 1st-level Int
           modifier).
-          {character.wizardLevel > 1 && ' Your level-up picks and any spells you paid for are added from the Library.'}
+          {character.classLevel > 1 && ' Your level-up picks and any spells you paid for are added from the Library.'}
         </p>
       </Card>
 

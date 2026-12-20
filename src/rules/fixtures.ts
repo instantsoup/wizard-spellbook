@@ -1,32 +1,32 @@
 // Sample characters and spells shared by the rules tests.
 import type { Spell } from '../data/spell-schema'
-import type { WizardCharacter } from './types'
+import type { Character } from './types'
 
-export const generalist1: WizardCharacter = {
-  wizardLevel: 1,
+export const generalist1: Character = {
+  classLevel: 1,
   int: { base: 16, enhancement: 0, inherent: 0 },
   intModAtLevel1: 3,
   prohibited: [],
 }
 
-export const evoker5: WizardCharacter = {
-  wizardLevel: 5,
+export const evoker5: Character = {
+  classLevel: 5,
   int: { base: 18, enhancement: 0, inherent: 0 },
   intModAtLevel1: 4,
   specialty: 'Evocation',
   prohibited: ['Enchantment', 'Illusion'],
 }
 
-export const diviner9: WizardCharacter = {
-  wizardLevel: 9,
+export const diviner9: Character = {
+  classLevel: 9,
   int: { base: 20, enhancement: 4, inherent: 0 },
   intModAtLevel1: 4,
   specialty: 'Divination',
   prohibited: ['Necromancy'],
 }
 
-export const generalist20: WizardCharacter = {
-  wizardLevel: 20,
+export const generalist20: Character = {
+  classLevel: 20,
   int: { base: 30, enhancement: 0, inherent: 4 },
   intModAtLevel1: 4,
   prohibited: [],

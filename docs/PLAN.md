@@ -251,7 +251,7 @@ never repeats a rule.
 interface Character {
   id: string;
   name: string;
-  wizardLevel: number;                 // 1–20
+  classLevel: number;                  // 1–20 (stored as wizardLevel before database v7)
   int: { base: number; enhancement: number; inherent: number };
   intModAtLevel1: number;              // locks starting free-spell count
   specialty?: School;                  // undefined = generalist

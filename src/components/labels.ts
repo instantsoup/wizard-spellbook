@@ -63,3 +63,6 @@ export function dayTitle(day: PreparedDayRecord) {
   const date = new Date(day.startedAt).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })
   return day.label ? `${day.label} · ${date}` : `Prepared ${date}`
 }
+
+/** A modifier with its sign: "+2", "-1". */
+export const signed = (n: number) => (n >= 0 ? `+${n}` : `${n}`)

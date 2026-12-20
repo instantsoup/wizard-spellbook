@@ -6,7 +6,7 @@ import { saveDaySlots } from '../../data/days'
 import type { CharacterRecord } from '../../data/db'
 import { useCastingSpells } from '../../data/castingSpells'
 import type { Spell } from '../../data/spell-schema'
-import { canFillSlot, castingScoreName, computeSlots, dayUsage, isCleric, minIntForSpellLevel, reconcileDay, validateDay, type PreparedSlot } from '../../rules'
+import { canFillSlot, castingScoreName, classRules, computeSlots, dayUsage, minIntForSpellLevel, reconcileDay, validateDay, type PreparedSlot } from '../../rules'
 import { dayTitle } from '../../components/labels'
 import { RestSheet } from '../../components/RestSheet'
 import { useDay } from '../../data/hooks'
@@ -18,7 +18,7 @@ export function PreparePage({ character }: { character: CharacterRecord }) {
   const { pool: knownSpells, byId, knownIds, loading } = useCastingSpells(character)
   const [picking, setPicking] = useState<number>()
   const [sheet, setSheet] = useState<'rest' | 'templates'>()
-  const cleric = isCleric(character)
+  const { spellbook } = classRules(character)
 
   if (!day || loading) return <Loading />
 
@@ -56,7 +56,7 @@ export function PreparePage({ character }: { character: CharacterRecord }) {
           </Button>
         </Card>
       )}
-      {!cleric && knownSpells.length === 0 && (
+      {spellbook && knownSpells.length === 0 && (
         <Card className="mb-4 text-center">
           <p className="mb-3">Your book is empty.</p>
           <Link to="/library">

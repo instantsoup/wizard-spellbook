@@ -80,7 +80,7 @@ export function BookPage({ character }: { character: CharacterRecord }) {
       title={character.name}
       subtitle={
         <>
-          Wizard {character.wizardLevel}
+          Wizard {character.classLevel}
           {character.specialty ? ` · ${character.specialty} specialist` : ''} · {uniqueSpells} spells ·{' '}
           <Link to="/ledger" className="underline decoration-ink/30 underline-offset-2">
             {gp(summary.total)} spent

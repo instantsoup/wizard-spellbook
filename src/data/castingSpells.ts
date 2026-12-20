@@ -1,33 +1,34 @@
-// The spells a character prepares from: a wizard's spellbooks, or a cleric's whole class list
-// plus the spells of its two domains.
+// The spells a character prepares from: a spellbook caster's books, or the whole class list
+// (plus, for clerics, the spells of their two domains).
 
 import { useMemo } from 'react'
-import { domainLevel, isCleric, type WizardCharacter } from '../rules'
+import { classRules, domainLevel, type Character } from '../rules'
 import type { CharacterRecord } from './db'
 import { useKnownSpells } from './hooks'
 import type { Spell } from './spell-schema'
 import { useSpells } from './spells'
 
-/** Cleric spells (level = cleric level) and domain spells (level = domain level). */
-export function clericPool(c: WizardCharacter, all: Spell[]): Spell[] {
+/** The class list (level = class level) plus domain spells (level = domain level). */
+export function classListPool(c: Character, all: Spell[]): Spell[] {
+  const r = classRules(c)
   return all.flatMap((s) => {
-    const level = s.levels.Clr ?? domainLevel(c, s)
+    const level = s.levels[r.list] ?? (r.domains ? domainLevel(c, s) : undefined)
     return level === undefined ? [] : [{ ...s, level }]
   })
 }
 
 export function useCastingSpells(character: CharacterRecord) {
-  const cleric = isCleric(character)
-  const { spells, byId: listById, loading } = useSpells(cleric ? 'all' : 'Wiz')
-  const known = useKnownSpells(cleric ? undefined : character.id)
+  const r = classRules(character)
+  const { spells, byId: listById, loading } = useSpells(r.spellbook ? r.list : 'all')
+  const known = useKnownSpells(r.spellbook ? character.id : undefined)
   return useMemo(() => {
-    if (cleric) {
-      const pool = clericPool(character, spells)
+    if (!r.spellbook) {
+      const pool = classListPool(character, spells)
       const byId = new Map(pool.map((s) => [s.id, s]))
       return { pool, byId, knownIds: new Set(byId.keys()) as ReadonlySet<string>, loading }
     }
     const knownIds: ReadonlySet<string> = new Set((known ?? []).map((k) => k.spellId))
     const pool = [...knownIds].map((id) => listById.get(id)).filter((s): s is Spell => !!s)
     return { pool, byId: listById, knownIds, loading: loading || !known }
-  }, [cleric, character, spells, listById, known, loading])
+  }, [r, character, spells, listById, known, loading])
 }

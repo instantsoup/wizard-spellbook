@@ -27,8 +27,8 @@ describe('validateCharacter', () => {
     expect(validateCharacter({ ...generalist1, prohibited: ['Illusion'] }).ok).toBe(false)
   })
   it('rejects levels outside 1–20', () => {
-    expect(validateCharacter({ ...generalist1, wizardLevel: 0 }).ok).toBe(false)
-    expect(validateCharacter({ ...generalist1, wizardLevel: 21 }).ok).toBe(false)
+    expect(validateCharacter({ ...generalist1, classLevel: 0 }).ok).toBe(false)
+    expect(validateCharacter({ ...generalist1, classLevel: 21 }).ok).toBe(false)
   })
   it('warns when Int is too low to cast 1st-level spells', () => {
     const r = validateCharacter({ ...generalist1, int: { base: 10, enhancement: 0, inherent: 0 }, intModAtLevel1: 0 })

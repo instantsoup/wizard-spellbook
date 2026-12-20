@@ -4,6 +4,7 @@ import { createCharacter, knownSpellsInSchools, updateCharacterAndBook } from '.
 import { requestPersistentStorage } from '../../data/db'
 import { useActiveCharacter, useCharacters } from '../../data/hooks'
 import { useSpells } from '../../data/spells'
+import { classRules } from '../../rules'
 import { CharacterForm } from './CharacterForm'
 
 export function NewCharacterPage() {
@@ -17,8 +18,8 @@ export function NewCharacterPage() {
         onSubmit={async (input) => {
           await createCharacter(input)
           void requestPersistentStorage()
-          // Wizards choose their starting spells; clerics already know their whole list.
-          navigate(input.casterClass === 'cleric' ? '/prepare' : '/setup/spells', { replace: true })
+          // Spellbook casters choose their starting spells; others already know their whole list.
+          navigate(classRules(input).spellbook ? '/setup/spells' : '/prepare', { replace: true })
         }}
       />
     </Page>
