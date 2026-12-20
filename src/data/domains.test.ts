@@ -59,13 +59,12 @@ describe('the bundled domains file', () => {
     expect(validateDomainFile(domains)).toEqual([])
     for (const d of domains) for (const id of d.spells.flat()) expect(ids.has(id), `${d.name}: ${id}`).toBe(true)
   })
-  it('has a spell at every level, except where the app lacks the spell', () => {
-    // Spells not in the app: mass sanctuary (SpC) and aspect of the deity (BoED).
+  it('has a spell at every level', () => {
     const gaps = domains.flatMap((d) => d.spells.flatMap((lv, i) => (lv.length ? [] : [`${d.name} ${i + 1}`])))
-    expect(gaps).toEqual(['Balance 5', 'Herald 7'])
+    expect(gaps).toEqual([])
   })
   it('leaves out the Forgotten Realms domains Spell Compendium reprints', () => {
-    expect(domains.filter((d) => ['Drow', 'Spider'].includes(d.name))).toEqual([])
+    expect(domains.filter((d) => ['Balance', 'Drow', 'Spider'].includes(d.name))).toEqual([])
   })
   it('includes the Player’s Handbook domains', () => {
     const names = new Set(domains.map((d) => d.name))

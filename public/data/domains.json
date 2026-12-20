@@ -258,39 +258,6 @@
   ]
  },
  {
-  "name": "Balance",
-  "source": "Spell Compendium",
-  "page": 271,
-  "grantedPower": "Once per day, as a free action, you can add your Wisdom modifier to your Armor Class. This bonus lasts for 1 round per cleric level.",
-  "spells": [
-   [
-    "make-whole"
-   ],
-   [
-    "calm-emotions"
-   ],
-   [
-    "clarity-of-mind"
-   ],
-   [
-    "dismissal"
-   ],
-   [],
-   [
-    "banishment"
-   ],
-   [
-    "word-of-balance"
-   ],
-   [
-    "protection-from-spells"
-   ],
-   [
-    "weighed-in-the-balance"
-   ]
-  ]
- },
- {
   "name": "Bestial",
   "source": "Book of Vile Darkness",
   "page": 80,
@@ -1954,7 +1921,9 @@
    [
     "dream"
    ],
-   [],
+   [
+    "aspect-of-the-deity"
+   ],
    [
     "crown-of-glory"
    ],

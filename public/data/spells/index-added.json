@@ -42,6 +42,31 @@
     "page": 96
   },
   {
+    "id": "aspect-of-the-deity",
+    "name": "Aspect of the Deity",
+    "school": "Transmutation",
+    "descriptors": [
+      "Good"
+    ],
+    "levels": {},
+    "domains": {
+      "Herald": 7
+    },
+    "components": [
+      "V",
+      "S",
+      "DF"
+    ],
+    "castingTime": "1 standard action",
+    "range": "Personal",
+    "target": "You",
+    "duration": "1 round/level",
+    "summary": "Take on a celestial's qualities: smite evil, darkvision, resistance 20, DR 10/magic, SR 25.",
+    "description": "Take on a celestial's qualities: smite evil, darkvision, resistance 20, DR 10/magic, SR 25.\n\nSummary only. Full text: Book of Exalted Deeds, p. 91.",
+    "source": "Book of Exalted Deeds",
+    "page": 91
+  },
+  {
     "id": "aura-of-glory",
     "name": "Aura of Glory",
     "school": "Transmutation",

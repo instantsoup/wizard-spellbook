@@ -20202,30 +20202,6 @@
   "page": 45
  },
  {
-  "id": "clarity-of-mind",
-  "name": "Clarity of Mind",
-  "school": "Abjuration",
-  "descriptors": [],
-  "levels": {},
-  "domains": {
-   "Balance": 3
-  },
-  "components": [
-   "V",
-   "S",
-   "DF"
-  ],
-  "castingTime": "1 standard action",
-  "range": "Touch",
-  "duration": "1 hour/level",
-  "savingThrow": "Will negates (harmless)",
-  "spellResistance": "Yes (harmless)",
-  "summary": "Grants +4 bonus on saves against charm, compulsion, and glamer spells; reduces glamer miss chance by 10%.",
-  "description": "Grants +4 bonus on saves against charm, compulsion, and glamer spells; reduces glamer miss chance by 10%.\n\nSummary only. Full text: Spell Compendium, p. 46.",
-  "source": "Spell Compendium",
-  "page": 46
- },
- {
   "id": "clutch-of-orcus",
   "name": "Clutch of Orcus",
   "school": "Necromancy",
@@ -26307,9 +26283,6 @@
   "levels": {
    "Drd": 7
   },
-  "domains": {
-   "Balance": 7
-  },
   "components": [
    "V"
   ],
@@ -27556,28 +27529,6 @@
   "description": "As visage of the deity, lesser , except that you become half-celestial or half-fiend.\n\nSummary only. Full text: Complete Divine, p. 187.",
   "source": "Complete Divine",
   "page": 187
- },
- {
-  "id": "weighed-in-the-balance",
-  "name": "Weighed in the Balance",
-  "school": "Necromancy",
-  "descriptors": [],
-  "levels": {},
-  "domains": {
-   "Balance": 9
-  },
-  "components": [
-   "V"
-  ],
-  "castingTime": "1 standard action",
-  "range": "30 ft.",
-  "duration": "Instantaneous",
-  "savingThrow": "Will negates",
-  "spellResistance": "Yes",
-  "summary": "Harms or heals creatures within 30 feet of you.",
-  "description": "Harms or heals creatures within 30 feet of you.\n\nSummary only. Full text: Spell Compendium, p. 238.",
-  "source": "Spell Compendium",
-  "page": 238
  },
  {
   "id": "were-doom",
