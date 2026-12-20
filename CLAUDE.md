@@ -57,6 +57,9 @@ decisions that matter most.
 - `domains.json` is the one exception, by the owner's decision: every domain's spell list and
   its granted power text (a few sentences each), from the SRD and the books. Spell text still
   never goes in it.
+- No Forgotten Realms: Spell Compendium reprints some domains and spells from Player's Guide to
+  Faerûn, which the group doesn't use. The Drow and Spider domains are left out
+  (`scripts/lib/classes.ts` and the dnd-data domain build), along with *cloak of dark power*.
 - When a spell exists in several printings, the later 3.5 one wins: Spell Compendium over the
   book it reprints, and anything 3.5 over Savage Species (3.0/3.25).
 - Spell ids are stable: books refer to spells by id.

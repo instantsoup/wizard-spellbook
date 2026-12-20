@@ -13171,9 +13171,6 @@
    "Sor": 7,
    "Wiz": 7
   },
-  "domains": {
-   "Drow": 6
-  },
   "components": [
    "V",
    "S",
@@ -16086,29 +16083,6 @@
   "description": "The subject gets a +10, +20@5th, or +30@9th enhancement bonus on Climb checks.\n\nSummary only. Full text: Spell Compendium, p. 47.",
   "source": "Spell Compendium",
   "page": 47
- },
- {
-  "id": "cloak-of-dark-power",
-  "name": "Cloak of Dark Power",
-  "school": "Abjuration",
-  "descriptors": [],
-  "levels": {},
-  "domains": {
-   "Drow": 1
-  },
-  "components": [
-   "V",
-   "S"
-  ],
-  "castingTime": "1 standard action",
-  "range": "Touch",
-  "duration": "1 min./level",
-  "savingThrow": "Will negates (harmless)",
-  "spellResistance": "Yes (harmless)",
-  "summary": "Protects subject from effects of sunlight, grants +4 resistance bonus on saves against light or darkness effects.",
-  "description": "Protects subject from effects of sunlight, grants +4 resistance bonus on saves against light or darkness effects.\n\nSummary only. Full text: Spell Compendium, p. 48.",
-  "source": "Spell Compendium",
-  "page": 48
  },
  {
   "id": "cloudburst",

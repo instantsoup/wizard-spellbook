@@ -1,18 +1,22 @@
 // Reading class and domain levels from spell sources.
 import type { ClassCode, ClassLevels } from '../../src/data/spell-schema.ts'
 
-/** Cleric domains from the SRD, Spell Compendium and other 3.5 books (anything else is ignored). */
+/**
+ * Cleric domains from the SRD, Spell Compendium and other 3.5 books (anything else is ignored).
+ * Not Drow or Spider: Spell Compendium reprints them from Player's Guide to Faerûn, which the
+ * app doesn't use (their spells aren't in the app).
+ */
 export const DOMAINS = new Set([
   'Abyss', 'Air', 'Animal', 'Arborea', 'Artifice', 'Baator', 'Balance', 'Bestial', 'Blackwater', 'Cavern', 'Celerity',
   'Celestia', 'Celestial', 'Chaos', 'Charm', 'Cold', 'Commerce', 'Community', 'Competition', 'Corruption', 'Courage',
   'Craft', 'Creation', 'Darkness', 'Death', 'Deathbound', 'Deathless', 'Decay', 'Demonic', 'Destiny', 'Destruction',
-  'Diabolic', 'Domination', 'Dragon', 'Dream', 'Drow', 'Dwarf', 'Earth', 'Elf', 'Elysium', 'Endurance', 'Envy', 'Evil',
+  'Diabolic', 'Domination', 'Dragon', 'Dream', 'Dwarf', 'Earth', 'Elf', 'Elysium', 'Endurance', 'Envy', 'Evil',
   'Exorcism', 'Family', 'Fate', 'Feast', 'Fey', 'Fire', 'Force', 'Glory', 'Gluttony', 'Gnome', 'Good', 'Greed', 'Hades',
   'Halfling', 'Hatred', 'Healing', 'Herald', 'Hunger', 'Illusion', 'Inquisition', 'Joy', 'Knowledge', 'Law', 'Liberation',
   'Life', 'Limbo', 'Luck', 'Lust', 'Madness', 'Magic', 'Mechanus', 'Meditation', 'Mentalism', 'Metal', 'Mind', 'Moon',
   'Mysticism', 'Nobility', 'Ocean', 'Oracle', 'Orc', 'Pact', 'Pain', 'Passion', 'Pestilence', 'Planning', 'Plant',
   'Pleasure', 'Portal', 'Pride', 'Protection', 'Purification', 'Renewal', 'Repose', 'Retribution', 'Rune', 'Scalykind',
-  'Seafolk', 'Shadow', 'Sky', 'Slime', 'Sloth', 'Spell', 'Spider', 'Storm', 'Strength', 'Suffering', 'Summer',
+  'Seafolk', 'Shadow', 'Sky', 'Slime', 'Sloth', 'Spell', 'Storm', 'Strength', 'Suffering', 'Summer',
   'Summoner', 'Sun', 'Thirst', 'Time', 'Trade', 'Transformation', 'Travel', 'Trickery', 'Truth', 'Tyranny', 'Undeath',
   'War', 'Water', 'Watery Death', 'Wealth', 'Weather', 'Windstorm', 'Winter', 'Wrath',
 ])

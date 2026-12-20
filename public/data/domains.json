@@ -1151,39 +1151,6 @@
   ]
  },
  {
-  "name": "Drow",
-  "source": "Spell Compendium",
-  "page": 273,
-  "grantedPower": "You gain Lightning Reflexes as a bonus feat.",
-  "spells": [
-   [
-    "cloak-of-dark-power"
-   ],
-   [
-    "clairaudience-clairvoyance"
-   ],
-   [
-    "suggestion"
-   ],
-   [
-    "discern-lies"
-   ],
-   [],
-   [
-    "dispelling-screen-greater"
-   ],
-   [
-    "word-of-chaos"
-   ],
-   [
-    "planar-ally-greater"
-   ],
-   [
-    "gate"
-   ]
-  ]
- },
- {
   "name": "Dwarf",
   "source": "Spell Compendium",
   "page": 273,
@@ -3475,38 +3442,6 @@
    [
     "mages-disjunction"
    ]
-  ]
- },
- {
-  "name": "Spider",
-  "source": "Spell Compendium",
-  "page": 280,
-  "grantedPower": "Rebuke or command spiders as an evil cleric rebukes or commands undead. You can use this ability a number of times per day equal to 3 + your Cha modifier.",
-  "spells": [
-   [
-    "spider-climb"
-   ],
-   [
-    "summon-swarm"
-   ],
-   [
-    "phantom-steed"
-   ],
-   [
-    "giant-vermin"
-   ],
-   [
-    "insect-plague"
-   ],
-   [],
-   [],
-   [
-    "creeping-doom"
-   ],
-   []
-  ],
-  "notes": [
-   "*Has a vermin shape."
   ]
  },
  {
