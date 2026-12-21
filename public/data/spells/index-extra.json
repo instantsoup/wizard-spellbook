@@ -195,9 +195,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "\"Cures\" 1 point of damage to a construct.",
-  "description": "\"Cures\" 1 point of damage to a construct.\n\nSummary only. Full text: Complete Arcane, p. 120.",
-  "source": "Complete Arcane",
-  "page": 120
+  "description": "\"Cures\" 1 point of damage to a construct.\n\nSummary only. Full text: Spell Compendium, p. 173.",
+  "source": "Spell Compendium",
+  "page": 173
  },
  {
   "id": "slash-tongue",
@@ -1205,9 +1205,9 @@
   "range": "Personal",
   "duration": "1 round",
   "summary": "Swift. You can sneak attack constructs for 1 round.",
-  "description": "Swift. You can sneak attack constructs for 1 round.\n\nSummary only. Full text: Complete Adventurer, p. 149.",
-  "source": "Complete Adventurer",
-  "page": 149,
+  "description": "Swift. You can sneak attack constructs for 1 round.\n\nSummary only. Full text: Spell Compendium, p. 106.",
+  "source": "Spell Compendium",
+  "page": 106,
   "target": "You"
  },
  {
@@ -1681,7 +1681,6 @@
   "descriptors": [],
   "levels": {
    "Brd": 1,
-   "Clr": 2,
    "Sor": 1,
    "Wiz": 1
   },
@@ -1771,9 +1770,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "Ranged touch, 1d8 or more acid damage.",
-  "description": "Ranged touch, 1d8 or more acid damage.\n\nSummary only. Full text: Complete Arcane, p. 115.",
-  "source": "Complete Arcane",
-  "page": 115,
+  "description": "Ranged touch, 1d8 or more acid damage.\n\nSummary only. Full text: Spell Compendium, p. 150.",
+  "source": "Spell Compendium",
+  "page": 150,
   "effect": "One orb of acid"
  },
  {
@@ -1798,9 +1797,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "Ranged touch, 1d8 or more cold damage.",
-  "description": "Ranged touch, 1d8 or more cold damage.\n\nSummary only. Full text: Complete Arcane, p. 116.",
-  "source": "Complete Arcane",
-  "page": 116,
+  "description": "Ranged touch, 1d8 or more cold damage.\n\nSummary only. Full text: Spell Compendium, p. 151.",
+  "source": "Spell Compendium",
+  "page": 151,
   "effect": "One orb of cold"
  },
  {
@@ -1825,9 +1824,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "Ranged touch, 1d8 or more electricity damage.",
-  "description": "Ranged touch, 1d8 or more electricity damage.\n\nSummary only. Full text: Complete Arcane, p. 116.",
-  "source": "Complete Arcane",
-  "page": 116,
+  "description": "Ranged touch, 1d8 or more electricity damage.\n\nSummary only. Full text: Spell Compendium, p. 151.",
+  "source": "Spell Compendium",
+  "page": 151,
   "effect": "One orb of electricity"
  },
  {
@@ -1852,9 +1851,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "Ranged touch, 1d8 or more fire damage.",
-  "description": "Ranged touch, 1d8 or more fire damage.\n\nSummary only. Full text: Complete Arcane, p. 116.",
-  "source": "Complete Arcane",
-  "page": 116,
+  "description": "Ranged touch, 1d8 or more fire damage.\n\nSummary only. Full text: Spell Compendium, p. 151.",
+  "source": "Spell Compendium",
+  "page": 151,
   "effect": "One orb of fire"
  },
  {
@@ -1879,9 +1878,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "Ranged touch, 1d6 or more sonic damage.",
-  "description": "Ranged touch, 1d6 or more sonic damage.\n\nSummary only. Full text: Complete Arcane, p. 116.",
-  "source": "Complete Arcane",
-  "page": 116,
+  "description": "Ranged touch, 1d6 or more sonic damage.\n\nSummary only. Full text: Spell Compendium, p. 151.",
+  "source": "Spell Compendium",
+  "page": 151,
   "effect": "One orb of sonic energy"
  },
  {
@@ -1956,9 +1955,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "\"Cures\" 1d8+1/level (max +5) points of damage to a construct.",
-  "description": "\"Cures\" 1d8+1/level (max +5) points of damage to a construct.\n\nSummary only. Full text: Complete Arcane, p. 120.",
-  "source": "Complete Arcane",
-  "page": 120,
+  "description": "\"Cures\" 1d8+1/level (max +5) points of damage to a construct.\n\nSummary only. Full text: Spell Compendium, p. 173.",
+  "source": "Spell Compendium",
+  "page": 173,
   "target": "Construct touched"
  },
  {
@@ -2056,9 +2055,9 @@
   "range": "Personal",
   "duration": "1 round",
   "summary": "Swift. No range limit on next ranged sneak attack.",
-  "description": "Swift. No range limit on next ranged sneak attack.\n\nSummary only. Full text: Complete Adventurer, p. 157.",
-  "source": "Complete Adventurer",
-  "page": 157,
+  "description": "Swift. No range limit on next ranged sneak attack.\n\nSummary only. Full text: Spell Compendium, p. 194.",
+  "source": "Spell Compendium",
+  "page": 194,
   "target": "You"
  },
  {
@@ -2664,9 +2663,7 @@
   "descriptors": [],
   "levels": {
    "Clr": 3,
-   "Drd": 3,
-   "Sor": 2,
-   "Wiz": 2
+   "Drd": 3
   },
   "components": [
    "V",
@@ -2679,9 +2676,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "Touched creature gains blindsight out to 30 feet.",
-  "description": "Touched creature gains blindsight out to 30 feet.\n\nSummary only. Full text: Savage Species, p. 63.",
-  "source": "Savage Species",
-  "page": 63
+  "description": "Touched creature gains blindsight out to 30 feet.\n\nSummary only. Full text: Spell Compendium, p. 32.",
+  "source": "Spell Compendium",
+  "page": 32
  },
  {
   "id": "body-of-the-sun",
@@ -2942,9 +2939,7 @@
   "school": "Transmutation",
   "descriptors": [],
   "levels": {
-   "Drd": 2,
-   "Sor": 2,
-   "Wiz": 2
+   "Drd": 2
   },
   "components": [
    "V",
@@ -2957,9 +2952,9 @@
   "savingThrow": "Fortitude negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "Subject's existing fly speed increases by 30 feet.",
-  "description": "Subject's existing fly speed increases by 30 feet.\n\nSummary only. Full text: Savage Species, p. 64.",
-  "source": "Savage Species",
-  "page": 64
+  "description": "Subject's existing fly speed increases by 30 feet.\n\nSummary only. Full text: Spell Compendium, p. 49.",
+  "source": "Spell Compendium",
+  "page": 49
  },
  {
   "id": "combust",
@@ -3997,9 +3992,9 @@
   "savingThrow": "Fortitude partial",
   "spellResistance": "Yes",
   "summary": "Glyph wards area, paralyzes victims.",
-  "description": "Glyph wards area, paralyzes victims.\n\nSummary only. Full text: Libris Mortis, p. 66.",
-  "source": "Libris Mortis",
-  "page": 66,
+  "description": "Glyph wards area, paralyzes victims.\n\nSummary only. Full text: Spell Compendium, p. 105.",
+  "source": "Spell Compendium",
+  "page": 105,
   "effect": "One ghoul glyph that must fit within a 1-ft. square"
  },
  {
@@ -4243,9 +4238,7 @@
   "descriptors": [],
   "levels": {
    "Drd": 3,
-   "Rgr": 2,
-   "Sor": 2,
-   "Wiz": 2
+   "Rgr": 2
   },
   "components": [
    "V",
@@ -4259,9 +4252,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "Subject can make a full attack at the end of a charge.",
-  "description": "Subject can make a full attack at the end of a charge.\n\nSummary only. Full text: Savage Species, p. 68.",
-  "source": "Savage Species",
-  "page": 68
+  "description": "Subject can make a full attack at the end of a charge.\n\nSummary only. Full text: Spell Compendium, p. 133.",
+  "source": "Spell Compendium",
+  "page": 133
  },
  {
   "id": "lively-step",
@@ -4551,9 +4544,9 @@
   "savingThrow": "Will disbelief (if interacted with), then Fortitude half; see text",
   "spellResistance": "Yes",
   "summary": "Phantasm deals 4 Wis damage and 4 Dex damage.",
-  "description": "Phantasm deals 4 Wis damage and 4 Dex damage.\n\nSummary only. Full text: Complete Arcane, p. 117.",
-  "source": "Complete Arcane",
-  "page": 117,
+  "description": "Phantasm deals 4 Wis damage and 4 Dex damage.\n\nSummary only. Full text: Spell Compendium, p. 154.",
+  "source": "Spell Compendium",
+  "page": 154,
   "target": "One living creature"
  },
  {
@@ -4563,9 +4556,7 @@
   "descriptors": [],
   "levels": {
    "Drd": 1,
-   "Rgr": 1,
-   "Sor": 2,
-   "Wiz": 2
+   "Rgr": 1
   },
   "components": [
    "V",
@@ -4579,9 +4570,9 @@
   "savingThrow": "Fortitude negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "Subject's existing burrow speed increases by 20 feet.",
-  "description": "Subject's existing burrow speed increases by 20 feet.\n\nSummary only. Full text: Savage Species, p. 69.",
-  "source": "Savage Species",
-  "page": 69
+  "description": "Subject's existing burrow speed increases by 20 feet.\n\nSummary only. Full text: Spell Compendium, p. 166.",
+  "source": "Spell Compendium",
+  "page": 166
  },
  {
   "id": "rebuke",
@@ -4631,9 +4622,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "\"Cures\" 2d8+1/level (max +10) points of damage to a construct.",
-  "description": "\"Cures\" 2d8+1/level (max +10) points of damage to a construct.\n\nSummary only. Full text: Complete Arcane, p. 120.",
-  "source": "Complete Arcane",
-  "page": 120
+  "description": "\"Cures\" 2d8+1/level (max +10) points of damage to a construct.\n\nSummary only. Full text: Spell Compendium, p. 173.",
+  "source": "Spell Compendium",
+  "page": 173
  },
  {
   "id": "returning-weapon",
@@ -4920,9 +4911,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "Weapon touched deals +1d6 sonic damage with each hit.",
-  "description": "Weapon touched deals +1d6 sonic damage with each hit.\n\nSummary only. Full text: Complete Adventurer, p. 157.",
-  "source": "Complete Adventurer",
-  "page": 157,
+  "description": "Weapon touched deals +1d6 sonic damage with each hit.\n\nSummary only. Full text: Spell Compendium, p. 195.",
+  "source": "Spell Compendium",
+  "page": 195,
   "target": "Weapon touched"
  },
  {
@@ -4946,9 +4937,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "You resist being transformed into an undead spawn if slain.",
-  "description": "You resist being transformed into an undead spawn if slain.\n\nSummary only. Full text: Libris Mortis, p. 71.",
-  "source": "Libris Mortis",
-  "page": 71,
+  "description": "You resist being transformed into an undead spawn if slain.\n\nSummary only. Full text: Spell Compendium, p. 197.",
+  "source": "Spell Compendium",
+  "page": 197,
   "target": "Living creature touched"
  },
  {
@@ -5130,9 +5121,9 @@
   "savingThrow": "None",
   "spellResistance": "Yes (harmless)",
   "summary": "Subject gains a swim speed equal to their land speed.",
-  "description": "Subject gains a swim speed equal to their land speed.\n\nSummary only. Full text: Complete Arcane, p. 125.",
-  "source": "Complete Arcane",
-  "page": 125,
+  "description": "Subject gains a swim speed equal to their land speed.\n\nSummary only. Full text: Spell Compendium, p. 217.",
+  "source": "Spell Compendium",
+  "page": 217,
   "target": "One creature"
  },
  {
@@ -5240,9 +5231,9 @@
   "savingThrow": "Will negates; see text",
   "spellResistance": "Yes",
   "summary": "A shadowy wall deters passage.",
-  "description": "A shadowy wall deters passage.\n\nSummary only. Full text: Complete Arcane, p. 129.",
-  "source": "Complete Arcane",
-  "page": 129,
+  "description": "A shadowy wall deters passage.\n\nSummary only. Full text: Spell Compendium, p. 233.",
+  "source": "Spell Compendium",
+  "page": 233,
   "effect": "Semiopaque sheet of darkness up to 40 ft. long, or a ring of darkness with a radius of up to 15 ft.; either form 20 ft. high"
  },
  {
@@ -5318,9 +5309,9 @@
   "savingThrow": "Fortitude half",
   "spellResistance": "Yes",
   "summary": "Deal 1d6 damage +1/level; you also deal sneak attack damage if you have any.",
-  "description": "Deal 1d6 damage +1/level; you also deal sneak attack damage if you have any.\n\nSummary only. Full text: Complete Adventurer, p. 158.",
-  "source": "Complete Adventurer",
-  "page": 158,
+  "description": "Deal 1d6 damage +1/level; you also deal sneak attack damage if you have any.\n\nSummary only. Full text: Spell Compendium, p. 243.",
+  "source": "Spell Compendium",
+  "page": 243,
   "target": "Creature touched"
  },
  {
@@ -5340,9 +5331,9 @@
   "range": "Personal",
   "duration": "1 round",
   "summary": "Swift. Your melee attacks strike as touch attacks for 1 round.",
-  "description": "Swift. Your melee attacks strike as touch attacks for 1 round.\n\nSummary only. Full text: Complete Adventurer, p. 158.",
-  "source": "Complete Adventurer",
-  "page": 158,
+  "description": "Swift. Your melee attacks strike as touch attacks for 1 round.\n\nSummary only. Full text: Spell Compendium, p. 243.",
+  "source": "Spell Compendium",
+  "page": 243,
   "target": "You"
  },
  {
@@ -7367,9 +7358,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "\"Cures\" 3d8+1/level (max +15) points of damage to a construct.",
-  "description": "\"Cures\" 3d8+1/level (max +15) points of damage to a construct.\n\nSummary only. Full text: Complete Arcane, p. 120.",
-  "source": "Complete Arcane",
-  "page": 120
+  "description": "\"Cures\" 3d8+1/level (max +15) points of damage to a construct.\n\nSummary only. Full text: Spell Compendium, p. 173.",
+  "source": "Spell Compendium",
+  "page": 173
  },
  {
   "id": "resonating-bolt",
@@ -7393,9 +7384,9 @@
   "savingThrow": "Reflex half",
   "spellResistance": "Yes",
   "summary": "60 ft. line deals 1d4/level (max 10d4) sonic damage.",
-  "description": "60 ft. line deals 1d4/level (max 10d4) sonic damage.\n\nSummary only. Full text: Complete Arcane, p. 121.",
-  "source": "Complete Arcane",
-  "page": 121,
+  "description": "60 ft. line deals 1d4/level (max 10d4) sonic damage.\n\nSummary only. Full text: Spell Compendium, p. 174.",
+  "source": "Spell Compendium",
+  "page": 174,
   "area": "60-ft. line"
  },
  {
@@ -7419,9 +7410,9 @@
   "savingThrow": "Will negates",
   "spellResistance": "Yes",
   "summary": "Entangle and daze creatures.",
-  "description": "Entangle and daze creatures.\n\nSummary only. Full text: Complete Arcane, p. 122.",
-  "source": "Complete Arcane",
-  "page": 122,
+  "description": "Entangle and daze creatures.\n\nSummary only. Full text: Spell Compendium, p. 182.",
+  "source": "Spell Compendium",
+  "page": 182,
   "area": "10-ft.-radius burst"
  },
  {
@@ -7444,9 +7435,9 @@
   "savingThrow": "Reflex half; see text",
   "spellResistance": "No",
   "summary": "As Arcane Lock, except when portal is breached it deals 1d4/level (max 10d4) damage.",
-  "description": "As Arcane Lock, except when portal is breached it deals 1d4/level (max 10d4) damage.\n\nSummary only. Full text: Complete Arcane, p. 122.",
-  "source": "Complete Arcane",
-  "page": 122,
+  "description": "As Arcane Lock, except when portal is breached it deals 1d4/level (max 10d4) damage.\n\nSummary only. Full text: Spell Compendium, p. 189.",
+  "source": "Spell Compendium",
+  "page": 189,
   "target": "One door, chest, or portal up to 30 sq. ft./level in size"
  },
  {
@@ -7547,9 +7538,9 @@
   "savingThrow": "Will partial; see text",
   "spellResistance": "Yes; see text",
   "summary": "Creates a quasi-real weapon.",
-  "description": "Creates a quasi-real weapon.\n\nSummary only. Full text: Complete Adventurer, p. 157.",
-  "source": "Complete Adventurer",
-  "page": 157,
+  "description": "Creates a quasi-real weapon.\n\nSummary only. Full text: Spell Compendium, p. 197.",
+  "source": "Spell Compendium",
+  "page": 197,
   "target": "You"
  },
  {
@@ -7604,9 +7595,9 @@
   "savingThrow": "None",
   "spellResistance": "Yes",
   "summary": "As earthen grasp, except the stony arm can appear from any natural surface, including unworked rock, earth, mud, grass, or sand.",
-  "description": "As earthen grasp, except the stony arm can appear from any natural surface, including unworked rock, earth, mud, grass, or sand.\n\nSummary only. Full text: Complete Arcane, p. 124.",
-  "source": "Complete Arcane",
-  "page": 124,
+  "description": "As earthen grasp, except the stony arm can appear from any natural surface, including unworked rock, earth, mud, grass, or sand.\n\nSummary only. Full text: Spell Compendium, p. 209.",
+  "source": "Spell Compendium",
+  "page": 209,
   "effect": "Animated stone arm"
  },
  {
@@ -8287,8 +8278,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "Create a lesser midnight construct.",
-  "description": "Create a lesser midnight construct.\n\nSummary only. Full text: Magic of Incarnum.",
+  "description": "Create a lesser midnight construct.\n\nSummary only. Full text: Magic of Incarnum, p. 100.",
   "source": "Magic of Incarnum",
+  "page": 100,
   "effect": "One conjured midnight construct"
  },
  {
@@ -9166,9 +9158,9 @@
   "savingThrow": "Fortitude partial",
   "spellResistance": "No",
   "summary": "Ranged touch, 1d6/level (max 15d6) points of acid damage.",
-  "description": "Ranged touch, 1d6/level (max 15d6) points of acid damage.\n\nSummary only. Full text: Complete Arcane, p. 115.",
-  "source": "Complete Arcane",
-  "page": 115,
+  "description": "Ranged touch, 1d6/level (max 15d6) points of acid damage.\n\nSummary only. Full text: Spell Compendium, p. 150.",
+  "source": "Spell Compendium",
+  "page": 150,
   "effect": "One orb of acid"
  },
  {
@@ -9193,9 +9185,9 @@
   "savingThrow": "Fortitude partial",
   "spellResistance": "No",
   "summary": "Ranged touch, 1d6/level (max 15d6) points of cold damage.",
-  "description": "Ranged touch, 1d6/level (max 15d6) points of cold damage.\n\nSummary only. Full text: Complete Arcane, p. 115.",
-  "source": "Complete Arcane",
-  "page": 115,
+  "description": "Ranged touch, 1d6/level (max 15d6) points of cold damage.\n\nSummary only. Full text: Spell Compendium, p. 151.",
+  "source": "Spell Compendium",
+  "page": 151,
   "effect": "One orb of cold"
  },
  {
@@ -9220,9 +9212,9 @@
   "savingThrow": "Fortitude partial",
   "spellResistance": "No",
   "summary": "Ranged touch, 1d6/level (max 15d6) points of electricity damage.",
-  "description": "Ranged touch, 1d6/level (max 15d6) points of electricity damage.\n\nSummary only. Full text: Complete Arcane, p. 116.",
-  "source": "Complete Arcane",
-  "page": 116,
+  "description": "Ranged touch, 1d6/level (max 15d6) points of electricity damage.\n\nSummary only. Full text: Spell Compendium, p. 151.",
+  "source": "Spell Compendium",
+  "page": 151,
   "effect": "One orb of electricity"
  },
  {
@@ -9247,9 +9239,9 @@
   "savingThrow": "Fortitude partial",
   "spellResistance": "No",
   "summary": "Ranged touch, 1d6/level (max 15d6) points of fire damage.",
-  "description": "Ranged touch, 1d6/level (max 15d6) points of fire damage.\n\nSummary only. Full text: Complete Arcane, p. 116.",
-  "source": "Complete Arcane",
-  "page": 116,
+  "description": "Ranged touch, 1d6/level (max 15d6) points of fire damage.\n\nSummary only. Full text: Spell Compendium, p. 151.",
+  "source": "Spell Compendium",
+  "page": 151,
   "effect": "One orb of fire"
  },
  {
@@ -9274,9 +9266,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "Globes of force deal 1d6/level (max 10d6) damage.",
-  "description": "Globes of force deal 1d6/level (max 10d6) damage.\n\nSummary only. Full text: Complete Arcane, p. 116.",
-  "source": "Complete Arcane",
-  "page": 116,
+  "description": "Globes of force deal 1d6/level (max 10d6) damage.\n\nSummary only. Full text: Spell Compendium, p. 151.",
+  "source": "Spell Compendium",
+  "page": 151,
   "effect": "One orb of force"
  },
  {
@@ -9301,9 +9293,9 @@
   "savingThrow": "Fortitude partial",
   "spellResistance": "No",
   "summary": "Ranged touch, 1d4/level (max 15d4) points of sonic damage.",
-  "description": "Ranged touch, 1d4/level (max 15d4) points of sonic damage.\n\nSummary only. Full text: Complete Arcane, p. 116.",
-  "source": "Complete Arcane",
-  "page": 116,
+  "description": "Ranged touch, 1d4/level (max 15d4) points of sonic damage.\n\nSummary only. Full text: Spell Compendium, p. 151.",
+  "source": "Spell Compendium",
+  "page": 151,
   "effect": "One orb of sonic energy"
  },
  {
@@ -9513,9 +9505,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "\"Cures\" 4d8 +1/level (max +20) points of damage to a construct.",
-  "description": "\"Cures\" 4d8 +1/level (max +20) points of damage to a construct.\n\nSummary only. Full text: Complete Arcane, p. 120.",
-  "source": "Complete Arcane",
-  "page": 120
+  "description": "\"Cures\" 4d8 +1/level (max +20) points of damage to a construct.\n\nSummary only. Full text: Spell Compendium, p. 173.",
+  "source": "Spell Compendium",
+  "page": 173
  },
  {
   "id": "resist-energy-mass",
@@ -9539,9 +9531,9 @@
   "savingThrow": "Fortitude negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "As resist energy, except that it affects multiple creatures.",
-  "description": "As resist energy, except that it affects multiple creatures.\n\nSummary only. Full text: Complete Arcane, p. 120.",
-  "source": "Complete Arcane",
-  "page": 120,
+  "description": "As resist energy, except that it affects multiple creatures.\n\nSummary only. Full text: Spell Compendium, p. 174.",
+  "source": "Spell Compendium",
+  "page": 174,
   "target": "One creature/level, no two of which can be more than 30 ft. apart"
  },
  {
@@ -9623,9 +9615,9 @@
   "school": "Divination",
   "descriptors": [],
   "levels": {
-   "Brd": 4,
-   "Sor": 4,
-   "Wiz": 4
+   "Brd": 3,
+   "Sor": 3,
+   "Wiz": 3
   },
   "components": [
    "V",
@@ -9638,9 +9630,9 @@
   "savingThrow": "Will negates",
   "spellResistance": "Yes",
   "summary": "All actions involving random elements are rolled twice and the worse roll is used.",
-  "description": "All actions involving random elements are rolled twice and the worse roll is used.\n\nSummary only. Full text: Complete Arcane, p. 128.",
-  "source": "Complete Arcane",
-  "page": 128,
+  "description": "All actions involving random elements are rolled twice and the worse roll is used.\n\nSummary only. Full text: Spell Compendium, p. 227.",
+  "source": "Spell Compendium",
+  "page": 227,
   "target": "One creature"
  },
  {
@@ -10958,9 +10950,9 @@
   "savingThrow": "Fortitude partial",
   "spellResistance": "Yes",
   "summary": "Touched foe take 1d8 points of damage per level plus 1d8+2 Con damage.",
-  "description": "Touched foe take 1d8 points of damage per level plus 1d8+2 Con damage.\n\nSummary only. Full text: Libris Mortis, p. 69.",
-  "source": "Libris Mortis",
-  "page": 69,
+  "description": "Touched foe take 1d8 points of damage per level plus 1d8+2 Con damage.\n\nSummary only. Full text: Spell Compendium, p. 147.",
+  "source": "Spell Compendium",
+  "page": 147,
   "target": "Creature touched"
  },
  {
@@ -10981,9 +10973,9 @@
   "range": "Personal",
   "duration": "1 round/level (D)",
   "summary": "Gain +4 Dex, +3 luck bonus to AC, +5 luck bonus on Ref saves, +3d6 sneak attack, and evasion.",
-  "description": "Gain +4 Dex, +3 luck bonus to AC, +5 luck bonus on Ref saves, +3d6 sneak attack, and evasion.\n\nSummary only. Full text: Complete Adventurer, p. 155.",
-  "source": "Complete Adventurer",
-  "page": 155,
+  "description": "Gain +4 Dex, +3 luck bonus to AC, +5 luck bonus on Ref saves, +3d6 sneak attack, and evasion.\n\nSummary only. Full text: Spell Compendium, p. 148.",
+  "source": "Spell Compendium",
+  "page": 148,
   "target": "You"
  },
  {
@@ -11079,9 +11071,9 @@
   "savingThrow": "Will half, then Fortitude negates; see text",
   "spellResistance": "No",
   "summary": "Deal 1d6 damage to target for each on-going spell on the target (max 25d6).",
-  "description": "Deal 1d6 damage to target for each on-going spell on the target (max 25d6).\n\nSummary only. Full text: Complete Arcane, p. 119.",
-  "source": "Complete Arcane",
-  "page": 119,
+  "description": "Deal 1d6 damage to target for each on-going spell on the target (max 25d6).\n\nSummary only. Full text: Spell Compendium, p. 170.",
+  "source": "Spell Compendium",
+  "page": 170,
   "target": "One creature or object"
  },
  {
@@ -11128,9 +11120,9 @@
   "savingThrow": "Will negates; see text",
   "spellResistance": "Yes",
   "summary": "Create a ward that blocks spell users from entering an area.",
-  "description": "Create a ward that blocks spell users from entering an area.\n\nSummary only. Full text: Complete Arcane, p. 120.",
-  "source": "Complete Arcane",
-  "page": 120,
+  "description": "Create a ward that blocks spell users from entering an area.\n\nSummary only. Full text: Spell Compendium, p. 171.",
+  "source": "Spell Compendium",
+  "page": 171,
   "effect": "Two 10-ft. squares/level (S)"
  },
  {
@@ -11162,8 +11154,8 @@
   "subschool": "Creation",
   "descriptors": [],
   "levels": {
-   "Sor": 5,
-   "Wiz": 5
+   "Sor": 3,
+   "Wiz": 3
   },
   "components": [
    "V",
@@ -11176,9 +11168,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "This spell creates a number of unseen servants, up to a maximum of 2d6 +1 servant per level (maximum +15).",
-  "description": "This spell creates a number of unseen servants, up to a maximum of 2d6 +1 servant per level (maximum +15).\n\nSummary only. Full text: Complete Arcane, p. 121.",
-  "source": "Complete Arcane",
-  "page": 121,
+  "description": "This spell creates a number of unseen servants, up to a maximum of 2d6 +1 servant per level (maximum +15).\n\nSummary only. Full text: Spell Compendium, p. 182.",
+  "source": "Spell Compendium",
+  "page": 182,
   "effect": "Invisible, mindless, shapeless servants"
  },
  {
@@ -11200,9 +11192,9 @@
   "range": "Personal",
   "duration": "1 min./level (D)",
   "summary": "Gain +4 on Hide, Move Silently, and Escape Artist checks, and concealment; you can move through obstacles if you have ranks in Escape Artist.",
-  "description": "Gain +4 on Hide, Move Silently, and Escape Artist checks, and concealment; you can move through obstacles if you have ranks in Escape Artist.\n\nSummary only. Full text: Complete Adventurer, p. 156.",
-  "source": "Complete Adventurer",
-  "page": 156,
+  "description": "Gain +4 on Hide, Move Silently, and Escape Artist checks, and concealment; you can move through obstacles if you have ranks in Escape Artist.\n\nSummary only. Full text: Spell Compendium, p. 183.",
+  "source": "Spell Compendium",
+  "page": 183,
   "target": "You"
  },
  {
@@ -11327,9 +11319,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "Creates a wall of wailing spirits that inspires fear; 1d10 points of damage and energy drain on contact.",
-  "description": "Creates a wall of wailing spirits that inspires fear; 1d10 points of damage and energy drain on contact.\n\nSummary only. Full text: Complete Arcane, p. 124.",
-  "source": "Complete Arcane",
-  "page": 124,
+  "description": "Creates a wall of wailing spirits that inspires fear; 1d10 points of damage and energy drain on contact.\n\nSummary only. Full text: Spell Compendium, p. 203.",
+  "source": "Spell Compendium",
+  "page": 203,
   "effect": "Swirling wall whose area is up to one 10-ft. square/level, or a sphere or hemisphere with a radius of up to 1 ft./level"
  },
  {
@@ -11364,8 +11356,8 @@
   "school": "Evocation",
   "descriptors": [],
   "levels": {
-   "Sor": 5,
-   "Wiz": 5
+   "Sor": 4,
+   "Wiz": 4
   },
   "components": [
    "V",
@@ -11378,9 +11370,9 @@
   "savingThrow": "None",
   "spellResistance": "Yes",
   "summary": "A blade of pale green force to appear and strikes the opponent you designate.",
-  "description": "A blade of pale green force to appear and strikes the opponent you designate.\n\nSummary only. Full text: Complete Arcane, p. 126.",
-  "source": "Complete Arcane",
-  "page": 126,
+  "description": "A blade of pale green force to appear and strikes the opponent you designate.\n\nSummary only. Full text: Spell Compendium, p. 217.",
+  "source": "Spell Compendium",
+  "page": 217,
   "effect": "Pale green blade of force"
  },
  {
@@ -11899,8 +11891,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "As conjure lesser midnight construct, except conjure a midnight construct instead with more essentia options.",
-  "description": "As conjure lesser midnight construct, except conjure a midnight construct instead with more essentia options.\n\nSummary only. Full text: Magic of Incarnum.",
-  "source": "Magic of Incarnum"
+  "description": "As conjure lesser midnight construct, except conjure a midnight construct instead with more essentia options.\n\nSummary only. Full text: Magic of Incarnum, p. 100.",
+  "source": "Magic of Incarnum",
+  "page": 100
  },
  {
   "id": "contagion-mass",
@@ -12248,9 +12241,9 @@
   "savingThrow": "Fortitude negates",
   "spellResistance": "Yes",
   "summary": "Convert victim to a ghoul under your control.",
-  "description": "Convert victim to a ghoul under your control.\n\nSummary only. Full text: Libris Mortis, p. 66.",
-  "source": "Libris Mortis",
-  "page": 66,
+  "description": "Convert victim to a ghoul under your control.\n\nSummary only. Full text: Spell Compendium, p. 104.",
+  "source": "Spell Compendium",
+  "page": 104,
   "target": "One living creature"
  },
  {
@@ -12553,9 +12546,9 @@
   "savingThrow": "Fortitude negates; see text",
   "spellResistance": "Yes",
   "summary": "Read subject's memories, one question/round.",
-  "description": "Read subject's memories, one question/round.\n\nSummary only. Full text: Complete Divine, p. 176.",
-  "source": "Complete Divine",
-  "page": 176,
+  "description": "Read subject's memories, one question/round.\n\nSummary only. Full text: Spell Compendium, p. 162.",
+  "source": "Spell Compendium",
+  "page": 162,
   "target": "One living creature"
  },
  {
@@ -12635,9 +12628,9 @@
   "savingThrow": "None",
   "spellResistance": "Yes (harmless)",
   "summary": "Restores undeath to undead that was destroyed up to 1 day/level ago.",
-  "description": "Restores undeath to undead that was destroyed up to 1 day/level ago.\n\nSummary only. Full text: Libris Mortis, p. 70.",
-  "source": "Libris Mortis",
-  "page": 70,
+  "description": "Restores undeath to undead that was destroyed up to 1 day/level ago.\n\nSummary only. Full text: Spell Compendium, p. 175.",
+  "source": "Spell Compendium",
+  "page": 175,
   "target": "Destroyed undead creature touched"
  },
  {
@@ -12690,9 +12683,9 @@
   "savingThrow": "Reflex half; see text",
   "spellResistance": "No",
   "summary": "This spell functions like sign of sealing, except that it can also be used to seal an open space and deals 1d6 (max 20d6) when breached.",
-  "description": "This spell functions like sign of sealing, except that it can also be used to seal an open space and deals 1d6 (max 20d6) when breached.\n\nSummary only. Full text: Complete Arcane, p. 122.",
-  "source": "Complete Arcane",
-  "page": 122
+  "description": "This spell functions like sign of sealing, except that it can also be used to seal an open space and deals 1d6 (max 20d6) when breached.\n\nSummary only. Full text: Spell Compendium, p. 190.",
+  "source": "Spell Compendium",
+  "page": 190
  },
  {
   "id": "snare-astral-traveler",
@@ -12738,9 +12731,9 @@
   "savingThrow": "Fortitude negates",
   "spellResistance": "Yes",
   "summary": "Your touch bestows one negative level per round.",
-  "description": "Your touch bestows one negative level per round.\n\nSummary only. Full text: Libris Mortis, p. 71.",
-  "source": "Libris Mortis",
-  "page": 71,
+  "description": "Your touch bestows one negative level per round.\n\nSummary only. Full text: Spell Compendium, p. 197.",
+  "source": "Spell Compendium",
+  "page": 197,
   "target": "Creature or creatures touched (up to one/level)"
  },
  {
@@ -12792,9 +12785,9 @@
   "savingThrow": "Fortitude negates",
   "spellResistance": "Yes",
   "summary": "Reduces target's DR and SR.",
-  "description": "Reduces target's DR and SR.\n\nSummary only. Full text: Complete Divine, p. 183.",
-  "source": "Complete Divine",
-  "page": 182,
+  "description": "Reduces target's DR and SR.\n\nSummary only. Full text: Spell Compendium, p. 211.",
+  "source": "Spell Compendium",
+  "page": 211,
   "area": "20-ft.-radius emanation centered on a point in space"
  },
  {
@@ -12831,8 +12824,8 @@
    "Mind-Affecting"
   ],
   "levels": {
-   "Sor": 6,
-   "Wiz": 6
+   "Sor": 7,
+   "Wiz": 7
   },
   "components": [
    "V",
@@ -12845,9 +12838,9 @@
   "savingThrow": "Will negates",
   "spellResistance": "Yes",
   "summary": "Medium or smaller targets are paralyzed.",
-  "description": "Medium or smaller targets are paralyzed.\n\nSummary only. Full text: Complete Arcane, p. 127.",
-  "source": "Complete Arcane",
-  "page": 127,
+  "description": "Medium or smaller targets are paralyzed.\n\nSummary only. Full text: Spell Compendium, p. 222.",
+  "source": "Spell Compendium",
+  "page": 222,
   "area": "One or more humanoids within a 10-ft.-radius emanation"
  },
  {
@@ -13781,9 +13774,9 @@
   "savingThrow": "None",
   "spellResistance": "Yes",
   "summary": "As sword of deception, except you cause a black blade of pure negative energy to appear and attack opponents at a distance, as directed by you.",
-  "description": "As sword of deception, except you cause a black blade of pure negative energy to appear and attack opponents at a distance, as directed by you.\n\nSummary only. Full text: Complete Arcane, p. 126.",
-  "source": "Complete Arcane",
-  "page": 126,
+  "description": "As sword of deception, except you cause a black blade of pure negative energy to appear and attack opponents at a distance, as directed by you.\n\nSummary only. Full text: Spell Compendium, p. 217.",
+  "source": "Spell Compendium",
+  "page": 217,
   "effect": "Black blade of negative energy"
  },
  {
@@ -13965,7 +13958,6 @@
   "school": "Necromancy",
   "descriptors": [],
   "levels": {
-   "Brd": 6,
    "Clr": 7,
    "Sor": 8,
    "Wiz": 8
@@ -14058,8 +14050,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "As conjure lesser midnight construct, except conjure a greater midnight construct instead with more essentia options.",
-  "description": "As conjure lesser midnight construct, except conjure a greater midnight construct instead with more essentia options.\n\nSummary only. Full text: Magic of Incarnum.",
-  "source": "Magic of Incarnum"
+  "description": "As conjure lesser midnight construct, except conjure a greater midnight construct instead with more essentia options.\n\nSummary only. Full text: Magic of Incarnum, p. 100.",
+  "source": "Magic of Incarnum",
+  "page": 100
  },
  {
   "id": "excavate",
@@ -14186,9 +14179,9 @@
   "range": "Personal",
   "duration": "1 round/level (D)",
   "summary": "You become incorporeal.",
-  "description": "You become incorporeal.\n\nSummary only. Full text: Complete Arcane, p. 109.",
-  "source": "Complete Arcane",
-  "page": 109,
+  "description": "You become incorporeal.\n\nSummary only. Full text: Spell Compendium, p. 103.",
+  "source": "Spell Compendium",
+  "page": 103,
   "target": "You"
  },
  {
@@ -14577,9 +14570,9 @@
   "range": "Personal",
   "duration": "10 min./level",
   "summary": "You gain undead traits.",
-  "description": "You gain undead traits.\n\nSummary only. Full text: Libris Mortis, p. 72.",
-  "source": "Libris Mortis",
-  "page": 72,
+  "description": "You gain undead traits.\n\nSummary only. Full text: Spell Compendium, p. 229.",
+  "source": "Spell Compendium",
+  "page": 229,
   "target": "You"
  },
  {
@@ -15190,9 +15183,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "Animates horde of undead.",
-  "description": "Animates horde of undead.\n\nSummary only. Full text: Libris Mortis, p. 70.",
-  "source": "Libris Mortis",
-  "page": 70,
+  "description": "Animates horde of undead.\n\nSummary only. Full text: Spell Compendium, p. 158.",
+  "source": "Spell Compendium",
+  "page": 158,
   "target": "One or more corpses within range"
  },
  {
@@ -15218,9 +15211,9 @@
   "savingThrow": "Will negates",
   "spellResistance": "Yes",
   "summary": "You can selectively destroy, alter, or implant memories in the target creature as you see fit.",
-  "description": "You can selectively destroy, alter, or implant memories in the target creature as you see fit.\n\nSummary only. Full text: Complete Arcane, p. 118.",
-  "source": "Complete Arcane",
-  "page": 118,
+  "description": "You can selectively destroy, alter, or implant memories in the target creature as you see fit.\n\nSummary only. Full text: Spell Compendium, p. 162.",
+  "source": "Spell Compendium",
+  "page": 162,
   "target": "One living creature"
  },
  {
@@ -15242,9 +15235,9 @@
   "savingThrow": "See text",
   "spellResistance": "No",
   "summary": "As dispel magic, except maximum +25 and if targeted, you can take control of the spell.",
-  "description": "As dispel magic, except maximum +25 and if targeted, you can take control of the spell.\n\nSummary only. Full text: Complete Arcane, p. 119.",
-  "source": "Complete Arcane",
-  "page": 119,
+  "description": "As dispel magic, except maximum +25 and if targeted, you can take control of the spell.\n\nSummary only. Full text: Spell Compendium, p. 169.",
+  "source": "Spell Compendium",
+  "page": 169,
   "target": "One spellcaster, creature, or object; or a 20-ft.-radius burst",
   "targetLabel": "Target or Area"
  },
@@ -15291,9 +15284,9 @@
   "savingThrow": "Fortitude partial; see text",
   "spellResistance": "Yes",
   "summary": "Sphere disintegrates everything it touches.",
-  "description": "Sphere disintegrates everything it touches.\n\nSummary only. Full text: Complete Arcane, p. 123.",
-  "source": "Complete Arcane",
-  "page": 123,
+  "description": "Sphere disintegrates everything it touches.\n\nSummary only. Full text: Spell Compendium, p. 200.",
+  "source": "Spell Compendium",
+  "page": 200,
   "effect": "2-ft.-radius sphere"
  },
  {
@@ -15321,9 +15314,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "You conjure a tremendously powerful creature known as an elemental monolith.",
-  "description": "You conjure a tremendously powerful creature known as an elemental monolith.\n\nSummary only. Full text: Complete Arcane, p. 124.",
-  "source": "Complete Arcane",
-  "page": 124,
+  "description": "You conjure a tremendously powerful creature known as an elemental monolith.\n\nSummary only. Full text: Spell Compendium, p. 214.",
+  "source": "Spell Compendium",
+  "page": 214,
   "effect": "One summoned elemental monolith"
  },
  {
@@ -15349,9 +15342,9 @@
   "savingThrow": "Reflex half; see text",
   "spellResistance": "No",
   "summary": "Transmute rock to lava dealing 2d6 points of fire damage or 20d6.",
-  "description": "Transmute rock to lava dealing 2d6 points of fire damage or 20d6.\n\nSummary only. Full text: Complete Arcane, p. 127.",
-  "source": "Complete Arcane",
-  "page": 127,
+  "description": "Transmute rock to lava dealing 2d6 points of fire damage or 20d6.\n\nSummary only. Full text: Spell Compendium, p. 222.",
+  "source": "Spell Compendium",
+  "page": 222,
   "area": "One 10-ft. cube"
  },
  {
@@ -15378,9 +15371,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "Frees everyone in range from spells that constrain or bind.",
-  "description": "Frees everyone in range from spells that constrain or bind.\n\nSummary only. Full text: Complete Divine, p. 185.",
-  "source": "Complete Divine",
-  "page": 185,
+  "description": "Frees everyone in range from spells that constrain or bind.\n\nSummary only. Full text: Spell Compendium, p. 225.",
+  "source": "Spell Compendium",
+  "page": 225,
   "area": "180-ft.-radius burst, centered on you"
  },
  {
@@ -15749,7 +15742,6 @@
   "school": "Transmutation",
   "descriptors": [],
   "levels": {
-   "Clr": 4,
    "Drd": 1
   },
   "components": [
@@ -16534,9 +16526,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "Your mount gets force armor.",
-  "description": "Your mount gets force armor.\n\nSummary only. Full text: Complete Divine, p. 166.",
-  "source": "Complete Divine",
-  "page": 166
+  "description": "Your mount gets force armor.\n\nSummary only. Full text: Spell Compendium, p. 106.",
+  "source": "Spell Compendium",
+  "page": 106
  },
  {
   "id": "grave-strike",
@@ -17024,9 +17016,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "Target immediately makes a new saving throw to resist a mind-affecting spell or effect.",
-  "description": "Target immediately makes a new saving throw to resist a mind-affecting spell or effect.\n\nSummary only. Full text: Book of Exalted Deeds, p. 103.",
-  "source": "Book of Exalted Deeds",
-  "page": 103
+  "description": "Target immediately makes a new saving throw to resist a mind-affecting spell or effect.\n\nSummary only. Full text: Spell Compendium, p. 142.",
+  "source": "Spell Compendium",
+  "page": 142
  },
  {
   "id": "moon-lust",
@@ -17076,9 +17068,9 @@
   "range": "Personal",
   "duration": "1 min./level or until discharged (D)",
   "summary": "Sunlight illuminates you until released as an attack for 1d8+1/level damage.",
-  "description": "Sunlight illuminates you until released as an attack for 1d8+1/level damage.\n\nSummary only. Full text: Complete Divine, p. 170.",
-  "source": "Complete Divine",
-  "page": 170
+  "description": "Sunlight illuminates you until released as an attack for 1d8+1/level damage.\n\nSummary only. Full text: Spell Compendium, p. 148.",
+  "source": "Spell Compendium",
+  "page": 148
  },
  {
   "id": "one-mind-lesser",
@@ -17122,9 +17114,9 @@
   "savingThrow": "Will negates",
   "spellResistance": "Yes",
   "summary": "Subject is flanked despite nothing being there.",
-  "description": "Subject is flanked despite nothing being there.\n\nSummary only. Full text: Complete Warrior, p. 118.",
-  "source": "Complete Warrior",
-  "page": 118
+  "description": "Subject is flanked despite nothing being there.\n\nSummary only. Full text: Spell Compendium, p. 157.",
+  "source": "Spell Compendium",
+  "page": 157
  },
  {
   "id": "raptors-sight",
@@ -17195,9 +17187,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "You grant subject a second chance at a saving throw.",
-  "description": "You grant subject a second chance at a saving throw.\n\nSummary only. Full text: Complete Divine, p. 177.",
-  "source": "Complete Divine",
-  "page": 177
+  "description": "You grant subject a second chance at a saving throw.\n\nSummary only. Full text: Spell Compendium, p. 174.",
+  "source": "Spell Compendium",
+  "page": 174
  },
  {
   "id": "rhinos-rush",
@@ -17205,8 +17197,6 @@
   "school": "Transmutation",
   "descriptors": [],
   "levels": {
-   "Clr": 1,
-   "Drd": 1,
    "Pal": 1,
    "Rgr": 1
   },
@@ -17244,9 +17234,9 @@
   "savingThrow": "Reflex half",
   "spellResistance": "Yes",
   "summary": "You fire hot sand that deals 1d6 nonlethal damage, stuns enemies.",
-  "description": "You fire hot sand that deals 1d6 nonlethal damage, stuns enemies.\n\nSummary only. Full text: Complete Divine, p. 178.",
-  "source": "Complete Divine",
-  "page": 178
+  "description": "You fire hot sand that deals 1d6 nonlethal damage, stuns enemies.\n\nSummary only. Full text: Spell Compendium, p. 180.",
+  "source": "Spell Compendium",
+  "page": 180
  },
  {
   "id": "second-wind",
@@ -17267,9 +17257,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "Target gains the equivalent of the Endurance feat for 1 hour/level.",
-  "description": "Target gains the equivalent of the Endurance feat for 1 hour/level.\n\nSummary only. Full text: Book of Exalted Deeds, p. 106.",
-  "source": "Book of Exalted Deeds",
-  "page": 106
+  "description": "Target gains the equivalent of the Endurance feat for 1 hour/level.\n\nSummary only. Full text: Spell Compendium, p. 182.",
+  "source": "Spell Compendium",
+  "page": 182
  },
  {
   "id": "sense-heretic",
@@ -17501,9 +17491,9 @@
   "savingThrow": "Will negates",
   "spellResistance": "Yes",
   "summary": "Creature moves faster but can't attack.",
-  "description": "Creature moves faster but can't attack.\n\nSummary only. Full text: Complete Divine, p. 184.",
-  "source": "Complete Divine",
-  "page": 184
+  "description": "Creature moves faster but can't attack.\n\nSummary only. Full text: Spell Compendium, p. 223.",
+  "source": "Spell Compendium",
+  "page": 223
  },
  {
   "id": "undersong",
@@ -17546,9 +17536,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "Creature heals 1 hp/round (max 15 rounds).",
-  "description": "Creature heals 1 hp/round (max 15 rounds).\n\nSummary only. Full text: Complete Divine, p. 186.",
-  "source": "Complete Divine",
-  "page": 186
+  "description": "Creature heals 1 hp/round (max 15 rounds).\n\nSummary only. Full text: Spell Compendium, p. 229.",
+  "source": "Spell Compendium",
+  "page": 229
  },
  {
   "id": "vine-strike",
@@ -17567,9 +17557,9 @@
   "range": "Personal",
   "duration": "1 round",
   "summary": "Swift. You can sneak attack plant creatures for 1 round.",
-  "description": "Swift. You can sneak attack plant creatures for 1 round.\n\nSummary only. Full text: Complete Adventurer, p. 158.",
-  "source": "Complete Adventurer",
-  "page": 158
+  "description": "Swift. You can sneak attack plant creatures for 1 round.\n\nSummary only. Full text: Spell Compendium, p. 230.",
+  "source": "Spell Compendium",
+  "page": 230
  },
  {
   "id": "vision-of-glory",
@@ -17687,9 +17677,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "Nature spirit does simple tasks for you.",
-  "description": "Nature spirit does simple tasks for you.\n\nSummary only. Full text: Complete Divine, p. 190.",
-  "source": "Complete Divine",
-  "page": 190
+  "description": "Nature spirit does simple tasks for you.\n\nSummary only. Full text: Spell Compendium, p. 242.",
+  "source": "Spell Compendium",
+  "page": 242
  },
  {
   "id": "align-fang",
@@ -18039,7 +18029,6 @@
   "school": "Transmutation",
   "descriptors": [],
   "levels": {
-   "Clr": 3,
    "Drd": 2,
    "Rgr": 2
   },
@@ -19619,9 +19608,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "Allies gain additional +2 bonus on attack rolls and +1d6 additional damage against flanked foes.",
-  "description": "Allies gain additional +2 bonus on attack rolls and +1d6 additional damage against flanked foes.\n\nSummary only. Full text: Complete Adventurer, p. 157.",
-  "source": "Complete Adventurer",
-  "page": 157
+  "description": "Allies gain additional +2 bonus on attack rolls and +1d6 additional damage against flanked foes.\n\nSummary only. Full text: Spell Compendium, p. 218.",
+  "source": "Spell Compendium",
+  "page": 218
  },
  {
   "id": "touch-of-madness",
@@ -19670,9 +19659,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "Affected animal gains additional tricks equal to 1/2 caster level for 1 hour/level.",
-  "description": "Affected animal gains additional tricks equal to 1/2 caster level for 1 hour/level.\n\nSummary only. Full text: Complete Adventurer, p. 157.",
-  "source": "Complete Adventurer",
-  "page": 157
+  "description": "Affected animal gains additional tricks equal to 1/2 caster level for 1 hour/level.\n\nSummary only. Full text: Spell Compendium, p. 221.",
+  "source": "Spell Compendium",
+  "page": 221
  },
  {
   "id": "vertigo-sky",
@@ -19718,9 +19707,9 @@
   "savingThrow": "Will negates",
   "spellResistance": "Yes",
   "summary": "Cone imposes -3 penalty on attacks, checks, and saves.",
-  "description": "Cone imposes -3 penalty on attacks, checks, and saves.\n\nSummary only. Full text: Complete Divine, p. 188.",
-  "source": "Complete Divine",
-  "page": 188
+  "description": "Cone imposes -3 penalty on attacks, checks, and saves.\n\nSummary only. Full text: Spell Compendium, p. 236.",
+  "source": "Spell Compendium",
+  "page": 236
  },
  {
   "id": "woodland-veil",
@@ -19765,9 +19754,9 @@
   "range": "Personal",
   "duration": "1 round/level",
   "summary": "You move through foes to attack the enemy you want.",
-  "description": "You move through foes to attack the enemy you want.\n\nSummary only. Full text: Complete Divine, p. 191.",
-  "source": "Complete Divine",
-  "page": 191
+  "description": "You move through foes to attack the enemy you want.\n\nSummary only. Full text: Spell Compendium, p. 244.",
+  "source": "Spell Compendium",
+  "page": 244
  },
  {
   "id": "aid-mass",
@@ -20293,8 +20282,9 @@
   "savingThrow": "Fortitude partial (object)",
   "spellResistance": "Yes (object)",
   "summary": "1d8/level (bypassing hardness) to manufactured object or stucture.",
-  "description": "1d8/level (bypassing hardness) to manufactured object or stucture.\n\nSummary only. Full text: Spell Compendium.",
-  "source": "Spell Compendium"
+  "description": "1d8/level (bypassing hardness) to manufactured object or stucture.\n\nSummary only. Full text: Spell Compendium, p. 56.",
+  "source": "Spell Compendium",
+  "page": 56
  },
  {
   "id": "darkfire",
@@ -21326,7 +21316,8 @@
   "school": "Transmutation",
   "descriptors": [],
   "levels": {
-   "Drd": 3
+   "Drd": 3,
+   "Rgr": 3
   },
   "components": [
    "V",
@@ -21385,9 +21376,9 @@
   "savingThrow": "Will disbelief (if interacted with)",
   "spellResistance": "Yes",
   "summary": "Creates illusory enemy for foe to chase.",
-  "description": "Creates illusory enemy for foe to chase.\n\nSummary only. Full text: Complete Divine, p. 172.",
-  "source": "Complete Divine",
-  "page": 172
+  "description": "Creates illusory enemy for foe to chase.\n\nSummary only. Full text: Spell Compendium, p. 155.",
+  "source": "Spell Compendium",
+  "page": 155
  },
  {
   "id": "protection-from-negative-energy",
@@ -21397,7 +21388,7 @@
    "Positive"
   ],
   "levels": {
-   "Clr": 3
+   "Clr": 2
   },
   "components": [
    "V",
@@ -21409,9 +21400,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "Ignore 10 points of negative energy damage per attack.",
-  "description": "Ignore 10 points of negative energy damage per attack.\n\nSummary only. Full text: Libris Mortis, p. 70.",
-  "source": "Libris Mortis",
-  "page": 70
+  "description": "Ignore 10 points of negative energy damage per attack.\n\nSummary only. Full text: Spell Compendium, p. 163.",
+  "source": "Spell Compendium",
+  "page": 163
  },
  {
   "id": "protection-from-positive-energy",
@@ -21421,7 +21412,7 @@
    "Negative"
   ],
   "levels": {
-   "Clr": 3
+   "Clr": 2
   },
   "components": [
    "V",
@@ -21433,9 +21424,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "Ignore 10 points of positive energy damage per attack.",
-  "description": "Ignore 10 points of positive energy damage per attack.\n\nSummary only. Full text: Libris Mortis, p. 70.",
-  "source": "Libris Mortis",
-  "page": 70
+  "description": "Ignore 10 points of positive energy damage per attack.\n\nSummary only. Full text: Spell Compendium, p. 163.",
+  "source": "Spell Compendium",
+  "page": 163
  },
  {
   "id": "recitation",
@@ -21460,9 +21451,9 @@
   "savingThrow": "None",
   "spellResistance": "Yes",
   "summary": "Give a +2 luck bonus to allies and a -2 luck penalty to foes.",
-  "description": "Give a +2 luck bonus to allies and a -2 luck penalty to foes.\n\nSummary only. Full text: Complete Divine, p. 176.",
-  "source": "Complete Divine",
-  "page": 176
+  "description": "Give a +2 luck bonus to allies and a -2 luck penalty to foes.\n\nSummary only. Full text: Spell Compendium, p. 170.",
+  "source": "Spell Compendium",
+  "page": 170
  },
  {
   "id": "refreshment",
@@ -21582,9 +21573,9 @@
   "range": "Personal",
   "duration": "1 min./level",
   "summary": "Blades surround you, damaging other creatures (1d6+1/level damage).",
-  "description": "Blades surround you, damaging other creatures (1d6+1/level damage).\n\nSummary only. Full text: Complete Arcane, p. 121.",
-  "source": "Complete Arcane",
-  "page": 121
+  "description": "Blades surround you, damaging other creatures (1d6+1/level damage).\n\nSummary only. Full text: Spell Compendium, p. 177.",
+  "source": "Spell Compendium",
+  "page": 177
  },
  {
   "id": "safety",
@@ -21614,7 +21605,7 @@
   "school": "Abjuration",
   "descriptors": [],
   "levels": {
-   "Clr": 3,
+   "Clr": 4,
    "Drd": 4
   },
   "components": [
@@ -21628,9 +21619,9 @@
   "savingThrow": "Fortitude negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "Subject gains immunity to fatigue, exhaustion, ability damage, and ability drain.",
-  "description": "Subject gains immunity to fatigue, exhaustion, ability damage, and ability drain.\n\nSummary only. Full text: Libris Mortis, p. 71.",
-  "source": "Libris Mortis",
-  "page": 71
+  "description": "Subject gains immunity to fatigue, exhaustion, ability damage, and ability drain.\n\nSummary only. Full text: Spell Compendium, p. 188.",
+  "source": "Spell Compendium",
+  "page": 188
  },
  {
   "id": "slashing-darkness",
@@ -21742,9 +21733,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "You and the target can verbally communicate at any distance.",
-  "description": "You and the target can verbally communicate at any distance.\n\nSummary only. Full text: Complete Adventurer, p. 157.",
-  "source": "Complete Adventurer",
-  "page": 157
+  "description": "You and the target can verbally communicate at any distance.\n\nSummary only. Full text: Spell Compendium, p. 198.",
+  "source": "Spell Compendium",
+  "page": 198
  },
  {
   "id": "spikes",
@@ -21766,9 +21757,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "As brambles, except that the affected weapon gains a +2 enhancement bonus on its attacks, and its threat range is doubled.",
-  "description": "As brambles, except that the affected weapon gains a +2 enhancement bonus on its attacks, and its threat range is doubled.\n\nSummary only. Full text: Complete Divine, p. 181.",
-  "source": "Complete Divine",
-  "page": 181
+  "description": "As brambles, except that the affected weapon gains a +2 enhancement bonus on its attacks, and its threat range is doubled.\n\nSummary only. Full text: Spell Compendium, p. 202.",
+  "source": "Spell Compendium",
+  "page": 202
  },
  {
   "id": "standing-wave",
@@ -21789,9 +21780,9 @@
   "savingThrow": "Reflex negates",
   "spellResistance": "Yes",
   "summary": "Magically propels boat or swimming creature.",
-  "description": "Magically propels boat or swimming creature.\n\nSummary only. Full text: Complete Divine, p. 182.",
-  "source": "Complete Divine",
-  "page": 182
+  "description": "Magically propels boat or swimming creature.\n\nSummary only. Full text: Spell Compendium, p. 204.",
+  "source": "Spell Compendium",
+  "page": 204
  },
  {
   "id": "stunning-screech",
@@ -21836,9 +21827,9 @@
   "range": "Personal",
   "duration": "1 round/level",
   "summary": "Unarmed strikes are lethal and deal an additional 1d6 piercing damage.  Creatures that strike you take 5 points of piercing damage.",
-  "description": "Unarmed strikes are lethal and deal an additional 1d6 piercing damage.  Creatures that strike you take 5 points of piercing damage.\n\nSummary only. Full text: Complete Arcane, p. 127.",
-  "source": "Complete Arcane",
-  "page": 127
+  "description": "Unarmed strikes are lethal and deal an additional 1d6 piercing damage.  Creatures that strike you take 5 points of piercing damage.\n\nSummary only. Full text: Spell Compendium, p. 219.",
+  "source": "Spell Compendium",
+  "page": 219
  },
  {
   "id": "thunderous-roar",
@@ -21911,9 +21902,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "Weapon gains the bane property and is aligned good.",
-  "description": "Weapon gains the bane property and is aligned good.\n\nSummary only. Full text: Libris Mortis, p. 72.",
-  "source": "Libris Mortis",
-  "page": 72
+  "description": "Weapon gains the bane property and is aligned good.\n\nSummary only. Full text: Spell Compendium, p. 226.",
+  "source": "Spell Compendium",
+  "page": 226
  },
  {
   "id": "unliving-weapon",
@@ -21962,9 +21953,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "As vigor, lesser, but grants fast healing 2.",
-  "description": "As vigor, lesser, but grants fast healing 2.\n\nSummary only. Full text: Complete Divine, p. 186.",
-  "source": "Complete Divine",
-  "page": 186
+  "description": "As vigor, lesser, but grants fast healing 2.\n\nSummary only. Full text: Spell Compendium, p. 229.",
+  "source": "Spell Compendium",
+  "page": 229
  },
  {
   "id": "vigor-mass-lesser",
@@ -21988,9 +21979,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "Subjects gain fast healing 1.",
-  "description": "Subjects gain fast healing 1.\n\nSummary only. Full text: Complete Divine, p. 186.",
-  "source": "Complete Divine",
-  "page": 186
+  "description": "Subjects gain fast healing 1.\n\nSummary only. Full text: Spell Compendium, p. 229.",
+  "source": "Spell Compendium",
+  "page": 229
  },
  {
   "id": "visage-of-the-deity-lesser",
@@ -22016,9 +22007,9 @@
   "range": "Personal",
   "duration": "1 round/level",
   "summary": "You gain +4 Charisma and resistance 10 to certain energy types.",
-  "description": "You gain +4 Charisma and resistance 10 to certain energy types.\n\nSummary only. Full text: Complete Divine, p. 187.",
-  "source": "Complete Divine",
-  "page": 187
+  "description": "You gain +4 Charisma and resistance 10 to certain energy types.\n\nSummary only. Full text: Spell Compendium, p. 231.",
+  "source": "Spell Compendium",
+  "page": 231
  },
  {
   "id": "wall-of-vermin",
@@ -22050,7 +22041,6 @@
   "school": "Divination",
   "descriptors": [],
   "levels": {
-   "Clr": 4,
    "Drd": 3
   },
   "components": [
@@ -22223,7 +22213,7 @@
   "school": "Transmutation",
   "descriptors": [],
   "levels": {
-   "Clr": 5,
+   "Clr": 4,
    "Drd": 4
   },
   "components": [
@@ -22656,7 +22646,7 @@
   ],
   "levels": {
    "Clr": 4,
-   "Pal": 4
+   "Pal": 3
   },
   "components": [
    "V",
@@ -23033,6 +23023,7 @@
   "subschool": "Healing",
   "descriptors": [],
   "levels": {
+   "Brd": 6,
    "Clr": 4,
    "Pal": 4
   },
@@ -23047,9 +23038,9 @@
   "savingThrow": "None; see text",
   "spellResistance": "Yes (harmless)",
   "summary": "Slain ally is restored to life for 1 minute/level.",
-  "description": "Slain ally is restored to life for 1 minute/level.\n\nSummary only. Full text: Complete Divine, p. 178.",
-  "source": "Complete Divine",
-  "page": 178
+  "description": "Slain ally is restored to life for 1 minute/level.\n\nSummary only. Full text: Spell Compendium, p. 175.",
+  "source": "Spell Compendium",
+  "page": 175
  },
  {
   "id": "sacred-haven",
@@ -23072,8 +23063,8 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "Creature gains AC bonus, and you can monitor and heal it magically.",
-  "description": "Creature gains AC bonus, and you can monitor and heal it magically.\n\nSummary only. Full text: Complete Divine, p. 178.",
-  "source": "Complete Divine",
+  "description": "Creature gains AC bonus, and you can monitor and heal it magically.\n\nSummary only. Full text: Spell Compendium, p. 178.",
+  "source": "Spell Compendium",
   "page": 178
  },
  {
@@ -23104,7 +23095,7 @@
   "subschool": "Creation",
   "descriptors": [],
   "levels": {
-   "Pal": 4
+   "Pal": 2
   },
   "components": [
    "V",
@@ -23115,9 +23106,9 @@
   "range": "Close (25 ft. + 5 ft./2 levels)",
   "duration": "1 hour/level",
   "summary": "Creates ghostly chariot behind your mount.",
-  "description": "Creates ghostly chariot behind your mount.\n\nSummary only. Full text: Complete Divine, p. 181.",
-  "source": "Complete Divine",
-  "page": 181
+  "description": "Creates ghostly chariot behind your mount.\n\nSummary only. Full text: Spell Compendium, p. 202.",
+  "source": "Spell Compendium",
+  "page": 202
  },
  {
   "id": "starvation",
@@ -23327,8 +23318,8 @@
   "school": "Transmutation",
   "descriptors": [],
   "levels": {
-   "Clr": 4,
-   "Pal": 4
+   "Clr": 3,
+   "Pal": 3
   },
   "domains": {
    "Mysticism": 4
@@ -23341,9 +23332,9 @@
   "range": "0 ft.",
   "duration": "1 round/level",
   "summary": "Gives your weapon magical powers appropriate to your patron.",
-  "description": "Gives your weapon magical powers appropriate to your patron.\n\nSummary only. Full text: Complete Divine, p. 188.",
-  "source": "Complete Divine",
-  "page": 188
+  "description": "Gives your weapon magical powers appropriate to your patron.\n\nSummary only. Full text: Spell Compendium, p. 237.",
+  "source": "Spell Compendium",
+  "page": 237
  },
  {
   "id": "wild-runner",
@@ -23408,9 +23399,9 @@
   "savingThrow": "Fortitude negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "Your mount grows wings and flies at speed of 60 ft.",
-  "description": "Your mount grows wings and flies at speed of 60 ft.\n\nSummary only. Full text: Complete Divine, p. 190.",
-  "source": "Complete Divine",
-  "page": 190
+  "description": "Your mount grows wings and flies at speed of 60 ft.\n\nSummary only. Full text: Spell Compendium, p. 240.",
+  "source": "Spell Compendium",
+  "page": 240
  },
  {
   "id": "wood-rot",
@@ -23431,9 +23422,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "Destroy wooden objects or plants.",
-  "description": "Destroy wooden objects or plants.\n\nSummary only. Full text: Complete Arcane, p. 130.",
-  "source": "Complete Arcane",
-  "page": 130
+  "description": "Destroy wooden objects or plants.\n\nSummary only. Full text: Spell Compendium, p. 241.",
+  "source": "Spell Compendium",
+  "page": 241
  },
  {
   "id": "bewildering-mischance",
@@ -24216,9 +24207,9 @@
   "savingThrow": "None; see text",
   "spellResistance": "No",
   "summary": "Magic stag appears for 1 hour/level.",
-  "description": "Magic stag appears for 1 hour/level.\n\nSummary only. Full text: Complete Divine, p. 174.",
-  "source": "Complete Divine",
-  "page": 174
+  "description": "Magic stag appears for 1 hour/level.\n\nSummary only. Full text: Spell Compendium, p. 157.",
+  "source": "Spell Compendium",
+  "page": 157
  },
  {
   "id": "plague-of-rats",
@@ -24241,9 +24232,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "Summon horde of diseased rats.",
-  "description": "Summon horde of diseased rats.\n\nSummary only. Full text: Complete Divine, p. 174.",
-  "source": "Complete Divine",
-  "page": 174
+  "description": "Summon horde of diseased rats.\n\nSummary only. Full text: Spell Compendium, p. 157.",
+  "source": "Spell Compendium",
+  "page": 157
  },
  {
   "id": "plant-body",
@@ -24281,9 +24272,9 @@
   "range": "Personal",
   "duration": "1 round/level (D)",
   "summary": "You grow thorns that poison your attackers.",
-  "description": "You grow thorns that poison your attackers.\n\nSummary only. Full text: Complete Divine, p. 175.",
-  "source": "Complete Divine",
-  "page": 175
+  "description": "You grow thorns that poison your attackers.\n\nSummary only. Full text: Spell Compendium, p. 159.",
+  "source": "Spell Compendium",
+  "page": 159
  },
  {
   "id": "quill-blast",
@@ -24305,9 +24296,9 @@
   "savingThrow": "Reflex half; see text",
   "spellResistance": "Yes",
   "summary": "You fling quills in spread, dealing 1d6 damage and imposing penalties.",
-  "description": "You fling quills in spread, dealing 1d6 damage and imposing penalties.\n\nSummary only. Full text: Complete Divine, p. 176.",
-  "source": "Complete Divine",
-  "page": 176
+  "description": "You fling quills in spread, dealing 1d6 damage and imposing penalties.\n\nSummary only. Full text: Spell Compendium, p. 164.",
+  "source": "Spell Compendium",
+  "page": 164
  },
  {
   "id": "rejuvenation-cocoon",
@@ -24329,9 +24320,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "Energy cocoon shields creature, then heals it.",
-  "description": "Energy cocoon shields creature, then heals it.\n\nSummary only. Full text: Complete Divine, p. 177.",
-  "source": "Complete Divine",
-  "page": 177
+  "description": "Energy cocoon shields creature, then heals it.\n\nSummary only. Full text: Spell Compendium, p. 172.",
+  "source": "Spell Compendium",
+  "page": 172
  },
  {
   "id": "sacred-guardian",
@@ -24407,9 +24398,9 @@
   "savingThrow": "Reflex half",
   "spellResistance": "Yes",
   "summary": "Wave of water deals 1d8/two levels damage and bull rushes.",
-  "description": "Wave of water deals 1d8/two levels damage and bull rushes.\n\nSummary only. Full text: Complete Divine, p. 183.",
-  "source": "Complete Divine",
-  "page": 183
+  "description": "Wave of water deals 1d8/two levels damage and bull rushes.\n\nSummary only. Full text: Spell Compendium, p. 220.",
+  "source": "Spell Compendium",
+  "page": 220
  },
  {
   "id": "valiant-fury",
@@ -24431,9 +24422,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "Subject gains +4 to Str and Con, +2 to Will, and an extra attack per round.",
-  "description": "Subject gains +4 to Str and Con, +2 to Will, and an extra attack per round.\n\nSummary only. Full text: Complete Warrior, p. 118.",
-  "source": "Complete Warrior",
-  "page": 118
+  "description": "Subject gains +4 to Str and Con, +2 to Will, and an extra attack per round.\n\nSummary only. Full text: Spell Compendium, p. 228.",
+  "source": "Spell Compendium",
+  "page": 228
  },
  {
   "id": "vigor-greater",
@@ -24457,9 +24448,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "As vigor, lesser, but grants fast healing 4 instead.",
-  "description": "As vigor, lesser, but grants fast healing 4 instead.\n\nSummary only. Full text: Complete Divine, p. 186.",
-  "source": "Complete Divine",
-  "page": 186
+  "description": "As vigor, lesser, but grants fast healing 4 instead.\n\nSummary only. Full text: Spell Compendium, p. 229.",
+  "source": "Spell Compendium",
+  "page": 229
  },
  {
   "id": "wail-of-doom",
@@ -24480,9 +24471,9 @@
   "savingThrow": "Will partial; see text",
   "spellResistance": "Yes",
   "summary": "Deal 1d4 damage/level in 30-ft. cone, plus targets panicked or shaken.",
-  "description": "Deal 1d4 damage/level in 30-ft. cone, plus targets panicked or shaken.\n\nSummary only. Full text: Complete Adventurer, p. 158.",
-  "source": "Complete Adventurer",
-  "page": 158
+  "description": "Deal 1d4 damage/level in 30-ft. cone, plus targets panicked or shaken.\n\nSummary only. Full text: Spell Compendium, p. 233.",
+  "source": "Spell Compendium",
+  "page": 233
  },
  {
   "id": "warding-gems",
@@ -24973,9 +24964,9 @@
   "savingThrow": "Reflex negates",
   "spellResistance": "Yes",
   "summary": "Entraps target creature and denies save for attached spell.",
-  "description": "Entraps target creature and denies save for attached spell.\n\nSummary only. Full text: Complete Divine, p. 164.",
-  "source": "Complete Divine",
-  "page": 164
+  "description": "Entraps target creature and denies save for attached spell.\n\nSummary only. Full text: Spell Compendium, p. 83.",
+  "source": "Spell Compendium",
+  "page": 83
  },
  {
   "id": "eyes-of-the-king",
@@ -25199,9 +25190,9 @@
   "savingThrow": "Will negates",
   "spellResistance": "Yes",
   "summary": "Fools creature's sense of direction, making movement difficult.",
-  "description": "Fools creature's sense of direction, making movement difficult.\n\nSummary only. Full text: Complete Divine, p. 172.",
-  "source": "Complete Divine",
-  "page": 172
+  "description": "Fools creature's sense of direction, making movement difficult.\n\nSummary only. Full text: Spell Compendium, p. 155.",
+  "source": "Spell Compendium",
+  "page": 155
  },
  {
   "id": "pox",
@@ -25238,7 +25229,7 @@
   "school": "Evocation",
   "descriptors": [],
   "levels": {
-   "Brd": 6
+   "Brd": 4
   },
   "components": [
    "V",
@@ -25250,9 +25241,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "Grants another creature bardic abilities.",
-  "description": "Grants another creature bardic abilities.\n\nSummary only. Full text: Complete Adventurer, p. 155.",
-  "source": "Complete Adventurer",
-  "page": 155
+  "description": "Grants another creature bardic abilities.\n\nSummary only. Full text: Spell Compendium, p. 163.",
+  "source": "Spell Compendium",
+  "page": 163
  },
  {
   "id": "rejection",
@@ -25398,9 +25389,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "As vigor, mass lesser, but grants fast healing 3.",
-  "description": "As vigor, mass lesser, but grants fast healing 3.\n\nSummary only. Full text: Complete Divine, p. 187.",
-  "source": "Complete Divine",
-  "page": 187
+  "description": "As vigor, mass lesser, but grants fast healing 3.\n\nSummary only. Full text: Spell Compendium, p. 229.",
+  "source": "Spell Compendium",
+  "page": 229
  },
  {
   "id": "visage-of-the-deity",
@@ -25426,9 +25417,9 @@
   "range": "Personal",
   "duration": "1 round/level",
   "summary": "As visage of the deity, lesser, but you become celestial or fiendish.",
-  "description": "As visage of the deity, lesser, but you become celestial or fiendish.\n\nSummary only. Full text: Complete Divine, p. 187.",
-  "source": "Complete Divine",
-  "page": 187
+  "description": "As visage of the deity, lesser, but you become celestial or fiendish.\n\nSummary only. Full text: Spell Compendium, p. 230.",
+  "source": "Spell Compendium",
+  "page": 230
  },
  {
   "id": "wave-of-pain",
@@ -25481,9 +25472,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "You automatically gain combat bonuses when you attack someone of opposite alignment.",
-  "description": "You automatically gain combat bonuses when you attack someone of opposite alignment.\n\nSummary only. Full text: Complete Divine, p. 191.",
-  "source": "Complete Divine",
-  "page": 191
+  "description": "You automatically gain combat bonuses when you attack someone of opposite alignment.\n\nSummary only. Full text: Spell Compendium, p. 244.",
+  "source": "Spell Compendium",
+  "page": 244
  },
  {
   "id": "aura-of-vitality",
@@ -25946,9 +25937,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "Creature is automatically healed if adverse condition affects it.",
-  "description": "Creature is automatically healed if adverse condition affects it.\n\nSummary only. Full text: Complete Divine, p. 177.",
-  "source": "Complete Divine",
-  "page": 177
+  "description": "Creature is automatically healed if adverse condition affects it.\n\nSummary only. Full text: Spell Compendium, p. 173.",
+  "source": "Spell Compendium",
+  "page": 173
  },
  {
   "id": "righteous-smite",
@@ -25986,7 +25977,7 @@
    "Mind-Affecting"
   ],
   "levels": {
-   "Clr": 7
+   "Clr": 5
   },
   "domains": {
    "Purification": 7
@@ -26002,9 +25993,9 @@
   "savingThrow": "None",
   "spellResistance": "Yes",
   "summary": "Your allies get bonuses, especially if they worship your deity.",
-  "description": "Your allies get bonuses, especially if they worship your deity.\n\nSummary only. Full text: Complete Divine, p. 178.",
-  "source": "Complete Divine",
-  "page": 178
+  "description": "Your allies get bonuses, especially if they worship your deity.\n\nSummary only. Full text: Spell Compendium, p. 177.",
+  "source": "Spell Compendium",
+  "page": 177
  },
  {
   "id": "scourge",
@@ -26027,9 +26018,9 @@
   "savingThrow": "Fortitude negates",
   "spellResistance": "Yes",
   "summary": "Inflicts a disease that must be magically cured, one subject/level.",
-  "description": "Inflicts a disease that must be magically cured, one subject/level.\n\nSummary only. Full text: Complete Divine, p. 179.",
-  "source": "Complete Divine",
-  "page": 179
+  "description": "Inflicts a disease that must be magically cured, one subject/level.\n\nSummary only. Full text: Spell Compendium, p. 181.",
+  "source": "Spell Compendium",
+  "page": 181
  },
  {
   "id": "shield-of-the-archons",
@@ -26073,9 +26064,9 @@
   "savingThrow": "Reflex negates",
   "spellResistance": "No",
   "summary": "Creates 15-ft. spread of green slime.",
-  "description": "Creates 15-ft. spread of green slime.\n\nSummary only. Full text: Complete Divine, p. 180.",
-  "source": "Complete Divine",
-  "page": 180
+  "description": "Creates 15-ft. spread of green slime.\n\nSummary only. Full text: Spell Compendium, p. 192.",
+  "source": "Spell Compendium",
+  "page": 192
  },
  {
   "id": "spell-resistance-mass",
@@ -26096,9 +26087,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "As spell resistance, but multiple targets.",
-  "description": "As spell resistance, but multiple targets.\n\nSummary only. Full text: Complete Divine, p. 181.",
-  "source": "Complete Divine",
-  "page": 181
+  "description": "As spell resistance, but multiple targets.\n\nSummary only. Full text: Spell Compendium, p. 199.",
+  "source": "Spell Compendium",
+  "page": 199
  },
  {
   "id": "swamp-lung",
@@ -26172,9 +26163,9 @@
   "savingThrow": "Reflex negates",
   "spellResistance": "No",
   "summary": "Creates waterspout that moves, damages creatures, sucks creatures upward.",
-  "description": "Creates waterspout that moves, damages creatures, sucks creatures upward.\n\nSummary only. Full text: Complete Divine, p. 187.",
-  "source": "Complete Divine",
-  "page": 187
+  "description": "Creates waterspout that moves, damages creatures, sucks creatures upward.\n\nSummary only. Full text: Spell Compendium, p. 236.",
+  "source": "Spell Compendium",
+  "page": 236
  },
  {
   "id": "withering-palm",
@@ -26197,9 +26188,9 @@
   "savingThrow": "Fortitude negates",
   "spellResistance": "Yes",
   "summary": "Touch attack deals 1/2 levels (max 10) Str and Con damage. A crit drains instead.",
-  "description": "Touch attack deals 1/2 levels (max 10) Str and Con damage. A crit drains instead.\n\nSummary only. Full text: Complete Arcane, p. 130.",
-  "source": "Complete Arcane",
-  "page": 130
+  "description": "Touch attack deals 1/2 levels (max 10) Str and Con damage. A crit drains instead.\n\nSummary only. Full text: Spell Compendium, p. 241.",
+  "source": "Spell Compendium",
+  "page": 241
  },
  {
   "id": "word-of-balance",
@@ -26673,9 +26664,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "Incorporeal wolf fights for you.",
-  "description": "Incorporeal wolf fights for you.\n\nSummary only. Full text: Complete Divine, p. 174.",
-  "source": "Complete Divine",
-  "page": 174
+  "description": "Incorporeal wolf fights for you.\n\nSummary only. Full text: Spell Compendium, p. 157.",
+  "source": "Spell Compendium",
+  "page": 157
  },
  {
   "id": "restoration-mass",
@@ -26684,7 +26675,7 @@
   "subschool": "Healing",
   "descriptors": [],
   "levels": {
-   "Clr": 8
+   "Clr": 7
   },
   "components": [
    "V",
@@ -26697,9 +26688,9 @@
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "As restoration, but multiple targets.",
-  "description": "As restoration, but multiple targets.\n\nSummary only. Full text: Libris Mortis, p. 70.",
-  "source": "Libris Mortis",
-  "page": 70
+  "description": "As restoration, but multiple targets.\n\nSummary only. Full text: Spell Compendium, p. 174.",
+  "source": "Spell Compendium",
+  "page": 174
  },
  {
   "id": "spread-of-contentment",
@@ -26765,7 +26756,7 @@
   "subschool": "Summoning",
   "descriptors": [],
   "levels": {
-   "Drd": 8
+   "Drd": 7
   },
   "components": [
    "V",
@@ -26777,9 +26768,9 @@
   "savingThrow": "See text",
   "spellResistance": "Yes",
   "summary": "Magic cloud creates win-storm, then hail of stones, then rainstorm, then flame.",
-  "description": "Magic cloud creates win-storm, then hail of stones, then rainstorm, then flame.\n\nSummary only. Full text: Complete Divine, p. 182.",
-  "source": "Complete Divine",
-  "page": 182
+  "description": "Magic cloud creates win-storm, then hail of stones, then rainstorm, then flame.\n\nSummary only. Full text: Spell Compendium, p. 209.",
+  "source": "Spell Compendium",
+  "page": 209
  },
  {
   "id": "surelife",
@@ -26849,9 +26840,9 @@
   "savingThrow": "Will negates",
   "spellResistance": "Yes",
   "summary": "As dominate person. but save at -4.",
-  "description": "As dominate person. but save at -4.\n\nSummary only. Full text: Complete Divine, p. 185.",
-  "source": "Complete Divine",
-  "page": 185
+  "description": "As dominate person. but save at -4.\n\nSummary only. Full text: Spell Compendium, p. 224.",
+  "source": "Spell Compendium",
+  "page": 224
  },
  {
   "id": "unearthly-beauty",
@@ -27203,9 +27194,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "Creates 4d4 otyughs or 1d3+1 Huge otyughs.",
-  "description": "Creates 4d4 otyughs or 1d3+1 Huge otyughs.\n\nSummary only. Full text: Complete Divine, p. 172.",
-  "source": "Complete Divine",
-  "page": 172
+  "description": "Creates 4d4 otyughs or 1d3+1 Huge otyughs.\n\nSummary only. Full text: Spell Compendium, p. 151.",
+  "source": "Spell Compendium",
+  "page": 151
  },
  {
   "id": "pavilion-of-grandeur",
@@ -27228,9 +27219,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "A feast and a great pavilion are created.",
-  "description": "A feast and a great pavilion are created.\n\nSummary only. Full text: Complete Divine, p. 172.",
-  "source": "Complete Divine",
-  "page": 172
+  "description": "A feast and a great pavilion are created.\n\nSummary only. Full text: Spell Compendium, p. 153.",
+  "source": "Spell Compendium",
+  "page": 153
  },
  {
   "id": "phantom-bear",
@@ -27252,9 +27243,9 @@
   "savingThrow": "None",
   "spellResistance": "No",
   "summary": "As phantom wolf, except you instead conjure an incorporeal bear with a fearsome roar.",
-  "description": "As phantom wolf, except you instead conjure an incorporeal bear with a fearsome roar.\n\nSummary only. Full text: Complete Divine, p. 173.",
-  "source": "Complete Divine",
-  "page": 173
+  "description": "As phantom wolf, except you instead conjure an incorporeal bear with a fearsome roar.\n\nSummary only. Full text: Spell Compendium, p. 155.",
+  "source": "Spell Compendium",
+  "page": 155
  },
  {
   "id": "rain-of-black-tulips",
@@ -27301,9 +27292,9 @@
   "savingThrow": "Reflex partial; see text",
   "spellResistance": "Yes",
   "summary": "Makes natural terrain more dangerous, creates guardians that you command.",
-  "description": "Makes natural terrain more dangerous, creates guardians that you command.\n\nSummary only. Full text: Complete Divine, p. 180.",
-  "source": "Complete Divine",
-  "page": 180
+  "description": "Makes natural terrain more dangerous, creates guardians that you command.\n\nSummary only. Full text: Spell Compendium, p. 184.",
+  "source": "Spell Compendium",
+  "page": 184
  },
  {
   "id": "sublime-revelry",
@@ -27388,7 +27379,7 @@
   "school": "Transmutation",
   "descriptors": [],
   "levels": {
-   "Drd": 9
+   "Drd": 8
   },
   "components": [
    "V",
@@ -27401,9 +27392,9 @@
   "savingThrow": "Fortitude negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "Creature grows roots that keep it stationary and heal it every round.",
-  "description": "Creature grows roots that keep it stationary and heal it every round.\n\nSummary only. Full text: Complete Divine, p. 185.",
-  "source": "Complete Divine",
-  "page": 185
+  "description": "Creature grows roots that keep it stationary and heal it every round.\n\nSummary only. Full text: Spell Compendium, p. 228.",
+  "source": "Spell Compendium",
+  "page": 228
  },
  {
   "id": "visage-of-the-deity-greater",
@@ -27431,9 +27422,9 @@
   "range": "Personal",
   "duration": "1 round/level",
   "summary": "As visage of the deity, lesser , except that you become half-celestial or half-fiend.",
-  "description": "As visage of the deity, lesser , except that you become half-celestial or half-fiend.\n\nSummary only. Full text: Complete Divine, p. 187.",
-  "source": "Complete Divine",
-  "page": 187
+  "description": "As visage of the deity, lesser , except that you become half-celestial or half-fiend.\n\nSummary only. Full text: Spell Compendium, p. 231.",
+  "source": "Spell Compendium",
+  "page": 231
  },
  {
   "id": "were-doom",
