@@ -10,6 +10,8 @@ export interface LibraryFilters {
   schools: School[]
   notInBook: boolean
   castableNow: boolean
+  /** Show only the spells the character has hidden (otherwise they never appear). */
+  hidden: boolean
   /** Hide spells that need any of these components. */
   without: ExcludableComponent[]
   sources: string[]
@@ -23,6 +25,7 @@ export const EMPTY_FILTERS: LibraryFilters = {
   schools: [],
   notInBook: false,
   castableNow: false,
+  hidden: false,
   without: [],
   sources: [],
 }
@@ -33,6 +36,7 @@ export function activeFilterCount(f: LibraryFilters): number {
     (f.schools.length ? 1 : 0) +
     (f.notInBook ? 1 : 0) +
     (f.castableNow ? 1 : 0) +
+    (f.hidden ? 1 : 0) +
     (f.without.length ? 1 : 0) +
     (f.sources.length ? 1 : 0) +
     (f.subschool ? 1 : 0) +
@@ -76,9 +80,9 @@ export function neverCastable(character: Character | undefined, s: Spell): boole
 export function filterSpells(
   spells: Spell[],
   f: LibraryFilters,
-  ctx: { character?: Character; knownIds?: ReadonlySet<string>; anyLevel?: boolean },
+  ctx: { character?: Character; knownIds?: ReadonlySet<string>; hiddenIds?: ReadonlySet<string>; anyLevel?: boolean },
 ): Spell[] {
-  const { character, knownIds = new Set<string>() } = ctx
+  const { character, knownIds = new Set<string>(), hiddenIds = new Set<string>() } = ctx
   const castable = character ? maxSpellLevel(casterLevel(character)) : 9
   const prohibited = (s: School) => !!character && isProhibited(character, s)
   // A remembered school filter may name a school that is now prohibited: ignore it.
@@ -106,6 +110,7 @@ export function filterSpells(
       (!character || !f.notInBook || !knownIds.has(s.id)) &&
       (!character || !f.castableNow || (s.level <= castable && meetsCastingMinimum(character, s.level))) &&
       !neverCastable(character, s) &&
+      hiddenIds.has(s.id) === f.hidden &&
       !f.without.some((c) => s.components.includes(c)) &&
       (!f.sources.length || f.sources.includes(s.source)) &&
       (!f.subschool || s.subschool === f.subschool) &&

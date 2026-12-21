@@ -282,3 +282,18 @@ test('cleric: domains, prepare from the whole list, swap for a cure spell', asyn
   await expect(page.getByRole('status')).toContainText('Cure Light Wounds (instead of Bless)')
   noErrors()
 })
+
+test('hiding a spell removes it from the Library until unhidden', async ({ page }) => {
+  await createEvoker(page)
+  await page.getByRole('link', { name: 'Library' }).click()
+  await page.getByPlaceholder('Search names and text').fill('fireball')
+  const fireball = page.getByRole('button', { name: /^Fireball/ })
+  await fireball.click()
+  await page.getByRole('button', { name: 'Hide from Library' }).click()
+  await expect(fireball).toHaveCount(0)
+  await page.getByRole('button', { name: 'Hidden (1)' }).click()
+  await fireball.click()
+  await page.getByRole('button', { name: 'Unhide' }).click()
+  await page.getByRole('button', { name: 'Hidden (0)' }).click()
+  await expect(fireball).toBeVisible()
+})

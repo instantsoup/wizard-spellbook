@@ -4,6 +4,7 @@ import { ordinal, SCHOOL_STYLE } from '../../components/schools'
 import { SpellRow } from '../../components/SpellCard'
 import { Button, Card, Chip, inputClass, Loading, Messages, Page } from '../../components/ui'
 import type { CharacterRecord } from '../../data/db'
+import { setSpellHidden } from '../../data/characters'
 import { useBooks, useKnownSpells } from '../../data/hooks'
 import { readLocal, readLocalJson, writeLocal } from '../../data/local'
 import { CLASS_NAMES, SCHOOLS, type ClassCode, type School, type Spell, type SpellList } from '../../data/spell-schema'
@@ -21,7 +22,7 @@ import {
 } from './filters'
 
 const STORAGE_KEY = 'libraryFilters'
-const loadFilters = (): LibraryFilters => ({ ...EMPTY_FILTERS, ...readLocalJson<Partial<LibraryFilters>>(STORAGE_KEY), query: '' })
+const loadFilters = (): LibraryFilters => ({ ...EMPTY_FILTERS, ...readLocalJson<Partial<LibraryFilters>>(STORAGE_KEY), query: '', hidden: false })
 const toggle = <T,>(list: T[], x: T) => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x])
 const PAGE = 60
 
@@ -57,7 +58,7 @@ export function LibraryPage({ character }: { character?: CharacterRecord }) {
   // phone); more load as the end of the list scrolls near.
   const moreRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => writeLocal(STORAGE_KEY, JSON.stringify({ ...f, query: '' })), [f])
+  useEffect(() => writeLocal(STORAGE_KEY, JSON.stringify({ ...f, query: '', hidden: false })), [f])
   useEffect(() => {
     if (!toast) return
     const t = setTimeout(() => setToast(undefined), 3000)
@@ -75,9 +76,10 @@ export function LibraryPage({ character }: { character?: CharacterRecord }) {
   )
   const options = useMemo(() => filterOptions(available), [available])
   const knownIds = useMemo(() => new Set((known ?? []).map((k) => k.spellId)), [known])
+  const hiddenIds = useMemo(() => new Set(character?.hiddenSpells ?? []), [character?.hiddenSpells])
   const results = useMemo(
-    () => filterSpells(alphabetical, f, { character, knownIds, anyLevel: list === 'all' }),
-    [alphabetical, f, character, knownIds, list],
+    () => filterSpells(alphabetical, f, { character, knownIds, hiddenIds, anyLevel: list === 'all' }),
+    [alphabetical, f, character, knownIds, hiddenIds, list],
   )
 
   const hasMore = results.length > limit
@@ -105,6 +107,22 @@ export function LibraryPage({ character }: { character?: CharacterRecord }) {
   const byMax = [...picks.reduce((m, p) => m.set(p.maxSpellLevel, (m.get(p.maxSpellLevel) ?? 0) + p.remaining), new Map<number, number>())].sort(
     (a, b) => a[0] - b[0],
   )
+  // Hiding a spell is for this character only; the Hidden filter shows them to unhide.
+  const hideButton = (s: Spell) =>
+    character && (
+      <Button
+        variant="secondary"
+        className="mt-3"
+        onClick={async () => {
+          const hide = !hiddenIds.has(s.id)
+          await setSpellHidden(character.id, s.id, hide)
+          setOpenId(undefined)
+          setToast(hide ? `${s.name} hidden. Tap Hidden to see it again.` : `${s.name} is back in the Library.`)
+        }}
+      >
+        {hiddenIds.has(s.id) ? 'Unhide' : 'Hide from Library'}
+      </Button>
+    )
   const moreCount = (f.without.length ? 1 : 0) + (f.sources.length ? 1 : 0) + (f.subschool ? 1 : 0) + (f.descriptor ? 1 : 0)
 
   return (
@@ -185,6 +203,11 @@ export function LibraryPage({ character }: { character?: CharacterRecord }) {
             <Chip selected={f.castableNow} onClick={() => set({ castableNow: !f.castableNow })}>
               Castable now
             </Chip>
+            {(hiddenIds.size > 0 || f.hidden) && (
+              <Chip selected={f.hidden} onClick={() => set({ hidden: !f.hidden })}>
+                Hidden ({hiddenIds.size})
+              </Chip>
+            )}
           </>
         )}
         <Chip selected={showMore || moreCount > 0} onClick={() => setShowMore(!showMore)}>
@@ -262,7 +285,9 @@ export function LibraryPage({ character }: { character?: CharacterRecord }) {
                 onToggle={() => setOpenId(openId === s.id ? undefined : s.id)}
                 showLevel={list !== 'all'}
                 muted={!!character && tooHigh}
-              />
+              >
+                {hideButton(s)}
+              </SpellRow>
             )
           }
           return (
@@ -291,7 +316,9 @@ export function LibraryPage({ character }: { character?: CharacterRecord }) {
                   </button>
                 )
               }
-            />
+            >
+              {hideButton(s)}
+            </SpellRow>
           )
         })}
       </ul>

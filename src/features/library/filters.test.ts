@@ -27,6 +27,15 @@ describe('filterSpells', () => {
   it('hides spells already known', () => {
     expect(run({ notInBook: true, levels: [1] })).not.toContain('magic-missile')
   })
+  it('leaves hidden spells out; the Hidden filter shows only them', () => {
+    const hiddenIds = new Set(['fireball'])
+    const hide = (f: Partial<typeof EMPTY_FILTERS>) =>
+      filterSpells(spells, { ...EMPTY_FILTERS, ...f }, { character: evoker5, knownIds, hiddenIds }).map((s) => s.id)
+    expect(hide({})).not.toContain('fireball')
+    expect(hide({ query: 'fireball' })).toEqual([])
+    expect(hide({ hidden: true })).toEqual(['fireball'])
+    expect(activeFilterCount({ ...EMPTY_FILTERS, hidden: true })).toBe(1)
+  })
   it('castable now = level the wizard can cast', () => {
     expect(run({ castableNow: true }).every((id) => spells.find((s) => s.id === id)!.level <= 3)).toBe(true)
     expect(run({ castableNow: true })).not.toContain('cone-of-cold')

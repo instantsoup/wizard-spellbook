@@ -16,6 +16,8 @@ export interface CharacterRecord extends Character {
    * that appears later (a new book) is added once; one the player removed is not added back.
    */
   cantripsOffered?: string[]
+  /** Spells this character has hidden from the Library (the Hidden filter shows them again). */
+  hiddenSpells?: string[]
   /** Older flag: every cantrip except Kan'Derra's had been added. Read only, for upgrades. */
   allCantrips?: boolean
 }

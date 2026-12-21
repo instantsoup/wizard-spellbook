@@ -334,6 +334,8 @@ Bottom navigation has five tabs: **Today · Prepare · Book · Library · More**
    - Spells are listed alphabetically; the level chips narrow by level. A search
      orders results by relevance, names starting with the query first.
    - Prohibited schools and their spells don't appear at all. Known spells are marked.
+   - **Hide from Library** (in an open spell) hides it for that character only; the
+     "Hidden (n)" chip, shown once something is hidden, lists them to unhide.
    - The **"Add to book"** sheet has:
      - How it was learned: free pick (shows the free picks left for each level),
        a scroll (the default when no free pick fits), or another wizard's book; plus

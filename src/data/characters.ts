@@ -85,6 +85,17 @@ export async function updateCharacter(id: string, changes: Partial<CharacterInpu
   await d.characters.update(id, { ...changes, updatedAt: Date.now() })
 }
 
+/** Hides a spell from this character's Library, or shows it again. */
+export async function setSpellHidden(characterId: string, spellId: string, hidden: boolean, d: SpellbookDB = db) {
+  await d.characters
+    .where('id')
+    .equals(characterId)
+    .modify((c) => {
+      const rest = (c.hiddenSpells ?? []).filter((id) => id !== spellId)
+      c.hiddenSpells = hidden ? [...rest, spellId] : rest
+    })
+}
+
 /** Deletes a character and everything that belongs to it. */
 export async function deleteCharacter(id: string, d: SpellbookDB = db) {
   await d.transaction('rw', [d.characters, d.knownSpells, d.days, d.templates, d.settings, d.books], async () => {

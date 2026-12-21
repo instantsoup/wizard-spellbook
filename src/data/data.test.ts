@@ -9,6 +9,7 @@ import {
   getActiveCharacterId,
   knownSpellsFor,
   learnSpells,
+  setSpellHidden,
 } from './characters'
 import { SpellbookDB } from './db'
 import { mergeSpells } from './spells'
@@ -25,6 +26,18 @@ describe('characters', () => {
   it('creating a character makes it active', async () => {
     const c = await createCharacter({ ...evoker5, name: 'Elminster' }, d)
     expect(await getActiveCharacterId(d)).toBe(c.id)
+  })
+
+  it('hides and unhides spells per character', async () => {
+    const c = await createCharacter({ ...evoker5, name: 'Elminster' }, d)
+    const other = await createCharacter({ ...evoker5, name: 'Mordenkainen' }, d)
+    await setSpellHidden(c.id, 'fireball', true, d)
+    await setSpellHidden(c.id, 'fireball', true, d)
+    await setSpellHidden(c.id, 'haste', true, d)
+    expect((await d.characters.get(c.id))?.hiddenSpells).toEqual(['fireball', 'haste'])
+    expect((await d.characters.get(other.id))?.hiddenSpells).toBeUndefined()
+    await setSpellHidden(c.id, 'fireball', false, d)
+    expect((await d.characters.get(c.id))?.hiddenSpells).toEqual(['haste'])
   })
 
   it('adds starting cantrips except prohibited schools, once', async () => {
