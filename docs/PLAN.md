@@ -311,7 +311,7 @@ expenses are not tracked.
 
 ## 7. Screens (mobile-first, bottom tab bar)
 
-Bottom navigation has five tabs: **Book · Library · Prepare · Today · More**
+Bottom navigation has five tabs: **Today · Prepare · Book · Library · More** (daily use first)
 
 1. **Character setup** (first run, and under More)
    - Name, level, Int (base, enhancement, inherent), specialty, prohibited schools.
