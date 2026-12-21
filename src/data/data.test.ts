@@ -141,17 +141,15 @@ describe('mergeSpells', () => {
 })
 
 describe('entry edits', () => {
-  it('changes the note and scroll price; the scribing cost stays fixed', async () => {
-    const { updateKnownSpell } = await import('./characters')
+  it('changes the scroll price; the scribing cost stays fixed', async () => {
+    const { setScrollCost } = await import('./characters')
     const c = await createCharacter({ ...evoker5, name: 'E' }, d)
-    const r = await learnSpells(c, [{ spell: S.fireball, req: { method: 'scroll' }, note: 'x', scrollCostGp: 375 }], d)
+    const r = await learnSpells(c, [{ spell: S.fireball, req: { method: 'scroll' }, scrollCostGp: 375 }], d)
     expect(r.added[0]).toMatchObject({ costGp: 300, scrollCostGp: 375 })
-    await updateKnownSpell(r.added[0].id, { note: '  From the lich  ', scrollCostGp: 0 }, d)
-    expect((await knownSpellsFor(c.id, d))[0]).toMatchObject({ costGp: 300, scrollCostGp: 0, note: 'From the lich' })
-    await updateKnownSpell(r.added[0].id, { note: '' }, d)
-    const after = (await knownSpellsFor(c.id, d))[0]
-    expect(after.note).toBeUndefined()
-    expect(after.scrollCostGp).toBe(0)
+    await setScrollCost(r.added[0].id, 0, d)
+    expect((await knownSpellsFor(c.id, d))[0]).toMatchObject({ costGp: 300, scrollCostGp: 0 })
+    await setScrollCost(r.added[0].id, -5, d)
+    expect((await knownSpellsFor(c.id, d))[0].scrollCostGp).toBe(0)
   })
 })
 

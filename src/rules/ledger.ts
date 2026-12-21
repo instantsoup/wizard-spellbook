@@ -34,13 +34,13 @@ export function ledgerSummary(known: KnownSpell[]): LedgerSummary {
 
 /** Every spell in the book as CSV, oldest first; free spells show 0 gp. Ties sort by spell level, then name. */
 export function ledgerCsv(
-  rows: { date: number; item: string; level: number; kind: string; book?: string; scribeGp: number; scrollGp?: number; note?: string }[],
+  rows: { date: number; item: string; level: number; kind: string; book?: string; scribeGp: number; scrollGp?: number }[],
 ): string {
   const cell = (v: string | number) => {
     const s = String(v)
     return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
   }
-  const lines = [['Date', 'Spell', 'Spell level', 'Learned', 'Book', 'Scribing (gp)', 'Scroll (gp)', 'Total (gp)', 'Note']]
+  const lines = [['Date', 'Spell', 'Spell level', 'Learned', 'Book', 'Scribing (gp)', 'Scroll (gp)', 'Total (gp)']]
   for (const r of [...rows].sort((a, b) => a.date - b.date || a.level - b.level || a.item.localeCompare(b.item))) {
     const scroll = r.scrollGp ?? 0
     lines.push([
@@ -52,7 +52,6 @@ export function ledgerCsv(
       String(r.scribeGp),
       r.scrollGp === undefined ? '' : String(scroll),
       String(r.scribeGp + scroll),
-      r.note ?? '',
     ])
   }
   return lines.map((l) => l.map(cell).join(',')).join('\n') + '\n'

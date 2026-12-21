@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { gp, METHOD_LABEL } from '../../components/labels'
 import { Sheet } from '../../components/Sheet'
 import { Button, Field, inputClass, Messages } from '../../components/ui'
-import { forgetSpell, learnSpells, updateKnownSpell } from '../../data/characters'
+import { forgetSpell, learnSpells, setScrollCost } from '../../data/characters'
 import type { BookRecord, CharacterRecord, KnownSpellRecord } from '../../data/db'
 import type { Spell } from '../../data/spell-schema'
 import { canLearn, entryCost, FREE_METHODS, learnCost, scrollPrice } from '../../rules'
 
-/** Edit a spell already in the book (its note, and what the scroll cost), or remove it. */
+/** A spell already in the book: what the scroll cost, copy it to another book, or remove it. */
 export function EditEntrySheet({
   character,
   entry,
@@ -27,7 +27,6 @@ export function EditEntrySheet({
 }) {
   const free = FREE_METHODS.includes(entry.method)
   const fromScroll = entry.method === 'scroll'
-  const [note, setNote] = useState(entry.note ?? '')
   // Entries copied before scroll prices were recorded start blank.
   const [scrollGp, setScrollGp] = useState(entry.scrollCostGp === undefined ? '' : String(entry.scrollCostGp))
   const scrollCost = Number(scrollGp)
@@ -65,25 +64,19 @@ export function EditEntrySheet({
             />
           </Field>
           <p className="mt-1 text-xs text-ink/60">Standard price {gp(scrollPrice(entry.spellLevel))}. Enter 0 if you found it.</p>
+          {!scrollValid && <Messages errors={['The scroll cost must be a number, 0 or more.']} />}
+          <Button
+            className="mt-3 w-full"
+            disabled={!scrollValid || scrollGp.trim() === ''}
+            onClick={async () => {
+              await setScrollCost(entry.id, scrollCost)
+              onClose()
+            }}
+          >
+            Save
+          </Button>
         </div>
       )}
-      <Field label="Note">
-        <input className={inputClass} value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. From the lich's tome" />
-      </Field>
-      {!scrollValid && <Messages errors={['The scroll cost must be a number, 0 or more.']} />}
-      <Button
-        className="mt-4 w-full"
-        disabled={!scrollValid}
-        onClick={async () => {
-          await updateKnownSpell(entry.id, {
-            note,
-            ...(fromScroll && scrollGp.trim() !== '' ? { scrollCostGp: scrollCost } : {}),
-          })
-          onClose()
-        }}
-      >
-        Save
-      </Button>
       {spell && targets.length > 0 && (
         <div className="mt-6 rounded-lg border border-ink/20 p-3">
           <p className="mb-2 text-sm font-semibold text-ink/80">Copy to another book</p>

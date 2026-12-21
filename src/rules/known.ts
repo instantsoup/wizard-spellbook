@@ -129,7 +129,7 @@ export function canLearn(c: Character, spell: Spell, known: KnownSpell[], req: L
 export function makeKnownSpell(
   spell: Spell,
   req: LearnRequest,
-  extra?: { note?: string; scrollCostGp?: number },
+  extra?: { scrollCostGp?: number },
 ): KnownSpell {
   const freePickLevel = req.method === 'starting-free' ? 1 : req.method === 'levelup-free' ? req.freePickLevel : undefined
   return {
@@ -140,6 +140,5 @@ export function makeKnownSpell(
     ...(req.book ? { bookId: req.book.id } : {}),
     costGp: learnCost(spell.level, req.method, req.book),
     ...(req.method === 'scroll' && extra?.scrollCostGp !== undefined ? { scrollCostGp: Math.max(0, extra.scrollCostGp) } : {}),
-    ...(extra?.note ? { note: extra.note } : {}),
   }
 }

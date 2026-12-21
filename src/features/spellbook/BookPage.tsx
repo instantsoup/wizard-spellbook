@@ -172,7 +172,6 @@ export function BookPage({ character }: { character: CharacterRecord }) {
                         {k.freePickLevel && k.method === 'levelup-free' ? ` (level ${k.freePickLevel})` : ''} ·{' '}
                         {entryCost(k) ? gp(entryCost(k)) : 'free'}
                         {k.scrollCostGp ? ` (${gp(k.costGp)} scribing + ${gp(k.scrollCostGp)} scroll)` : ''}
-                        {k.note ? ` · ${k.note}` : ''}
                       </span>
                       <button type="button" className="min-h-9 shrink-0 px-2 text-sm text-leather underline" onClick={() => setEditing(k)}>
                         Edit

@@ -35,7 +35,6 @@ export function LedgerPage({ character }: { character: CharacterRecord }) {
       scribeGp: k.costGp,
       scrollGp: k.scrollCostGp,
       unrecordedScroll: k.method === 'scroll' && k.scrollCostGp === undefined,
-      note: k.note,
       level: k.spellLevel,
       book: several ? bookName(k.bookId) : undefined,
     }))
@@ -48,7 +47,6 @@ export function LedgerPage({ character }: { character: CharacterRecord }) {
     scribeGp: k.costGp,
     scrollGp: k.method === 'scroll' ? k.scrollCostGp : undefined,
     book: bookName(k.bookId),
-    note: k.note,
   }))
   const shown = showAll ? rows : rows.slice(0, 25)
 
@@ -146,7 +144,6 @@ export function LedgerPage({ character }: { character: CharacterRecord }) {
               <p className="truncate text-xs text-ink/60">
                 {new Date(r.date).toLocaleDateString()} · {levelLabel(r.level)} · {r.kind}
                 {r.book ? ` · ${r.book}` : ''}
-                {r.note ? ` · ${r.note}` : ''}
               </p>
               {r.scrollGp ? (
                 <p className="text-xs text-ink/60">

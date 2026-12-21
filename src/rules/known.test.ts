@@ -106,12 +106,11 @@ describe('costs', () => {
     expect(learnCost(1, 'starting-free')).toBe(0)
   })
   it('makeKnownSpell fills in the fixed cost', () => {
-    expect(makeKnownSpell(S.fireball, { method: 'scroll' }, { note: 'From a scroll' })).toEqual({
+    expect(makeKnownSpell(S.fireball, { method: 'scroll' })).toEqual({
       spellId: 'fireball',
       spellLevel: 3,
       method: 'scroll',
       costGp: 300,
-      note: 'From a scroll',
     })
     expect(makeKnownSpell(S.haste, { method: 'levelup-free', freePickLevel: 5 })).toMatchObject({
       costGp: 0,

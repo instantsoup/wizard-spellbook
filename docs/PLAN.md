@@ -270,7 +270,6 @@ interface KnownSpell {                 // an entry in the book
   freePickLevel?: number;              // which wizard level granted this free pick
   costGp: number;                      // 0 if free; default 100 × max(1, level)
   scrollCostGp?: number;               // scroll copied from (method "scroll" only)
-  note?: string;                       // "From the lich's tome, session 12"
   addedAt: number;
 }
 
@@ -339,8 +338,7 @@ Bottom navigation has five tabs: **Book · Library · Prepare · Today · More**
      - How it was learned: free pick (shows the free picks left for each level),
        a scroll (the default when no free pick fits), or another wizard's book; plus
        "copy from your other book" when the spell is already in one of yours.
-     - The fixed cost (for example "3rd level · 300 gp"). Notes are added later from
-       the Book page.
+     - The fixed cost (for example "3rd level · 300 gp").
      - Spells above your castable level have no Add button. There's a warning if
        your Int is too low to prepare the spell.
    - **"+ Custom spell"** button.
@@ -442,7 +440,7 @@ copied from. No other expenses.
 - Add to book sheet: free pick (defaults to the lowest level-up pick that fits),
   scroll (default otherwise) or another wizard's book (research and "other" were
   dropped; older entries keep their labels). A fixed scribing cost and an editable
-  scroll price for scrolls, checked by `canLearn`. No note field (edit the entry).
+  scroll price for scrolls, checked by `canLearn`. No notes (removed: not needed at the table).
 - Book: "Remove from book".
 - My spells: custom spell form (create and edit), import a JSON file (validated,
   all-or-nothing), export as JSON, delete.
@@ -451,7 +449,7 @@ copied from. No other expenses.
 - Book:
   - group by level or school, with filter chips;
   - a free-pick summary (used/granted for each level);
-  - edit an entry's note, or remove it.
+  - edit what a scroll cost, copy the spell to another book, or remove it.
   - The gold total links to the ledger.
 - Ledger: the total spent on the spellbook, breakdowns by source and by spell level,
   the list of paid spells and a CSV export. (Extra costs and manual expenses were

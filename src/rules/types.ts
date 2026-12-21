@@ -89,7 +89,6 @@ export interface KnownSpell {
   costGp: number
   /** What the scroll it was copied from cost (scroll method only). Copying uses the scroll up. */
   scrollCostGp?: number
-  note?: string
 }
 
 /** `domain`: a cleric's extra slot per spell level, for a spell from one of the two domains. */
