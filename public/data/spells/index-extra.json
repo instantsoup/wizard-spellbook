@@ -8883,31 +8883,6 @@
   "target": "Up to four creatures, no two of which are more than 30 ft. apart"
  },
  {
-  "id": "forceward-force-effects",
-  "name": "Forceward, Force Effects",
-  "school": "Abjuration",
-  "descriptors": [
-   "Force"
-  ],
-  "levels": {
-   "Sor": 4,
-   "Wiz": 4
-  },
-  "components": [
-   "V",
-   "S"
-  ],
-  "castingTime": "1 round",
-  "range": "15 ft.",
-  "duration": "1 min./level",
-  "savingThrow": "Will negates",
-  "spellResistance": "Yes",
-  "summary": "Creates a sphere of force that protects against force effects and keeps out incorporeal creatures.",
-  "description": "Creates a sphere of force that protects against force effects and keeps out incorporeal creatures.\n\nSummary only. Full text: Spell Compendium, p. 98.",
-  "source": "Spell Compendium",
-  "page": 98
- },
- {
   "id": "forcewave",
   "name": "Forcewave",
   "school": "Evocation",
@@ -19528,7 +19503,7 @@
  },
  {
   "id": "spider-leqs",
-  "name": "Spider Leqs",
+  "name": "Spider Legs",
   "school": "Transmutation",
   "descriptors": [],
   "levels": {
@@ -22653,11 +22628,9 @@
   "id": "ghost-touch-weapon",
   "name": "Ghost Touch Weapon",
   "school": "Transmutation",
-  "descriptors": [
-   "Ectomancy"
-  ],
+  "descriptors": [],
   "levels": {
-   "Clr": 4
+   "Clr": 3
   },
   "components": [
    "V",
@@ -22665,13 +22638,14 @@
   ],
   "castingTime": "1 standard action",
   "range": "Close (25 ft. + 5 ft./2 levels)",
-  "duration": "10 min./level",
+  "target": "One weapon or fifty projectiles (all of which must be in contact with each other at the time of casting)",
+  "duration": "1 min./level",
   "savingThrow": "Will negates (harmless, object)",
   "spellResistance": "Yes (harmless, object)",
   "summary": "Weapon works normally against incorporeal creatures.",
-  "description": "Weapon works normally against incorporeal creatures.\n\nSummary only. Full text: Libris Mortis, p. 65.",
-  "source": "Libris Mortis",
-  "page": 65
+  "description": "Weapon works normally against incorporeal creatures.\n\nSummary only. Full text: Spell Compendium, p. 102.",
+  "source": "Spell Compendium",
+  "page": 102
  },
  {
   "id": "hand-of-the-faithful",
@@ -23330,7 +23304,7 @@
    "Mind-Affecting"
   ],
   "levels": {
-   "Brd": 4
+   "Brd": 2
   },
   "components": [
    "V",
@@ -23338,13 +23312,14 @@
   ],
   "castingTime": "1 swift action",
   "range": "Personal",
-  "duration": "1 round/level (D)",
+  "target": "You",
+  "duration": "1 round",
   "savingThrow": "See text",
   "spellResistance": "See text",
-  "summary": "Swift. Gain +2 morale bonus on attack and damage rolls, or +4 if you charge, for 1 round/level. Any opponent you damage must save or become panicked for 1 round.",
-  "description": "Swift. Gain +2 morale bonus on attack and damage rolls, or +4 if you charge, for 1 round/level. Any opponent you damage must save or become panicked for 1 round.\n\nSummary only. Full text: Complete Adventurer, p. 158.",
-  "source": "Complete Adventurer",
-  "page": 158
+  "summary": "Swift. +4 morale bonus on attack and damage rolls when you charge; a foe you damage must save or be panicked for 1 round.",
+  "description": "Swift. +4 morale bonus on attack and damage rolls when you charge; a foe you damage must save or be panicked for 1 round.\n\nSummary only. Full text: Spell Compendium, p. 236.",
+  "source": "Spell Compendium",
+  "page": 236
  },
  {
   "id": "weapon-of-the-deity",
@@ -24845,31 +24820,7 @@
   ],
   "castingTime": "1 standard action",
   "range": "Touch",
-  "duration": "Permanent; see text",
-  "savingThrow": "Fortitude negates",
-  "spellResistance": "Yes",
-  "summary": "Causes temporary lycanthropy in subject.",
-  "description": "Causes temporary lycanthropy in subject.\n\nSummary only. Full text: Complete Divine, p. 160.",
-  "source": "Complete Divine",
-  "page": 160
- },
- {
-  "id": "curse-of-lycanthropy-2",
-  "name": "Curse of Lycanthropy 2",
-  "school": "Necromancy",
-  "descriptors": [],
-  "levels": {},
-  "domains": {
-   "Pestilence": 6
-  },
-  "components": [
-   "V",
-   "S",
-   "M",
-   "DF"
-  ],
-  "castingTime": "1 standard action",
-  "range": "Touch",
+  "target": "Humanoid touched",
   "duration": "Instantaneous",
   "savingThrow": "Fortitude negates",
   "spellResistance": "Yes",
@@ -25396,29 +25347,6 @@
   "description": "Summons Large monstrous spiders to fight for you.\n\nSummary only. Full text: Spell Compendium, p. 201.",
   "source": "Spell Compendium",
   "page": 201
- },
- {
-  "id": "tortoise-ac-shell",
-  "name": "Tortoise (AC) Shell",
-  "school": "Transmutation",
-  "descriptors": [],
-  "levels": {
-   "Drd": 6
-  },
-  "components": [
-   "V",
-   "S",
-   "DF"
-  ],
-  "castingTime": "1 standard action",
-  "range": "Touch",
-  "duration": "10 min./level",
-  "savingThrow": "None",
-  "spellResistance": "Yes (harmless)",
-  "summary": "Creature gains +6 natural armor, +1/three levels above 11th.",
-  "description": "Creature gains +6 natural armor, +1/three levels above 11th.\n\nSummary only. Full text: Complete Divine, p. 184.",
-  "source": "Complete Divine",
-  "page": 184
  },
  {
   "id": "vengeance-halo",
@@ -26468,9 +26396,12 @@
  },
  {
   "id": "crown-of-glory",
-  "name": "Crown Of Glory",
-  "school": "Evocation",
-  "descriptors": [],
+  "name": "Crown of Glory",
+  "school": "Enchantment",
+  "subschool": "Compulsion",
+  "descriptors": [
+   "Mind-Affecting"
+  ],
   "levels": {},
   "domains": {
    "Glory": 8,
@@ -26479,44 +26410,18 @@
   "components": [
    "V",
    "S",
-   "M",
-   "DF"
-  ],
-  "castingTime": "1 round",
-  "range": "120 ft.",
-  "duration": "1 min./level",
-  "savingThrow": "Will negates",
-  "spellResistance": "Yes",
-  "summary": "You gain +4 Charisma and enthrall those who hear you.",
-  "description": "You gain +4 Charisma and enthrall those who hear you.\n\nSummary only. Full text: SRD.",
-  "source": "SRD"
- },
- {
-  "id": "crown-of-glory-2",
-  "name": "Crown of Glory 2",
-  "school": "Enchantment",
-  "subschool": "Compulsion",
-  "descriptors": [
-   "Mind-Affecting"
-  ],
-  "levels": {},
-  "domains": {
-   "Glory": 8
-  },
-  "components": [
-   "V",
-   "S",
    "DF"
   ],
   "castingTime": "1 round",
   "range": "20 ft.",
+  "target": "You and one creature/level in a 20-ft.-radius burst centered on you",
   "duration": "1 min./level",
   "savingThrow": "Will negates (harmless)",
   "spellResistance": "Yes (harmless)",
   "summary": "You gain +4 Charisma and inspire your allies.",
-  "description": "You gain +4 Charisma and inspire your allies.\n\nSummary only. Full text: Spell Compendium, p. 55.",
+  "description": "You gain +4 Charisma and inspire your allies.\n\nSummary only. Full text: Spell Compendium, p. 56.",
   "source": "Spell Compendium",
-  "page": 55
+  "page": 56
  },
  {
   "id": "deadfall",

@@ -4942,8 +4942,8 @@
   "range": "Personal",
   "target": "You",
   "duration": "1 round/level",
-  "summary": "Remove increment-based penalties on ranged attacks.",
-  "description": "Remove increment-based penalties on ranged attacks.\n\nSummary only. Full text: Complete Mage.",
+  "summary": "+2 on dispel checks and counterspelling caster level checks; with Spellcraft ranks, recognize spells being cast.",
+  "description": "+2 on dispel checks and counterspelling caster level checks; with Spellcraft ranks, recognize spells being cast.\n\nSummary only. Full text: Complete Mage.",
   "source": "Complete Mage"
  },
  {
@@ -5847,10 +5847,11 @@
    "S"
   ],
   "castingTime": "1 round",
-  "range": "15 ft",
+  "range": "15 ft.",
   "effect": "15-ft.-radius sphere centered on you",
-  "duration": "1 minute/level",
+  "duration": "1 min./level",
   "savingThrow": "Will negates; see text",
+  "spellResistance": "Yes",
   "summary": "Creates a sphere of force that protects against force effects and keeps out incorporeal creatures.",
   "description": "Creates a sphere of force that protects against force effects and keeps out incorporeal creatures.\n\nSummary only. Full text: Spell Compendium, p. 98.",
   "source": "Spell Compendium",
@@ -12351,7 +12352,7 @@
  },
  {
   "id": "conjure-ice-beast-ii",
-  "name": "Conjure Ice Beast Ii",
+  "name": "Conjure Ice Beast II",
   "school": "Conjuration",
   "subschool": "Creation",
   "descriptors": [
@@ -13108,7 +13109,7 @@
  },
  {
   "id": "conjure-ice-beast-iii",
-  "name": "Conjure Ice Beast Iii",
+  "name": "Conjure Ice Beast III",
   "school": "Conjuration",
   "subschool": "Creation",
   "descriptors": [
@@ -13692,7 +13693,7 @@
  },
  {
   "id": "conjure-ice-beast-iv",
-  "name": "Conjure Ice Beast Iv",
+  "name": "Conjure Ice Beast IV",
   "school": "Conjuration",
   "subschool": "Creation",
   "descriptors": [
@@ -14670,7 +14671,7 @@
  },
  {
   "id": "conjure-ice-beast-vi",
-  "name": "Conjure Ice Beast Vi",
+  "name": "Conjure Ice Beast VI",
   "school": "Conjuration",
   "subschool": "Creation",
   "descriptors": [
@@ -14858,14 +14859,15 @@
    "DF"
   ],
   "castingTime": "1 standard action",
-  "range": "Touch Area/Effect/",
+  "range": "Touch",
   "target": "Living creature touched",
   "duration": "10 min./level",
   "savingThrow": "None",
   "spellResistance": "Yes (harmless)",
-  "summary": "Large shell provides cover or shelter.",
-  "description": "Large shell provides cover or shelter.\n\nSummary only. Full text: Complete Divine.",
-  "source": "Complete Divine"
+  "summary": "Creature gains +6 natural armor, +1/three levels above 11th.",
+  "description": "Creature gains +6 natural armor, +1/three levels above 11th.\n\nSummary only. Full text: Spell Compendium, p. 221.",
+  "source": "Spell Compendium",
+  "page": 221
  },
  {
   "id": "warp-destiny",
@@ -14929,7 +14931,7 @@
  },
  {
   "id": "conjure-ice-beast-vii",
-  "name": "Conjure Ice Beast Vii",
+  "name": "Conjure Ice Beast VII",
   "school": "Conjuration",
   "subschool": "Creation",
   "descriptors": [
@@ -15174,7 +15176,7 @@
  },
  {
   "id": "conjure-ice-beast-viii",
-  "name": "Conjure Ice Beast Viii",
+  "name": "Conjure Ice Beast VIII",
   "school": "Conjuration",
   "subschool": "Creation",
   "descriptors": [
@@ -15431,7 +15433,7 @@
  },
  {
   "id": "conjure-ice-beast-ix",
-  "name": "Conjure Ice Beast Ix",
+  "name": "Conjure Ice Beast IX",
   "school": "Conjuration",
   "subschool": "Creation",
   "descriptors": [
