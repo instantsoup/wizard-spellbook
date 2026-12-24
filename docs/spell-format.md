@@ -140,6 +140,19 @@ Sor/Wiz list first) and checks every level against those lists; it reports two k
 differences, *Mage's Lucubration* and *Mnemonic Enhancer*, where the Level line (wizard only)
 is used.
 
+Seventeen SRD spells come from other SRD chapters: the divine domains (*blacklight*,
+*bolt of glory*, *genesis*...) and psionic spells (*brain spider*, *glossolalia*...). They
+first arrived from spell lists as summaries; `scripts/fill-srd-text.ts` gives them their SRD
+text and moves them into `srd.json`. It keeps their levels and stat lines (checked against
+the books, Spell Compendium first), adds stat lines they lacked, and prints level differences:
+
+```bash
+node scripts/fill-srd-text.ts /tmp/srd
+```
+
+Both scripts share the Markdown parser in `scripts/lib/srd.ts`. Both were one-off steps:
+`srd.json` has since had corrections (`scripts/apply-corrections.ts`) that a rebuild would lose.
+
 ## Converting another spell list
 
 `scripts/convert-spell-list.ts` turns a third-party 3.5 spell list into this format. The

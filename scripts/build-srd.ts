@@ -10,8 +10,9 @@
 
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { SCHOOLS, slugify, validateSpellFile, type ClassCode, type School, type SpellRecord } from '../src/data/spell-schema.ts'
-import { addLevel, isEmpty, levelFields, parseLevelText, type LevelInfo } from './lib/classes.ts'
+import { validateSpellFile, type ClassCode, type SpellRecord } from '../src/data/spell-schema.ts'
+import { addLevel, isEmpty, levelFields, type LevelInfo } from './lib/classes.ts'
+import { parseFile, unescape, type ParsedSpell } from './lib/srd.ts'
 
 type Spell = SpellRecord
 
@@ -20,149 +21,6 @@ const outFile = process.argv[3] ?? 'public/data/spells/srd.json'
 if (!srcDir) {
   console.error('usage: node scripts/build-srd.ts <srd-v3.5-md/spells dir> [out.json]')
   process.exit(1)
-}
-
-const unescape = (s: string) => s.replace(/\\([[\]()*_#\\-])/g, '$1').trim()
-
-// "**Label:** value" lines in the stat block
-const FIELD_MAP: Record<string, keyof Spell> = {
-  'Components': 'components',
-  'Component': 'components',
-  'Casting Time': 'castingTime',
-  'Range': 'range',
-  'Target': 'target',
-  'Targets': 'target',
-  'Area': 'area',
-  'Effect': 'effect',
-  'Duration': 'duration',
-  'Saving Throw': 'savingThrow',
-  'Spell Resistance': 'spellResistance',
-}
-// Combined labels are stored in `target` with the original label kept.
-const COMBINED_TARGET_LABELS = new Set([
-  'Target or Targets',
-  'Target, Effect, or Area',
-  'Target or Area',
-  'Area or Target',
-  'Target/Effect',
-])
-
-// "_Label:_ text" paragraphs pulled out of the description
-const COMPONENT_PARAGRAPHS: Record<string, 'materialComponent' | 'focus' | 'xpCost'> = {
-  'Material Component': 'materialComponent',
-  'Arcane Material Component': 'materialComponent',
-  'Focus': 'focus',
-  'Arcane Focus': 'focus',
-  'Wizard, Sorcerer, or Bard Focus': 'focus',
-  'Focus (Trigger Object Only)': 'focus',
-  'XP Cost': 'xpCost',
-}
-
-function parseSchoolLine(line: string) {
-  // e.g. "Conjuration (Creation) \[Acid\]", "Illusion (Glamer)", "Evocation \[Fire, see text\]"
-  const text = unescape(line)
-  const m = text.match(/^([A-Za-z]+)\s*(?:\(([^)]+)\))?\s*(?:\[([^\]]+)\])?/)
-  if (!m) throw new Error(`cannot parse school line: ${line}`)
-  const school = m[1] as School
-  if (!SCHOOLS.includes(school)) throw new Error(`unknown school "${m[1]}" in: ${line}`)
-  return {
-    school,
-    subschool: m[2]?.trim(),
-    descriptors: m[3] ? m[3].split(',').map((d) => d.trim()).filter(Boolean) : [],
-  }
-}
-
-
-function parseComponents(text: string): string[] {
-  return text
-    .split(',')
-    .map((c) => c.trim().replace(/\/.*$/, '')) // "M/DF" -> "M"
-    .map((c) => c.replace(/\s.*$/, ''))
-    .filter((c) => ['V', 'S', 'M', 'F', 'DF', 'XP'].includes(c))
-    .filter((c, i, all) => all.indexOf(c) === i)
-}
-
-type ParsedSpell = Spell & { info: LevelInfo }
-
-function parseSpellBlock(name: string, lines: string[]): ParsedSpell | undefined {
-  const paragraphs = lines
-    .join('\n')
-    .split(/\n\s*\n/)
-    .map((p) => p.trim())
-    .filter(Boolean)
-
-  const levelPara = paragraphs.find((p) => p.startsWith('**Level:**'))
-  if (!levelPara) return undefined
-  // Some spells are wizard-only ("Wiz 6"); spells off every core list are kept for lookups.
-  const info = parseLevelText(unescape(levelPara.replace('**Level:**', '')))
-
-  const { school, subschool, descriptors } = parseSchoolLine(paragraphs[0])
-  const spell: ParsedSpell = {
-    id: slugify(name),
-    name,
-    school,
-    ...(subschool ? { subschool } : {}),
-    descriptors: descriptors.map((d) => d.replace(/_/g, '')),
-    info,
-    components: [],
-    description: '',
-    source: 'SRD',
-  }
-
-  const description: string[] = []
-  for (const p of paragraphs.slice(1)) {
-    const field = p.match(/^\*\*([^*]+):\*\*\s*([\s\S]*)$/)
-    if (field) {
-      const [, label, value] = field
-      const v = unescape(value)
-      if (label === 'Level') continue
-      if (FIELD_MAP[label] === 'components') spell.components = parseComponents(v)
-      else if (FIELD_MAP[label]) (spell as unknown as Record<string, string>)[FIELD_MAP[label]] = v
-      else if (COMBINED_TARGET_LABELS.has(label)) {
-        spell.target = v
-        spell.targetLabel = label
-      } else description.push(p) // unusual labels stay in the text
-      continue
-    }
-    const comp = p.match(/^_([^_]+):_\s*([\s\S]*)$/)
-    if (comp && COMPONENT_PARAGRAPHS[comp[1]]) {
-      const key = COMPONENT_PARAGRAPHS[comp[1]]
-      const text = comp[2].trim()
-      spell[key] = spell[key] ? `${spell[key]}\n\n${text}` : text
-      continue
-    }
-    description.push(p)
-  }
-  spell.description = description.join('\n\n')
-  return spell
-}
-
-function parseFile(md: string): ParsedSpell[] {
-  const spells: ParsedSpell[] = []
-  let name: string | undefined
-  let buf: string[] = []
-  const flush = () => {
-    if (name) {
-      const s = parseSpellBlock(name, buf)
-      if (s) spells.push(s)
-    }
-  }
-  for (const line of md.split('\n')) {
-    const h = line.match(/^## (.+)$/)
-    if (h) {
-      flush()
-      name = unescape(h[1])
-      buf = []
-    } else if (/^# /.test(line)) {
-      flush()
-      name = undefined
-      buf = []
-    } else if (name) {
-      buf.push(line)
-    }
-  }
-  flush()
-  return spells
 }
 
 const files = readdirSync(srcDir).filter((f) => /^spells-.*\.md$/.test(f)).sort()

@@ -5597,34 +5597,6 @@
   "target": "You"
  },
  {
-  "id": "blacklight",
-  "name": "Blacklight",
-  "school": "Evocation",
-  "descriptors": [
-   "Darkness"
-  ],
-  "levels": {
-   "Sor": 3,
-   "Wiz": 3
-  },
-  "domains": {
-   "Darkness": 3
-  },
-  "components": [
-   "V",
-   "S",
-   "M"
-  ],
-  "castingTime": "1 standard action",
-  "range": "Close (25 ft. + 5 ft./2 levels)",
-  "duration": "1 round/level (D)",
-  "savingThrow": "Will negates or none (object)",
-  "spellResistance": "Yes or no (object)",
-  "summary": "Creates a 20-ft. radius of supernatural darkness you can see through.",
-  "description": "Creates a 20-ft. radius of supernatural darkness you can see through.\n\nSummary only. Full text: SRD.",
-  "source": "SRD"
- },
- {
   "id": "blade-of-pain-and-fear",
   "name": "Blade of Pain and Fear",
   "school": "Evocation",
@@ -7601,34 +7573,6 @@
   "effect": "Animated stone arm"
  },
  {
-  "id": "telepathic-bond-lesser",
-  "name": "Telepathic Bond, Lesser",
-  "school": "Divination",
-  "descriptors": [
-   "Mind-Affecting"
-  ],
-  "levels": {
-   "Clr": 3,
-   "Sor": 3,
-   "Wiz": 3
-  },
-  "domains": {
-   "Mind": 3
-  },
-  "components": [
-   "V",
-   "S"
-  ],
-  "castingTime": "1 standard action",
-  "range": "30 ft.",
-  "duration": "10 min./level",
-  "savingThrow": "None",
-  "spellResistance": "No",
-  "summary": "As telepathic bond, but you and one other creature.",
-  "description": "As telepathic bond, but you and one other creature.\n\nSummary only. Full text: SRD.",
-  "source": "SRD"
- },
- {
   "id": "tongue-serpents",
   "name": "Tongue Serpents",
   "school": "Transmutation",
@@ -8563,29 +8507,6 @@
   "source": "Spell Compendium",
   "page": 73,
   "target": "You"
- },
- {
-  "id": "dweomer-of-transference",
-  "name": "Dweomer of Transference",
-  "school": "Evocation",
-  "descriptors": [],
-  "levels": {
-   "Clr": 4,
-   "Sor": 4,
-   "Wiz": 4
-  },
-  "components": [
-   "V",
-   "S"
-  ],
-  "castingTime": "1 minute",
-  "range": "Close (25 ft. + 5 ft./2 levels)",
-  "duration": "1 round/level",
-  "savingThrow": "Will negates (harmless)",
-  "spellResistance": "Yes (harmless)",
-  "summary": "Convert spellcasting into psionic power points.",
-  "description": "Convert spellcasting into psionic power points.\n\nSummary only. Full text: SRD.",
-  "source": "SRD"
  },
  {
   "id": "enduring-flight",
@@ -11028,30 +10949,6 @@
   "effect": "Ray"
  },
  {
-  "id": "psychic-turmoil",
-  "name": "Psychic Turmoil",
-  "school": "Abjuration",
-  "descriptors": [],
-  "levels": {
-   "Clr": 5,
-   "Sor": 5,
-   "Wiz": 5
-  },
-  "components": [
-   "V",
-   "S",
-   "M"
-  ],
-  "castingTime": "1 standard action",
-  "range": "Close (25 ft. + 5 ft./2 levels)",
-  "duration": "1 round/level",
-  "savingThrow": "Will partial; see text",
-  "spellResistance": "Yes",
-  "summary": "Invisible field leeches psionic power points away.",
-  "description": "Invisible field leeches psionic power points away.\n\nSummary only. Full text: SRD.",
-  "source": "SRD"
- },
- {
   "id": "reciprocal-gyre",
   "name": "Reciprocal Gyre",
   "school": "Abjuration",
@@ -12247,31 +12144,6 @@
   "target": "One living creature"
  },
  {
-  "id": "hardening",
-  "name": "Hardening",
-  "school": "Transmutation",
-  "descriptors": [],
-  "levels": {
-   "Sor": 6,
-   "Wiz": 6
-  },
-  "domains": {
-   "Artifice": 7
-  },
-  "components": [
-   "V",
-   "S"
-  ],
-  "castingTime": "1 standard action",
-  "range": "Touch",
-  "duration": "Permanent",
-  "savingThrow": "None",
-  "spellResistance": "Yes (object)",
-  "summary": "Permanently make an object's hardness improve.",
-  "description": "Permanently make an object's hardness improve.\n\nSummary only. Full text: SRD.",
-  "source": "SRD"
- },
- {
   "id": "howling-chain",
   "name": "Howling Chain",
   "school": "Evocation",
@@ -12448,27 +12320,6 @@
   "source": "Spell Compendium",
   "page": 137,
   "target": "One creature"
- },
- {
-  "id": "mental-pinnacle",
-  "name": "Mental Pinnacle",
-  "school": "Transmutation",
-  "descriptors": [],
-  "levels": {
-   "Sor": 6,
-   "Wiz": 6
-  },
-  "components": [
-   "V",
-   "S",
-   "M"
-  ],
-  "castingTime": "1 standard action",
-  "range": "Personal",
-  "duration": "1 round/level",
-  "summary": "You gain the mental powers of a psion.",
-  "description": "You gain the mental powers of a psion.\n\nSummary only. Full text: SRD.",
-  "source": "SRD"
  },
  {
   "id": "necrotic-eruption",
@@ -13625,30 +13476,6 @@
   "effect": "Magical eye"
  },
  {
-  "id": "psychic-turmoil-greater",
-  "name": "Psychic Turmoil, Greater",
-  "school": "Abjuration",
-  "descriptors": [],
-  "levels": {
-   "Clr": 7,
-   "Sor": 7,
-   "Wiz": 7
-  },
-  "components": [
-   "V",
-   "S",
-   "M"
-  ],
-  "castingTime": "1 standard action",
-  "range": "Close (25 ft. + 5 ft./2 levels)",
-  "duration": "1 round/level",
-  "savingThrow": "Will partial; see text",
-  "spellResistance": "Yes",
-  "summary": "As psychic turmoil, but you gain power points as temporary hit points.",
-  "description": "As psychic turmoil, but you gain power points as temporary hit points.\n\nSummary only. Full text: SRD.",
-  "source": "SRD"
- },
- {
   "id": "rebuke-final",
   "name": "Rebuke, Final",
   "school": "Enchantment",
@@ -14316,33 +14143,6 @@
   "source": "Spell Compendium",
   "page": 132,
   "effect": "Ring of electricity"
- },
- {
-  "id": "maddening-scream",
-  "name": "Maddening Scream",
-  "school": "Enchantment",
-  "subschool": "Compulsion",
-  "descriptors": [
-   "Mind-Affecting"
-  ],
-  "levels": {
-   "Sor": 8,
-   "Wiz": 8
-  },
-  "domains": {
-   "Madness": 8
-  },
-  "components": [
-   "V"
-  ],
-  "castingTime": "1 standard action",
-  "range": "Touch",
-  "duration": "1d4+1 rounds",
-  "savingThrow": "None",
-  "spellResistance": "Yes",
-  "summary": "Subject has -4 AC, no shield, Reflex save on 20 only.",
-  "description": "Subject has -4 AC, no shield, Reflex save on 20 only.\n\nSummary only. Full text: SRD.",
-  "source": "SRD"
  },
  {
   "id": "maddening-whispers",
@@ -18798,26 +18598,6 @@
   "page": 99
  },
  {
-  "id": "glossolalia",
-  "name": "Glossolalia",
-  "school": "Evocation",
-  "descriptors": [],
-  "levels": {
-   "Brd": 2
-  },
-  "components": [
-   "V"
-  ],
-  "castingTime": "1 standard action",
-  "range": "60 ft.",
-  "duration": "Instantaneous",
-  "savingThrow": "Fortitude partial; see text",
-  "spellResistance": "Yes",
-  "summary": "Cone-shaped shriek distracts smart foes, makes concentrating difficult.",
-  "description": "Cone-shaped shriek distracts smart foes, makes concentrating difficult.\n\nSummary only. Full text: SRD.",
-  "source": "SRD"
- },
- {
   "id": "grace",
   "name": "Grace",
   "school": "Transmutation",
@@ -19611,30 +19391,6 @@
   "description": "Allies gain additional +2 bonus on attack rolls and +1d6 additional damage against flanked foes.\n\nSummary only. Full text: Spell Compendium, p. 218.",
   "source": "Spell Compendium",
   "page": 218
- },
- {
-  "id": "touch-of-madness",
-  "name": "Touch of Madness",
-  "school": "Enchantment",
-  "descriptors": [
-   "Mind-Affecting"
-  ],
-  "levels": {},
-  "domains": {
-   "Madness": 2
-  },
-  "components": [
-   "V",
-   "S"
-  ],
-  "castingTime": "1 standard action",
-  "range": "Touch",
-  "duration": "1 round/level",
-  "savingThrow": "Will negates",
-  "spellResistance": "Yes",
-  "summary": "Dazes one creature for 1 round/level.",
-  "description": "Dazes one creature for 1 round/level.\n\nSummary only. Full text: SRD.",
-  "source": "SRD"
  },
  {
   "id": "train-animal",
@@ -22107,31 +21863,6 @@
   "page": 116
  },
  {
-  "id": "armor-of-darkness",
-  "name": "Armor of Darkness",
-  "school": "Abjuration",
-  "descriptors": [
-   "Darkness"
-  ],
-  "levels": {},
-  "domains": {
-   "Darkness": 4
-  },
-  "components": [
-   "V",
-   "S",
-   "DF"
-  ],
-  "castingTime": "1 standard action",
-  "range": "Touch",
-  "duration": "10 min./level",
-  "savingThrow": "Will negates (harmless)",
-  "spellResistance": "Yes (harmless)",
-  "summary": "Shroud grants deflection bonus, darkvision, and other effects.",
-  "description": "Shroud grants deflection bonus, darkvision, and other effects.\n\nSummary only. Full text: SRD.",
-  "source": "SRD"
- },
- {
   "id": "aspect-of-the-earth-hunter",
   "name": "Aspect of the Earth Hunter",
   "school": "Transmutation",
@@ -23499,32 +23230,6 @@
   "page": 35
  },
  {
-  "id": "bolts-of-bedevilment",
-  "name": "Bolts of Bedevilment",
-  "school": "Enchantment",
-  "descriptors": [
-   "Mind-Affecting"
-  ],
-  "levels": {
-   "Brd": 5
-  },
-  "domains": {
-   "Madness": 5
-  },
-  "components": [
-   "V",
-   "S"
-  ],
-  "castingTime": "1 standard action",
-  "range": "Medium (100 ft. + 10 ft./level)",
-  "duration": "1 round/level",
-  "savingThrow": "Will negates",
-  "spellResistance": "Yes",
-  "summary": "One ray/round, dazes 1d3 rounds.",
-  "description": "One ray/round, dazes 1d3 rounds.\n\nSummary only. Full text: SRD.",
-  "source": "SRD"
- },
- {
   "id": "chaavs-laugh",
   "name": "Chaav's Laugh",
   "school": "Enchantment",
@@ -24637,34 +24342,6 @@
   "page": 33
  },
  {
-  "id": "bolt-of-glory",
-  "name": "Bolt of Glory",
-  "school": "Evocation",
-  "descriptors": [
-   "Positive",
-   "Good"
-  ],
-  "levels": {
-   "Clr": 6
-  },
-  "domains": {
-   "Glory": 6
-  },
-  "components": [
-   "V",
-   "S",
-   "DF"
-  ],
-  "castingTime": "1 standard action",
-  "range": "Close (25 ft. + 5 ft./2 levels)",
-  "duration": "Instantaneous",
-  "savingThrow": "None",
-  "spellResistance": "Yes",
-  "summary": "Positive energy ray deals extra damage to evil outsiders and undead.",
-  "description": "Positive energy ray deals extra damage to evil outsiders and undead.\n\nSummary only. Full text: SRD.",
-  "source": "SRD"
- },
- {
   "id": "celestial-blood",
   "name": "Celestial Blood",
   "school": "Abjuration",
@@ -25545,34 +25222,6 @@
   "description": "2d6 Constitution damage to subjects.\n\nSummary only. Full text: Spell Compendium, p. 33.",
   "source": "Spell Compendium",
   "page": 33
- },
- {
-  "id": "brain-spider",
-  "name": "Brain Spider",
-  "school": "Divination",
-  "descriptors": [
-   "Mind-Affecting"
-  ],
-  "levels": {
-   "Clr": 7
-  },
-  "domains": {
-   "Mind": 7
-  },
-  "components": [
-   "V",
-   "S",
-   "M",
-   "DF"
-  ],
-  "castingTime": "1 round",
-  "range": "Long (400 ft. + 40 ft./level)",
-  "duration": "1 min./level",
-  "savingThrow": "Will negates",
-  "spellResistance": "Yes",
-  "summary": "Listen to thoughts of up to eight other creatures.",
-  "description": "Listen to thoughts of up to eight other creatures.\n\nSummary only. Full text: SRD.",
-  "source": "SRD"
  },
  {
   "id": "consumptive-field-greater",
@@ -26773,52 +26422,6 @@
   "page": 209
  },
  {
-  "id": "surelife",
-  "name": "Surelife",
-  "school": "Abjuration",
-  "descriptors": [],
-  "levels": {},
-  "domains": {
-   "Repose": 8
-  },
-  "components": [
-   "V",
-   "S",
-   "M"
-  ],
-  "castingTime": "1 round",
-  "range": "Personal",
-  "duration": "1 min./level",
-  "summary": "Protects you from one kind of certain death.",
-  "description": "Protects you from one kind of certain death.\n\nSummary only. Full text: SRD.",
-  "source": "SRD"
- },
- {
-  "id": "true-creation",
-  "name": "True Creation",
-  "school": "Conjuration",
-  "subschool": "Creation",
-  "descriptors": [],
-  "levels": {},
-  "domains": {
-   "Artifice": 8,
-   "Creation": 8
-  },
-  "components": [
-   "V",
-   "S",
-   "XP"
-  ],
-  "castingTime": "10 minutes",
-  "range": "0 ft.",
-  "duration": "Instantaneous",
-  "savingThrow": "None",
-  "spellResistance": "No",
-  "summary": "Create nonmagical, unattended object of any sort of matter.",
-  "description": "Create nonmagical, unattended object of any sort of matter.\n\nSummary only. Full text: SRD.",
-  "source": "SRD"
- },
- {
   "id": "true-domination",
   "name": "True Domination",
   "school": "Enchantment",
@@ -27048,31 +26651,6 @@
   "description": "As fantastic machine, but creates a more powerful construct.\n\nSummary only. Full text: Spell Compendium, p. 89.",
   "source": "Spell Compendium",
   "page": 89
- },
- {
-  "id": "genesis",
-  "name": "Genesis",
-  "school": "Conjuration",
-  "subschool": "Creation",
-  "descriptors": [],
-  "levels": {},
-  "domains": {
-   "Creation": 9
-  },
-  "components": [
-   "V",
-   "S",
-   "M",
-   "XP"
-  ],
-  "castingTime": "1 week (8 hours/day)",
-  "range": "180 ft.",
-  "duration": "Instantaneous",
-  "savingThrow": "None",
-  "spellResistance": "No",
-  "summary": "Create a demi-plane.",
-  "description": "Create a demi-plane.\n\nSummary only. Full text: SRD.",
-  "source": "SRD"
  },
  {
   "id": "hunters-of-hades",

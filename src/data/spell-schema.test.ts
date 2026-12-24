@@ -75,14 +75,15 @@ describe('bundled SRD data', () => {
   it('has the 19 PHB wizard cantrips and wizard-only spells', () => {
     const wiz = spellsForClass(srd, 'Wiz')
     expect(wiz.filter((s) => s.level === 0)).toHaveLength(19)
-    expect(wiz).toHaveLength(377)
+    // 377 from the spell chapters, 8 from the divine and psionic chapters (scripts/fill-srd-text.ts)
+    expect(wiz).toHaveLength(385)
     const byId = new Map(srd.map((s: SpellRecord) => [s.id, s]))
     expect(byId.get('mages-lucubration')).toMatchObject({ levels: { Wiz: 6 } })
     expect(byId.get('fireball')).toMatchObject({ levels: { Sor: 3, Wiz: 3 } })
   })
   it('has every core class list and the cleric domains', () => {
     const count = (c: ClassCode) => spellsForClass(srd, c).length
-    expect([count('Brd'), count('Clr'), count('Drd'), count('Pal'), count('Rgr')]).toEqual([164, 231, 169, 45, 51])
+    expect([count('Brd'), count('Clr'), count('Drd'), count('Pal'), count('Rgr')]).toEqual([166, 237, 169, 45, 51])
     const byId = new Map(srd.map((s: SpellRecord) => [s.id, s]))
     expect(byId.get('cure-light-wounds')).toMatchObject({ levels: { Brd: 1, Clr: 1, Drd: 1, Pal: 1, Rgr: 2 }, domains: { Healing: 1 } })
     expect(byId.get('dispel-magic')).toMatchObject({ levels: { Brd: 3, Clr: 3, Drd: 4, Sor: 3, Wiz: 3 }, domains: { Magic: 3 } })

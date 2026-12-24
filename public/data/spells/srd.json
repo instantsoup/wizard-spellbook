@@ -683,6 +683,32 @@
     "summary": "As _arcane sight_, but also reveals magic effects on creatures and objects."
   },
   {
+    "id": "armor-of-darkness",
+    "name": "Armor of Darkness",
+    "school": "Abjuration",
+    "descriptors": [
+      "Darkness"
+    ],
+    "levels": {},
+    "domains": {
+      "Darkness": 4
+    },
+    "components": [
+      "V",
+      "S",
+      "DF"
+    ],
+    "castingTime": "1 standard action",
+    "range": "Touch",
+    "duration": "10 min./level",
+    "savingThrow": "Will negates (harmless)",
+    "spellResistance": "Yes (harmless)",
+    "summary": "Shroud grants deflection bonus, darkvision, and other effects.",
+    "description": "The spell envelops the warded creature in a shroud of shadows. The shroud can, if the caster desires, conceal the wearer’s features. In any case, it grants the recipient a +3 deflection bonus to Armor Class plus an additional +1 for every four caster levels (maximum bonus +8). The subject can see through the armor as if it did not exist and is also afforded darkvision with a range of 60 feet. Finally, the subject gains a +2 bonus on saving throws against any holy, good, or light spells or effects.Undead creatures that are subjects of _armor of darkness_ also gain +4 turn resistance.",
+    "source": "SRD",
+    "target": "Creature touched"
+  },
+  {
     "id": "astral-projection",
     "name": "Astral Projection",
     "school": "Necromancy",
@@ -1025,6 +1051,35 @@
     "summary": "Tentacles grapple all within 20 ft. spread."
   },
   {
+    "id": "blacklight",
+    "name": "Blacklight",
+    "school": "Evocation",
+    "descriptors": [
+      "Darkness"
+    ],
+    "levels": {
+      "Sor": 3,
+      "Wiz": 3
+    },
+    "domains": {
+      "Darkness": 3
+    },
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
+    "castingTime": "1 standard action",
+    "range": "Close (25 ft. + 5 ft./2 levels)",
+    "duration": "1 round/level (D)",
+    "savingThrow": "Will negates or none (object)",
+    "spellResistance": "Yes or no (object)",
+    "summary": "Creates a 20-ft. radius of supernatural darkness you can see through.",
+    "description": "The caster creates an area of total darkness. The darkness is impenetrable to normal vision and darkvision, but the caster can see normally within the blacklit area. Creatures outside the spell’s area, even the caster, cannot see through it.\n\nThe spell can be cast on a point in space, but the effect is stationary cast on a mobile object. A character can cast the spell on a creature, and the effect then radiates from the creature and moves as it moves. Unattended objects and points in space do not get saving throws or benefit from spell resistance.\n\n_Blacklight_ counters or dispels any light spell of equal or lower level. The 3rd-level cleric spell _daylight_ counters or dispels _blacklight._",
+    "source": "SRD",
+    "area": "A 20-ft.-radius emanation centered on a creature, object, or point in space"
+  },
+  {
     "id": "blade-barrier",
     "name": "Blade Barrier",
     "school": "Evocation",
@@ -1248,6 +1303,92 @@
     "savingThrow": "Will negates (harmless)",
     "spellResistance": "Yes (harmless)",
     "summary": "Attacks miss subject 20% of the time."
+  },
+  {
+    "id": "bolt-of-glory",
+    "name": "Bolt of Glory",
+    "school": "Evocation",
+    "descriptors": [
+      "Positive",
+      "Good"
+    ],
+    "levels": {
+      "Clr": 6
+    },
+    "domains": {
+      "Glory": 6
+    },
+    "components": [
+      "V",
+      "S",
+      "DF"
+    ],
+    "castingTime": "1 standard action",
+    "range": "Close (25 ft. + 5 ft./2 levels)",
+    "duration": "Instantaneous",
+    "savingThrow": "None",
+    "spellResistance": "Yes",
+    "summary": "Positive energy ray deals extra damage to evil outsiders and undead.",
+    "description": "This spell projects a bolt of energy from the Positive Energy Plane against one creature. The caster must succeed at a ranged touch attack to strike the target. A creature struck suffers varying damage, depending on its nature and home plane of existence:\n\n<table data-debug=\"no-caption\" class=\"full-width-table\"><tbody><tr><th>Creature’s Origin/Nature</th><th>Damage</th><th>Maximum Value</th></tr><tr><td>Material Plane, Elemental Plane, neutral outsider</td><td>1d6/2 levels</td><td>7d6</td></tr><tr><td>Negative Energy Plane, evil outsider, undead creature</td><td>1d6/level</td><td>15d6</td></tr><tr><td>Positive Energy Plane, good outsider</td><td>—</td><td>—</td></tr></tbody></table>",
+    "source": "SRD",
+    "effect": "Ray"
+  },
+  {
+    "id": "bolts-of-bedevilment",
+    "name": "Bolts of Bedevilment",
+    "school": "Enchantment",
+    "descriptors": [
+      "Mind-Affecting"
+    ],
+    "levels": {
+      "Brd": 5
+    },
+    "domains": {
+      "Madness": 5
+    },
+    "components": [
+      "V",
+      "S"
+    ],
+    "castingTime": "1 standard action",
+    "range": "Medium (100 ft. + 10 ft./level)",
+    "duration": "1 round/level",
+    "savingThrow": "Will negates",
+    "spellResistance": "Yes",
+    "summary": "One ray/round, dazes 1d3 rounds.",
+    "description": "This spell grants the caster the ability to make one ray attack per round. The ray dazes one living creature, clouding its mind so that it takes no action for 1d3 rounds. The creature is not stunned (so attackers get no special advantage against it), but it can’t move, cast spells, use mental abilities, and so on.",
+    "source": "SRD",
+    "effect": "Ray"
+  },
+  {
+    "id": "brain-spider",
+    "name": "Brain Spider",
+    "school": "Divination",
+    "descriptors": [
+      "Mind-Affecting"
+    ],
+    "levels": {
+      "Clr": 8
+    },
+    "domains": {
+      "Mind": 7
+    },
+    "components": [
+      "V",
+      "S",
+      "M",
+      "DF"
+    ],
+    "castingTime": "1 round",
+    "range": "Long (400 ft. + 40 ft./level)",
+    "duration": "1 min./level",
+    "savingThrow": "Will negates",
+    "spellResistance": "Yes",
+    "summary": "Listen to thoughts of up to eight other creatures.",
+    "description": "This spell allows you to eavesdrop as a standard action on the thoughts of up to eight other creatures at once, hearing as desired:\n\n- Individual trains of thought in whatever order you desire.\n- Information from all minds about one particular topic, thing, or being, one nugget of information per caster level.\n- A study of the thoughts and memories of one creature of the group in detail.\n\nOnce per round, if you do not perform a detailed study of one creature’s mind, you can attempt (as a standard action) to implant a _suggestion_ in the mind of any one of the affected creatures. The creature can make another Will saving throw to resist the _suggestion,_ using the save DC of the _brain spider_ spell. (Creatures with special resistance to enchantment spells can use this resistance to keep from being affected by the _suggestion._) Success on this saving throw does not negate the other effects of the _brain spider_ spell for that creature.\n\nYou can affect all intelligent beings of your choice within range (up to the limit of eight), beginning with known or named beings. Language is not a barrier, and you need not personally know the beings The spell cannot reach those who make a successful Will save.",
+    "source": "SRD",
+    "target": "Up to eight living creatures",
+    "materialComponent": "A spider of any size or kind. It can be dead, but must still have all eight legs."
   },
   {
     "id": "break-enchantment",
@@ -4439,6 +4580,30 @@
     "summary": "Sends message to anyone sleeping."
   },
   {
+    "id": "dweomer-of-transference",
+    "name": "Dweomer of Transference",
+    "school": "Evocation",
+    "descriptors": [],
+    "levels": {
+      "Clr": 4,
+      "Sor": 4,
+      "Wiz": 4
+    },
+    "components": [
+      "V",
+      "S"
+    ],
+    "castingTime": "1 minute",
+    "range": "Close (25 ft. + 5 ft./2 levels)",
+    "duration": "1 round/level",
+    "savingThrow": "Will negates (harmless)",
+    "spellResistance": "Yes (harmless)",
+    "summary": "Convert spellcasting into psionic power points.",
+    "description": "With this spell, you form a radiating corona around the head of a psionic ally, then convert some of your spells into psionic power points. When you finish casting _dweomer of transference,_ a red-orange glow surrounds the psionic creature’s head. For the duration of the spell, any spells cast at the subject don’t have their usual effect, instead converting themselves harmlessly into psionic energy that the subject can use as energy for psionic powers. You can cast any spell you like at the subject, even area spells, effect spells, and spells for whom the subject would ordinarily not be a legitimate target. The spells don’t do anything other than provide the subject with power points, but you must still cast them normally, obeying the component and range requirements listed in the description of each spell.\n\nFor each spell you cast into the _dweomer of transference,_ the psionic creature gets temporary power points, according to the following table. The transference isn’t perfectly efficient. The temporary power points acquired through a _dweomer of transference_ dissipate after 1 hour if they haven’t already been spent.\n\n<table data-debug=\"no-caption\" class=\"half-width-table\"><tbody><tr><th>Spell Level</th><th>Power Points Acquired</th></tr><tr><td>0</td><td>0</td></tr><tr><td>1st</td><td>1</td></tr><tr><td>2nd</td><td>2</td></tr><tr><td>3rd</td><td>4</td></tr><tr><td>4th</td><td>6</td></tr><tr><td>5th</td><td>8</td></tr><tr><td>6th</td><td>10</td></tr><tr><td>7th</td><td>12</td></tr><tr><td>8th</td><td>14</td></tr><tr><td>9th</td><td>16</td></tr></tbody></table>",
+    "source": "SRD",
+    "target": "One willing psionic creature"
+  },
+  {
     "id": "eagles-splendor",
     "name": "Eagle’s Splendor",
     "school": "Transmutation",
@@ -5903,6 +6068,33 @@
     "summary": "As _lesser geas,_ plus it affects any creature."
   },
   {
+    "id": "genesis",
+    "name": "Genesis",
+    "school": "Conjuration",
+    "subschool": "Creation",
+    "descriptors": [],
+    "levels": {},
+    "domains": {
+      "Creation": 9
+    },
+    "components": [
+      "V",
+      "S",
+      "M",
+      "XP"
+    ],
+    "castingTime": "1 week (8 hours/day)",
+    "range": "180 ft.",
+    "duration": "Instantaneous",
+    "savingThrow": "None",
+    "spellResistance": "No",
+    "summary": "Create a demi-plane.",
+    "description": "This spell creates an immobile, finite plane with limited access—a demi-plane.\n\nDemiplanes created by this power are very small, minor planes. A character can cast this spell only on the Ethereal Plane. When he or she casts it, a local density fluctuation precipitates the creation of a demiplane. At first, the demiplane grows at a rate of a 1-foot-radius per day to an initial maximum radius of 180 feet as the fledgling plane draws substance from surrounding ethereal vapors and protomatter or astral ectoplasm.\n\nThe character determines the environment in the demiplane when he or she first casts \\_genesis,\\_reflecting most any desire he or she can visualize. The caster determines factors such as atmosphere, water, temperature, and the shape of the general terrain. However, the spell cannot create life, nor can it create construction. If desired, these must be brought in by some other fashion.\n\nOnce the basic demiplane reaches its maximum size, the character can continue to cast this spell to enlarge the demiplane if he or she is inside the boundaries of the demiplane. In such a case, the radiusof the demiplane increases by 60 feet for each subsequent casting.\n\nIf the spell is cast again while outside an existing demi-plane, the casting creates a separate bubble that does not touch or overlap any previously created demiplane.",
+    "source": "SRD",
+    "effect": "A demiplane on the Ethereal Plane centered on your location",
+    "xpCost": "5,000 XP."
+  },
+  {
     "id": "gentle-repose",
     "name": "Gentle Repose",
     "school": "Necromancy",
@@ -6099,6 +6291,27 @@
     "spellResistance": "No",
     "materialComponent": "A glass or crystal bead that shatters at the expiration of the spell.",
     "summary": "Stops 1st- through 3rd-level spell effects."
+  },
+  {
+    "id": "glossolalia",
+    "name": "Glossolalia",
+    "school": "Evocation",
+    "descriptors": [],
+    "levels": {
+      "Brd": 2
+    },
+    "components": [
+      "V"
+    ],
+    "castingTime": "1 standard action",
+    "range": "60 ft.",
+    "duration": "Instantaneous",
+    "savingThrow": "Fortitude partial; see text",
+    "spellResistance": "Yes",
+    "summary": "Cone-shaped shriek distracts smart foes, makes concentrating difficult.",
+    "description": "You utter shrieks of nonsense and gibberish that thinking creatures find distracting and confusing. The spell affects only creatures with Intelligence scores of 3 or higher. Any such creatures within the spell’s area must succeed on Fortitude saves or be stunned for 1 round (if they have Intelligence scores of 20 or higher), dazed for 1 round (if they have Intelligence scores between 10 and 19), or shaken for 1 round (if they have Intelligence scores between 3 and 9). In addition, a creature within the spell’s area loses any psionic focus it might have had and takes a –4 penalty on Concentration checks for 1 round. These effects happen whether or not the creature succeeded on its save.",
+    "source": "SRD",
+    "area": "Cone-shaped burst"
   },
   {
     "id": "glyph-of-warding",
@@ -6411,6 +6624,32 @@
     "spellResistance": "Yes",
     "materialComponent": "A pinch of sulfur and powdered garlic.",
     "summary": "Immobilizes undead for 1 round/level."
+  },
+  {
+    "id": "hardening",
+    "name": "Hardening",
+    "school": "Transmutation",
+    "descriptors": [],
+    "levels": {
+      "Sor": 6,
+      "Wiz": 6
+    },
+    "domains": {
+      "Artifice": 7
+    },
+    "components": [
+      "V",
+      "S"
+    ],
+    "castingTime": "1 standard action",
+    "range": "Touch",
+    "duration": "Permanent",
+    "savingThrow": "None",
+    "spellResistance": "Yes (object)",
+    "summary": "Permanently make an object's hardness improve.",
+    "description": "(see text)\n\nThis spell increases the hardness of materials. For every two caster levels, increase by 1 the hardness of the material targeted by the spell. This hardness increase improves only the material’s resistance to damage. Nothing else is modified by the improvement.\n\nThe _hardening_ spell does not in any way affect resistance to other forms of transformation.\n\nThis spell affects up to 10 cubic feet per level of the spellcaster.\n\nIf cast upon a metal or mineral, the volume is reduced to 1 cubic foot per level.",
+    "source": "SRD",
+    "target": "One item of a volume no greater than 10 cu. ft./level"
   },
   {
     "id": "harm",
@@ -8197,6 +8436,34 @@
     "summary": "Makes subject drowsy; –5 on Spot and Listen checks, –2 on Will saves against _sleep_."
   },
   {
+    "id": "maddening-scream",
+    "name": "Maddening Scream",
+    "school": "Enchantment",
+    "subschool": "Compulsion",
+    "descriptors": [
+      "Mind-Affecting"
+    ],
+    "levels": {
+      "Sor": 8,
+      "Wiz": 8
+    },
+    "domains": {
+      "Madness": 8
+    },
+    "components": [
+      "V"
+    ],
+    "castingTime": "1 standard action",
+    "range": "Touch",
+    "duration": "1d4+1 rounds",
+    "savingThrow": "None",
+    "spellResistance": "Yes",
+    "summary": "Subject has -4 AC, no shield, Reflex save on 20 only.",
+    "description": "The subject cannot keep him or herself from behaving as though completely mad. This spell makes it impossible for the victim to do anything other than race about caterwauling.\n\nThe effect worsens the Armor Class of the creature by 4, makes Reflex saving throws impossible except on a roll of 20, and makes it impossible to use a shield.",
+    "source": "SRD",
+    "target": "Living creature touched"
+  },
+  {
     "id": "mage-armor",
     "name": "Mage Armor",
     "school": "Conjuration",
@@ -8960,6 +9227,29 @@
     "savingThrow": "Will negates (harmless, object)",
     "spellResistance": "Yes (harmless, object)",
     "summary": "Makes minor repairs on an object."
+  },
+  {
+    "id": "mental-pinnacle",
+    "name": "Mental Pinnacle",
+    "school": "Transmutation",
+    "descriptors": [],
+    "levels": {
+      "Sor": 6,
+      "Wiz": 6
+    },
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
+    "castingTime": "1 standard action",
+    "range": "Personal",
+    "duration": "1 round/level",
+    "summary": "You gain the mental powers of a psion.",
+    "description": "For a brief time, you achieve the mental dominance of a powerful psion, able to lash out at enemies using only the power of your mind. Your revel in your new mental powers to the point that you disdain using spells, even in the form of effects from magic items. You gain a +4 enhancement bonus to Intelligence and Wisdom, 3 power points per caster level, and access to the following powers.\n\n- Mind Thrust<sup>A</sup>: Deal 1d10 damage.\n- Ego Whip<sup>A</sup>: Deal 1d4 Cha damage and daze for 1 round.\n- Psionic Blast<sup>A</sup>: Stun creatures in 30-ft. cone for 1 round.\n- Id Insinuation: Swift tendrils of thought disrupt and confuse your target.\n- Psychic Crush<sup>A</sup>: Brutally crush subject’s mental essence, reducing subject to –1 hit points.\n\nYou manifest the powers as a psion of your caster level does, creating displays as described in each power’s description. You lose your spellcasting ability, including your ability to use spell activation or spell completion magic items, just as if those spells were no longer on your class list. For the duration of this spell, you use magic items and psionic items as if you were a psion with only the five powers given above on your class list.\n\nAny unspent power points dissipate when the spell ends.",
+    "source": "SRD",
+    "target": "You",
+    "materialComponent": "A _potion of fox’s cunning,_ which you drink (its effect is overridden by the effect of this spell)."
   },
   {
     "id": "message",
@@ -10759,6 +11049,56 @@
     "savingThrow": "None",
     "spellResistance": "No",
     "summary": "As _prying eyes_, but eyes have _true seeing_."
+  },
+  {
+    "id": "psychic-turmoil",
+    "name": "Psychic Turmoil",
+    "school": "Abjuration",
+    "descriptors": [],
+    "levels": {
+      "Clr": 5,
+      "Sor": 5,
+      "Wiz": 5
+    },
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
+    "castingTime": "1 standard action",
+    "range": "Close (25 ft. + 5 ft./2 levels)",
+    "duration": "1 round/level",
+    "savingThrow": "Will partial; see text",
+    "spellResistance": "Yes",
+    "summary": "Invisible field leeches psionic power points away.",
+    "description": "With this spell, you create an invisible field that leeches away the power points of psionic characters standing within the emanation. Nonpsionic characters are unaffected.\n\nWhen the spell is cast and at the beginning of each of your subsequent turns, psionic creatures within the area of the _psychic turmoil_ lose 1 power point per manifester level they have. Characters who succeed on a Will save when they first come into contact with the emanation lose only half as many power points (round down) each round. Characters get only one save attempt against any particular _psychic turmoil_ effect, even if they leave the spell’s area and later return.",
+    "source": "SRD",
+    "area": "40-ft.-radius emanation centered on a point in space",
+    "materialComponent": "Five playing cards, which are torn in half when the spell is cast."
+  },
+  {
+    "id": "psychic-turmoil-greater",
+    "name": "Psychic Turmoil, Greater",
+    "school": "Abjuration",
+    "descriptors": [],
+    "levels": {
+      "Clr": 7,
+      "Sor": 7,
+      "Wiz": 7
+    },
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
+    "castingTime": "1 standard action",
+    "range": "Close (25 ft. + 5 ft./2 levels)",
+    "duration": "1 round/level",
+    "savingThrow": "Will partial; see text",
+    "spellResistance": "Yes",
+    "summary": "As psychic turmoil, but you gain power points as temporary hit points.",
+    "description": "As _psychic turmoil,_ except you gain 1 temporary hit point for each power point the spell takes from a psionic creature. The temporary hit points last for 1 hour.",
+    "source": "SRD"
   },
   {
     "id": "purify-food-and-drink",
@@ -14162,6 +14502,28 @@
     "summary": "Blinds all within 10 ft., deals 6d6 damage."
   },
   {
+    "id": "surelife",
+    "name": "Surelife",
+    "school": "Abjuration",
+    "descriptors": [],
+    "levels": {},
+    "domains": {
+      "Repose": 8
+    },
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
+    "castingTime": "1 round",
+    "range": "Personal",
+    "duration": "1 min./level",
+    "summary": "Protects you from one kind of certain death.",
+    "description": "This spell allows the caster to protect him or herself against some condition that would ordinarily cause certain death. The character can only protect him or herself against a natural occurrence or condition, not against a spell or the action of a creature. The character must specify the condition against which he or she wishes to protect him or herself, and the spell is effective only against that condition. Should the character be subjected to that condition during the duration of the spell, he or she feels no discomfort and takes no damage from the condition. However, the spell does not protect any items carried on the caster’s person. At the end of the spell’s duration, the condition has full normal effects if the character is still subjected to it.",
+    "source": "SRD",
+    "target": "You"
+  },
+  {
     "id": "symbol-of-death",
     "name": "Symbol of Death",
     "school": "Necromancy",
@@ -14520,6 +14882,35 @@
     "summary": "Link lets allies communicate."
   },
   {
+    "id": "telepathic-bond-lesser",
+    "name": "Telepathic Bond, Lesser",
+    "school": "Divination",
+    "descriptors": [
+      "Mind-Affecting"
+    ],
+    "levels": {
+      "Clr": 3,
+      "Sor": 3,
+      "Wiz": 3
+    },
+    "domains": {
+      "Mind": 3
+    },
+    "components": [
+      "V",
+      "S"
+    ],
+    "castingTime": "1 standard action",
+    "range": "30 ft.",
+    "duration": "10 min./level",
+    "savingThrow": "None",
+    "spellResistance": "No",
+    "summary": "As telepathic bond, but you and one other creature.",
+    "description": "You forge a telepathic bond with another creature with an Intelligence score of 6 or higher. The bond can be established only with a willing subject. You can communicate telepathically through the bond regardless of language. No special power or influence is established as a result of the bond. Once the bond is formed, it works over any distance (although not from one plane to another).",
+    "source": "SRD",
+    "target": "You and one willing creature within 30 ft."
+  },
+  {
     "id": "teleport",
     "name": "Teleport",
     "school": "Conjuration",
@@ -14773,6 +15164,31 @@
     "summary": "Subject takes 1d6 points of Int, Wis, and Cha damage."
   },
   {
+    "id": "touch-of-madness",
+    "name": "Touch of Madness",
+    "school": "Enchantment",
+    "descriptors": [
+      "Mind-Affecting"
+    ],
+    "levels": {},
+    "domains": {
+      "Madness": 2
+    },
+    "components": [
+      "V",
+      "S"
+    ],
+    "castingTime": "1 standard action",
+    "range": "Touch",
+    "duration": "1 round/level",
+    "savingThrow": "Will negates",
+    "spellResistance": "Yes",
+    "summary": "Dazes one creature for 1 round/level.",
+    "description": "The caster may daze one living creature by making a successful touch attack. If the target creature does not make a successful Will save, its mind is clouded and it takes no action for 1 round per caster level. The dazed subject is not stunned (so attackers get no special advantage against it), but it can’t move, cast spells, use mental abilities, and so on.",
+    "source": "SRD",
+    "target": "Creature touched"
+  },
+  {
     "id": "transformation",
     "name": "Transformation",
     "school": "Transmutation",
@@ -14968,6 +15384,33 @@
     "target": "You",
     "duration": "1 hour/level or until expended; see text",
     "summary": "Step from one tree to another far away."
+  },
+  {
+    "id": "true-creation",
+    "name": "True Creation",
+    "school": "Conjuration",
+    "subschool": "Creation",
+    "descriptors": [],
+    "levels": {},
+    "domains": {
+      "Artifice": 8,
+      "Creation": 8
+    },
+    "components": [
+      "V",
+      "S",
+      "XP"
+    ],
+    "castingTime": "10 minutes",
+    "range": "0 ft.",
+    "duration": "Instantaneous",
+    "savingThrow": "None",
+    "spellResistance": "No",
+    "summary": "Create nonmagical, unattended object of any sort of matter.",
+    "description": "The caster creates a nonmagical, unattended object of any sort of matter. Items created are permanent and cannot be negated by dispelling magics or negating powers. For all intents and purposes, these items are completely real. The volume of the item created cannot exceed 1 cubic foot per caster level. The caster must succeed at an appropriate skill check to make a complex item.\n\nUnlike the items brought into being by the lower-level spells _minor creation_ and _major creation,\\_objects created by the casting of \\_true creation_ can be used as material components.",
+    "source": "SRD",
+    "effect": "Unattended, nonmagical object of nonliving matter, up to 1 cu. ft./level",
+    "xpCost": "The item’s gold piece value in XP, or a minimum of 1 XP, whichever is more."
   },
   {
     "id": "true-resurrection",
