@@ -1,4 +1,4 @@
-export const REPO_URL = 'https://github.com/instantsoup/wizard-spellbook'
+export const REPO_URL = 'https://github.com/instantsoup/spellbook'
 
 export type FeedbackKind = 'bug' | 'idea' | 'spell'
 

@@ -77,6 +77,7 @@ export class SpellbookDB extends Dexie {
   settings!: EntityTable<SettingRecord, 'key'>
   books!: EntityTable<BookRecord, 'id'>
 
+  // The app's old name; renaming the database would hide everyone's saved data.
   constructor(name = 'wizard-spellbook') {
     super(name)
     this.version(1).stores({

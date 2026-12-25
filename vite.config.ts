@@ -13,9 +13,10 @@ const gitSha = (() => {
   }
 })()
 
-// Served from https://instantsoup.github.io/wizard-spellbook/
+// Served from https://majesticfacesweater.com/spellbook/ (GitHub Pages; the repo's name is the path).
+// It was /wizard-spellbook/ until 2026-12: a redirect repo of that name sends old installs here.
 export default defineConfig({
-  base: '/wizard-spellbook/',
+  base: '/spellbook/',
   define: { __BUILD_ID__: JSON.stringify(gitSha) },
   plugins: [
     react(),
@@ -27,9 +28,9 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,json,woff2}'],
       },
       manifest: {
-        name: "Wizard's Spellbook",
+        name: 'Spellbook',
         short_name: 'Spellbook',
-        description: '3.5e wizard spellbook and daily spell preparation',
+        description: 'D&D 3.5e spellbooks, spell preparation and daily casting',
         theme_color: '#3b2a1a',
         background_color: '#f4ead5',
         display: 'standalone',

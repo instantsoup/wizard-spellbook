@@ -133,7 +133,7 @@ describe('backup', () => {
 
   it('rejects files that are not backups', () => {
     expect(() => parseBackup('not json')).toThrow(/not valid JSON/)
-    expect(() => parseBackup('{"hello":1}')).toThrow(/not a Wizard/)
+    expect(() => parseBackup('{"hello":1}')).toThrow(/not a Spellbook backup/)
     expect(() => parseBackup('{"app":"wizard-spellbook","version":99,"data":{}}')).toThrow(/newer version/)
   })
 })

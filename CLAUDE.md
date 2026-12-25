@@ -1,8 +1,8 @@
-# Wizard's Spellbook
+# Spellbook
 
 A phone-first PWA for D&D 3.5e spellcasters: keep spellbooks, prepare spells, track the
 day's casting, and see what the book cost. Live at
-https://majesticfacesweater.com/wizard-spellbook/ (GitHub Pages, deployed on every push to
+https://majesticfacesweater.com/spellbook/ (GitHub Pages, deployed on every push to
 `main`). The player and their group use it at the table; feedback comes in as GitHub issues
 from the app's More → Feedback.
 
@@ -94,6 +94,9 @@ decisions that matter most.
 
 - Phone first: 44 px tap targets, no sideways scrolling, parchment and dark themes.
 - Plain, short UI text. Don't add settings for things the rules decide.
+- The app was "Wizard's Spellbook" at /wizard-spellbook/ until 2026-12. The database name and
+  the backup file tag keep that name (changing them would hide saved data and old backups).
+  The `instantsoup/wizard-spellbook` repo is now only a redirect to this site.
 - Database changes: put the row change in `src/data/migrate.ts` (one migration per table) and
   add a Dexie version whose upgrade runs it (`migrateTable` in `db.ts`). Backup restore runs the
   same migrations, and a test checks an old phone and an old backup end up identical.

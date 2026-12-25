@@ -1,4 +1,4 @@
-# Wizard's Spellbook — D&D 3.5e — Coding Plan
+# Spellbook — D&D 3.5e — Coding Plan
 
 A phone-first app that works like a wizard's spellbook during play: add spells from a
 spell database, track the gold that costs, and prepare each day's spells within the

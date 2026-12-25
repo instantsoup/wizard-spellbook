@@ -52,6 +52,6 @@ Open Game License v 1.0a Copyright 2000, Wizards of the Coast, Inc.
 
 System Reference Document Copyright 2000-2003, Wizards of the Coast, Inc.; Authors Jonathan Tweet, Monte Cook, Skip Williams, Rich Baker, Andy Collins, David Noonan, Rich Redman, Bruce R. Cordell, John D. Rateliff, Thomas Reid, James Wyatt, based on original material by E. Gary Gygax and Dave Arneson.
 
-Wizard's Spellbook spell data (public/data/spells/srd.json) is derived from the System Reference Document above, converted to JSON. All spell text in that file is Open Game Content.
+Spellbook spell data (public/data/spells/srd.json) is derived from the System Reference Document above, converted to JSON. All spell text in that file is Open Game Content.
 
 END OF LICENSE

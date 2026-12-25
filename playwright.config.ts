@@ -7,7 +7,7 @@ export default defineConfig({
   timeout: 60_000,
   fullyParallel: true,
   reporter: process.env.CI ? 'github' : 'list',
-  use: { baseURL: 'http://localhost:4173/wizard-spellbook/', trace: 'retain-on-failure' },
+  use: { baseURL: 'http://localhost:4173/spellbook/', trace: 'retain-on-failure' },
   projects: [
     // Android / Chrome engine: runs on every deploy.
     { name: 'phone', use: { ...devices['Pixel 7'] } },
@@ -16,7 +16,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'npx vite preview --port 4173 --strictPort',
-    url: 'http://localhost:4173/wizard-spellbook/',
+    url: 'http://localhost:4173/spellbook/',
     reuseExistingServer: !process.env.CI,
   },
 })

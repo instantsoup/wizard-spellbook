@@ -180,9 +180,9 @@ export function MorePage({ character }: { character?: CharacterRecord }) {
 
       <SectionTitle>About</SectionTitle>
       <Card className="text-sm text-ink/70">
-        <p>Wizard's Spellbook for 3.5e (version {__BUILD_ID__}). Spell text is Open Game Content from the System Reference Document, used under the Open Game License v1.0a.</p>
+        <p>Spellbook for 3.5e (version {__BUILD_ID__}). Spell text is Open Game Content from the System Reference Document, used under the Open Game License v1.0a.</p>
         <p className="mt-2">
-          <a className="text-leather underline" href="https://github.com/instantsoup/wizard-spellbook/blob/main/OGL.md" target="_blank" rel="noreferrer">
+          <a className="text-leather underline" href="https://github.com/instantsoup/spellbook/blob/main/OGL.md" target="_blank" rel="noreferrer">
             Open Game License
           </a>
         </p>

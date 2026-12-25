@@ -1,10 +1,10 @@
-# Wizard's Spellbook (D&D 3.5e)
+# Spellbook (D&D 3.5e)
 
 A phone-first, installable web app (PWA) for 3.5e spellcasters: wizards keep one or more
 spellbooks (and see what they cost), clerics pick domains, and both prepare each day's spells
 within the rules and track what they've cast.
 
-- Live site: https://majesticfacesweater.com/wizard-spellbook/
+- Live site: https://majesticfacesweater.com/spellbook/
 - Plan and rules reference: [docs/PLAN.md](docs/PLAN.md)
 - Working on it with Claude Code: [CLAUDE.md](CLAUDE.md)
 

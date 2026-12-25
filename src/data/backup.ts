@@ -4,6 +4,7 @@ import { db, type SpellbookDB } from './db'
 import { ensureBooks } from './characters'
 import { migrateRows } from './migrate'
 
+// The app's old name. Every backup file carries it, so it stays.
 export const BACKUP_APP = 'wizard-spellbook'
 export const BACKUP_VERSION = 1
 
@@ -35,7 +36,7 @@ export function parseBackup(text: string): Backup {
   }
   const b = parsed as Partial<Backup>
   if (b?.app !== BACKUP_APP || typeof b.version !== 'number' || typeof b.data !== 'object' || !b.data) {
-    throw new Error('This is not a Wizard’s Spellbook backup file.')
+    throw new Error('This is not a Spellbook backup file.')
   }
   if (b.version > BACKUP_VERSION) throw new Error('This backup was made by a newer version of the app. Update first.')
   for (const t of TABLES) {
